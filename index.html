@@ -1,0 +1,3080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Acade Writers · Health & Environment Portal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & VIBRANT VARIABLES ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy: #0A192F;
+      --navy-light: #112240;
+      --blue: #1E6DFF;
+      --blue-light: #E6F0FF;
+      --blue-soft: #D0E2FF;
+      --white: #FFFFFF;
+      --gray-bg: #F9FAFE;
+      --gray-border: #E2E8F0;
+      --text-dark: #1E293B;
+      --text-muted: #64748B;
+      --green: #10B981;
+      --orange: #F59E0B;
+      --red: #EF4444;
+      --purple: #8B5CF6;
+      --gold: #FBBF24;
+      --pink: #EC4899;
+      --teal: #14B8A6;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+      --shadow-md: 0 8px 18px rgba(0,0,0,0.06), 0 2px 6px rgba(0,0,0,0.08);
+      --shadow-lg: 0 16px 32px rgba(10,25,47,0.12);
+      --radius: 20px;
+      --radius-sm: 14px;
+      --transition: all 0.25s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--gray-bg);
+      color: var(--text-dark);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 100px;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* ===== BACKGROUND IMAGE (subtle overlay) ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=2071&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      opacity: 0.10;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    nav, main, .bottom-nav, .toast, .celebration-overlay, .ticker-wrapper, .activation-modal, .auth-overlay {
+      position: relative;
+      z-index: 1;
+    }
+
+    .container { max-width: 1400px; margin: 0 auto; padding: 0 24px; }
+    .flex { display: flex; align-items: center; gap: 8px; }
+    .hidden { display: none !important; }
+
+    /* ===== AUTH OVERLAY (LOGIN / SIGNUP) ===== */
+    .auth-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(135deg, rgba(10,25,47,0.92) 0%, rgba(30,58,138,0.88) 50%, rgba(59,130,246,0.85) 100%);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5000;
+      padding: 20px;
+      animation: fadeIn 0.4s ease;
+      overflow-y: auto;
+    }
+
+    .auth-card {
+      background: linear-gradient(145deg, #ffffff, #f0f4ff);
+      border-radius: 36px;
+      padding: 44px 48px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.45), 0 0 0 1px rgba(251,191,36,0.15);
+      border: 1px solid rgba(251,191,36,0.25);
+      animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-card::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -60px;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(251,191,36,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .auth-card::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -40px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(139,92,246,0.10) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .auth-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .auth-logo i {
+      color: var(--gold);
+      background: linear-gradient(135deg, #0A192F, #1E3A8A);
+      padding: 14px;
+      border-radius: 20px;
+      font-size: 1.6rem;
+      box-shadow: 0 6px 20px rgba(251,191,36,0.35);
+      animation: sparkle 2s infinite alternate;
+    }
+    .auth-logo span {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(120deg, #0A192F, #1E6DFF, #8B5CF6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.02em;
+    }
+
+    .auth-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 28px;
+      font-weight: 500;
+    }
+
+    .auth-tabs {
+      display: flex;
+      background: var(--gray-bg);
+      border-radius: 60px;
+      padding: 5px;
+      margin-bottom: 28px;
+      border: 1.5px solid var(--gray-border);
+      position: relative;
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 60px;
+      background: transparent;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+      position: relative;
+      z-index: 1;
+    }
+
+    .auth-tab.active {
+      background: linear-gradient(135deg, var(--blue), #3B82F6);
+      color: white;
+      box-shadow: 0 4px 14px rgba(30,109,255,0.35);
+      transform: scale(1.02);
+    }
+
+    .auth-tab:not(.active):hover {
+      color: var(--navy);
+      background: rgba(30,109,255,0.06);
+    }
+
+    .auth-form-group {
+      margin-bottom: 20px;
+    }
+
+    .auth-form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--navy);
+      margin-bottom: 7px;
+      letter-spacing: 0.01em;
+    }
+
+    .auth-form-group label i {
+      color: var(--blue);
+      margin-right: 6px;
+      font-size: 0.9rem;
+      width: 18px;
+      text-align: center;
+    }
+
+    .auth-input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .auth-input-wrapper .input-icon {
+      position: absolute;
+      left: 16px;
+      color: var(--text-muted);
+      font-size: 1rem;
+      pointer-events: none;
+      transition: color 0.25s;
+    }
+
+    .auth-input-wrapper input {
+      width: 100%;
+      padding: 14px 16px 14px 48px;
+      border: 1.5px solid var(--gray-border);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text-dark);
+      background: var(--gray-bg);
+      transition: var(--transition);
+      outline: none;
+    }
+
+    .auth-input-wrapper input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(30,109,255,0.10);
+      background: var(--white);
+    }
+
+    .auth-input-wrapper input::placeholder {
+      color: #94A3B8;
+    }
+
+    .auth-input-wrapper input:focus + .input-icon,
+    .auth-input-wrapper input:focus ~ .input-icon {
+      color: var(--blue);
+    }
+
+    .auth-password-toggle {
+      position: absolute;
+      right: 16px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 4px;
+      transition: color 0.2s;
+    }
+
+    .auth-password-toggle:hover {
+      color: var(--blue);
+    }
+
+    .auth-submit {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 60px;
+      background: linear-gradient(135deg, var(--blue), #3B82F6, #8B5CF6);
+      background-size: 200% 200%;
+      color: white;
+      font-weight: 800;
+      font-size: 1.05rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+      box-shadow: 0 8px 24px rgba(30,109,255,0.35);
+      letter-spacing: 0.01em;
+      animation: gradientShift 4s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .auth-submit:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 36px rgba(30,109,255,0.45);
+      filter: brightness(1.05);
+    }
+
+    .auth-submit:active {
+      transform: translateY(-1px);
+    }
+
+    .auth-error {
+      background: #FEF2F2;
+      border: 1.5px solid #FECACA;
+      color: #991B1B;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .auth-success {
+      background: #F0FDF4;
+      border: 1.5px solid #A7F3D0;
+      color: #065F46;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: fadeSlide 0.3s ease;
+    }
+
+    .auth-footer-text {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .auth-footer-text a {
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .auth-footer-text a:hover {
+      text-decoration: underline;
+    }
+
+    .auth-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--gold), #FDE68A);
+      color: var(--navy);
+      padding: 6px 16px;
+      border-radius: 60px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(251,191,36,0.3);
+    }
+
+    .auth-badge i {
+      color: #B45309;
+    }
+
+    /* ===== NEGATIVE ADVERT BANNER ===== */
+    .negative-ad {
+      background: linear-gradient(90deg, #1a0000, #3d0000, #5c0000, #3d0000, #1a0000);
+      border-bottom: 3px solid #EF4444;
+      padding: 10px 0;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #FCA5A5;
+      letter-spacing: 0.03em;
+      text-shadow: 0 0 8px rgba(239,68,68,0.5);
+      animation: adPulse 3s infinite alternate;
+      position: relative;
+      overflow: hidden;
+    }
+    .negative-ad i { margin: 0 6px; color: #EF4444; }
+    .negative-ad .ad-strong { color: #FEE2E2; font-weight: 800; }
+    @keyframes adPulse {
+      0% { background: linear-gradient(90deg, #1a0000, #3d0000, #5c0000, #3d0000, #1a0000); }
+      100% { background: linear-gradient(90deg, #2d0000, #5c0000, #7a0000, #5c0000, #2d0000); }
+    }
+
+    /* ===== MOVING TICKER (random withdrawals) ===== */
+    .ticker-wrapper {
+      background: rgba(10, 25, 47, 0.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 1.5px solid rgba(251,191,36,0.4);
+      padding: 6px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+    }
+    .ticker-track {
+      display: inline-block;
+      animation: tickerScroll 40s linear infinite;
+      padding-left: 100%;
+    }
+    .ticker-item {
+      display: inline-block;
+      margin-right: 48px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #FDE68A;
+      letter-spacing: 0.02em;
+    }
+    .ticker-item i { color: #FBBF24; margin-right: 6px; font-size: 0.75rem; }
+    .ticker-item .amount { color: #34D399; font-weight: 800; }
+    .ticker-item .name { color: #E0E7FF; font-weight: 500; }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* ===== HEADER ===== */
+    .navbar {
+      background: linear-gradient(135deg, #0A192F 0%, #1E3A8A 50%, #3B82F6 100%);
+      padding: 16px 0;
+      border-bottom: 2px solid rgba(251,191,36,0.3);
+      position: sticky; top: 0; z-index: 50;
+      box-shadow: 0 4px 20px rgba(30,109,255,0.2);
+    }
+    .nav-content { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .logo { display: flex; align-items: center; gap: 12px; color: white; font-weight: 800; font-size: 1.7rem; letter-spacing: -0.02em; cursor: pointer; text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+    .logo i { color: var(--gold); background: rgba(255,255,255,0.15); padding: 10px; border-radius: 16px; font-size: 1.5rem; box-shadow: 0 4px 12px rgba(251,191,36,0.3); animation: sparkle 2s infinite alternate; }
+    @keyframes sparkle { 0% { transform: scale(1) rotate(0deg); } 100% { transform: scale(1.08) rotate(5deg); } }
+    .logo span { background: linear-gradient(120deg, #FBBF24, #FDE68A, #FBBF24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 800; }
+    .nav-links { display: flex; gap: 20px; align-items: center; }
+    .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: var(--transition); cursor: pointer; padding: 8px 16px; border-radius: 40px; }
+    .nav-links a:hover, .nav-links a.active { color: white; background: rgba(255,255,255,0.12); backdrop-filter: blur(4px); }
+    .balance-display { display: flex; align-items: center; gap: 10px; background: linear-gradient(135deg, rgba(251,191,36,0.25), rgba(251,191,36,0.1)); padding: 8px 22px; border-radius: 40px; border: 1.5px solid var(--gold); color: white; font-weight: 700; font-size: 1rem; transition: var(--transition); box-shadow: 0 0 16px rgba(251,191,36,0.3); }
+    .balance-display i { color: var(--gold); font-size: 1.2rem; }
+    .balance-amount { font-variant-numeric: tabular-nums; letter-spacing: 0.02em; transition: var(--transition); color: #FDE68A; }
+    .balance-amount.bump { animation: balanceBump 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    @keyframes balanceBump { 0% { transform: scale(1); } 50% { transform: scale(1.3); color: #FBBF24; } 100% { transform: scale(1); } }
+
+    /* ===== DASHBOARD (Jobs) ===== */
+    .dashboard { padding: 32px 0 40px; }
+    .page-title { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.02em; background: linear-gradient(135deg, #0A192F, #1E6DFF, #8B5CF6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 6px; }
+    .page-sub { color: var(--text-muted); font-size: 1rem; margin-bottom: 28px; }
+
+    .toolbar { background: var(--white); border-radius: var(--radius); padding: 20px 24px; box-shadow: var(--shadow-sm); display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-bottom: 32px; border: 1px solid var(--gray-border); border-left: 6px solid var(--blue); }
+    .search-box { flex: 2; min-width: 240px; display: flex; align-items: center; background: var(--gray-bg); padding: 8px 16px; border-radius: 60px; border: 1px solid var(--gray-border); transition: var(--transition); }
+    .search-box:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(30,109,255,0.15); }
+    .search-box i { color: var(--text-muted); font-size: 1rem; }
+    .search-box input { border: none; background: transparent; padding: 10px 12px; font-size: 0.95rem; width: 100%; outline: none; font-family: inherit; }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 12px; flex: 3; justify-content: flex-end; }
+    .filter-select { background: var(--gray-bg); border: 1px solid var(--gray-border); border-radius: 40px; padding: 10px 16px; font-size: 0.9rem; font-family: inherit; color: var(--text-dark); cursor: pointer; outline: none; transition: var(--transition); min-width: 140px; }
+    .filter-select:hover, .filter-select:focus { border-color: var(--blue); }
+    .sort-select { background: var(--navy); color: white; border: none; border-radius: 40px; padding: 10px 18px; font-size: 0.9rem; font-weight: 500; cursor: pointer; outline: none; transition: var(--transition); }
+    .sort-select:hover { background: var(--navy-light); }
+
+    .assignment-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
+    .assignment-card { background: var(--white); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-sm); border: 1px solid var(--gray-border); transition: var(--transition); display: flex; flex-direction: column; cursor: pointer; position: relative; overflow: hidden; }
+    .assignment-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink), var(--orange)); opacity: 0; transition: var(--transition); }
+    .assignment-card:hover::before { opacity: 1; }
+    .assignment-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--blue-soft); }
+    .card-status { position: absolute; top: 20px; right: 20px; padding: 6px 14px; border-radius: 30px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+    .status-new { background: #DBEAFE; color: #1E40AF; }
+    .status-pending { background: #FEF3C7; color: #92400E; }
+    .status-completed { background: #D1FAE5; color: #065F46; }
+    .status-overdue { background: #FEE2E2; color: #991B1B; }
+    .card-course { font-size: 0.8rem; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+    .card-title { font-size: 1.25rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; padding-right: 70px; line-height: 1.3; }
+    .card-institution { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+    .card-desc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 18px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-meta { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 20px; border-top: 1px solid var(--gray-border); padding-top: 16px; flex-wrap: wrap; gap: 8px; }
+    .card-meta i { margin-right: 4px; color: var(--blue); }
+    .btn-view { background: linear-gradient(135deg, var(--blue), #3B82F6); color: white; border: none; padding: 12px 20px; border-radius: 60px; font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: var(--transition); width: 100%; font-family: inherit; margin-top: auto; box-shadow: 0 4px 12px rgba(30,109,255,0.25); }
+    .btn-view:hover { background: linear-gradient(135deg, #1557CC, var(--blue)); transform: scale(1.01); }
+    .timer-badge { display: inline-flex; align-items: center; gap: 4px; background: var(--navy); color: white; padding: 4px 12px; border-radius: 30px; font-size: 0.75rem; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+    .timer-badge i { color: var(--orange); font-size: 0.7rem; }
+
+    .upload-section { display: flex; gap: 8px; margin-top: 12px; margin-bottom: 6px; align-items: center; flex-wrap: wrap; }
+    .btn-upload { background: linear-gradient(135deg, var(--green), #34D399); color: white; border: none; padding: 10px 18px; border-radius: 60px; font-weight: 600; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: var(--transition); font-family: inherit; flex: 1; justify-content: center; min-width: 140px; }
+    .btn-upload:hover { background: linear-gradient(135deg, #059669, var(--green)); transform: scale(1.02); }
+    .uploaded-badge { display: inline-flex; align-items: center; gap: 6px; background: #D1FAE5; color: #065F46; padding: 6px 14px; border-radius: 30px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+    .uploaded-badge i { color: var(--green); }
+    .upload-input-hidden { display: none; }
+
+    .details-panel { background: var(--white); border-radius: var(--radius); padding: 36px 40px; box-shadow: var(--shadow-md); border: 1px solid var(--gray-border); margin-top: 20px; animation: fadeSlide 0.3s ease; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .back-btn { background: transparent; border: 1px solid var(--gray-border); padding: 10px 20px; border-radius: 60px; font-weight: 500; color: var(--text-dark); display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: var(--transition); margin-bottom: 24px; font-family: inherit; font-size: 0.9rem; }
+    .back-btn:hover { background: var(--gray-bg); border-color: var(--blue); }
+    .detail-title { font-size: 2rem; font-weight: 700; color: var(--navy); letter-spacing: -0.02em; margin-bottom: 10px; }
+    .detail-meta { display: flex; flex-wrap: wrap; gap: 20px 40px; margin: 20px 0 28px; padding-bottom: 20px; border-bottom: 1px solid var(--gray-border); }
+    .detail-meta-item { font-size: 0.9rem; color: var(--text-muted); }
+    .detail-meta-item strong { color: var(--navy); font-weight: 600; margin-right: 6px; }
+    .detail-section { margin: 28px 0; }
+    .detail-section h3 { font-size: 1.2rem; font-weight: 700; color: var(--navy); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .detail-section h3 i { color: var(--blue); font-size: 1.1rem; }
+    .detail-section p, .detail-section li { color: var(--text-dark); font-size: 0.95rem; margin-bottom: 8px; }
+    .detail-section ul, .detail-section ol { padding-left: 24px; margin-bottom: 12px; }
+    .attachment-list, .link-list { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+    .attachment-item, .external-link { background: var(--blue-light); border-radius: 60px; padding: 10px 20px; font-size: 0.9rem; font-weight: 500; color: var(--navy); display: inline-flex; align-items: center; gap: 8px; text-decoration: none; transition: var(--transition); border: 1px solid transparent; }
+    .attachment-item:hover, .external-link:hover { background: var(--blue-soft); border-color: var(--blue); transform: translateY(-1px); }
+    .attachment-item i { color: var(--red); }
+    .external-link i { color: var(--blue); }
+
+    .toast { position: fixed; bottom: 110px; right: 24px; background: var(--navy); color: white; padding: 14px 24px; border-radius: 60px; font-size: 0.9rem; font-weight: 500; box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 10px; z-index: 300; animation: slideIn 0.3s ease; }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+
+    .celebration-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(10, 25, 47, 0.88); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 1000; animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .celebration-card { background: linear-gradient(145deg, #ffffff, #f0f4ff); border-radius: 32px; padding: 48px 56px; max-width: 540px; width: 90%; text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,0.5); border: 1px solid rgba(251, 191, 36, 0.3); animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden; }
+    @keyframes popIn { 0% { transform: scale(0.7); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    .celebration-icon { font-size: 4.5rem; color: var(--gold); margin-bottom: 16px; animation: bounce 1s infinite alternate; }
+    @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+    .celebration-card h2 { font-size: 2rem; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; margin-bottom: 8px; }
+    .celebration-card p { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 12px; }
+    .celebration-card .file-name { font-weight: 600; color: var(--blue); word-break: break-all; background: var(--blue-light); padding: 8px 20px; border-radius: 40px; display: inline-block; font-size: 0.95rem; margin-bottom: 8px; }
+    .celebration-card .price-tag { font-size: 1.8rem; font-weight: 800; color: var(--green); margin: 16px 0 8px; letter-spacing: -0.02em; }
+    .celebration-card .price-tag small { font-size: 0.9rem; font-weight: 500; color: var(--text-muted); }
+    .celebration-card .btn-dismiss { background: var(--navy); color: white; border: none; padding: 14px 40px; border-radius: 60px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: var(--transition); font-family: inherit; margin-top: 12px; box-shadow: 0 8px 20px rgba(10,25,47,0.2); }
+    .celebration-card .btn-dismiss:hover { background: var(--blue); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(30,109,255,0.3); }
+    .confetti { position: absolute; width: 10px; height: 10px; border-radius: 2px; animation: confettiFall linear forwards; pointer-events: none; }
+    @keyframes confettiFall { 0% { transform: translateY(-10px) rotate(0deg); opacity: 1; } 100% { transform: translateY(600px) rotate(720deg); opacity: 0; } }
+
+    .loading-placeholder { text-align: center; padding: 40px; color: var(--text-muted); }
+    .spinner { border: 3px solid var(--gray-border); border-top-color: var(--blue); border-radius: 50%; width: 32px; height: 32px; animation: spin 0.8s linear infinite; margin: 0 auto 12px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .load-more-container { display: flex; justify-content: center; margin-top: 36px; grid-column: 1 / -1; }
+    .btn-load-more { background: var(--navy); color: white; border: none; padding: 16px 40px; border-radius: 60px; font-weight: 600; font-size: 1rem; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; transition: var(--transition); font-family: inherit; box-shadow: var(--shadow-md); }
+    .btn-load-more:hover { background: var(--blue); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+    .btn-load-more i { font-size: 1.1rem; }
+    .btn-load-more:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .price-badge { display: inline-flex; align-items: center; gap: 4px; background: var(--gold); color: var(--navy); padding: 4px 12px; border-radius: 30px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.01em; }
+    .price-badge i { font-size: 0.7rem; }
+
+    /* ===== BOTTOM NAVIGATION (4 BUTTONS) ===== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 10px 12px 18px;
+      border-top: 1.5px solid rgba(30, 109, 255, 0.18);
+      box-shadow: 0 -6px 28px rgba(0, 0, 0, 0.08);
+      z-index: 100;
+      border-radius: 32px 32px 0 0;
+      gap: 4px;
+    }
+
+    .bottom-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 10px 12px 8px;
+      border-radius: 20px;
+      transition: all 0.28s cubic-bezier(0.2, 0, 0, 1);
+      flex: 1;
+      max-width: 110px;
+      position: relative;
+      letter-spacing: 0.01em;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .bottom-nav-item i {
+      font-size: 1.35rem;
+      transition: all 0.28s cubic-bezier(0.2, 0, 0, 1);
+      color: var(--text-muted);
+      margin-bottom: 1px;
+    }
+
+    .bottom-nav-item span {
+      transition: all 0.28s ease;
+    }
+
+    .bottom-nav-item:hover {
+      background: rgba(30, 109, 255, 0.07);
+      color: var(--blue);
+      transform: translateY(-2px);
+    }
+    .bottom-nav-item:hover i {
+      color: var(--blue);
+      transform: scale(1.1) translateY(-1px);
+    }
+
+    .bottom-nav-item.active {
+      background: linear-gradient(135deg, var(--blue-light), #DBEAFE);
+      color: var(--blue);
+      box-shadow: 0 4px 14px rgba(30, 109, 255, 0.18);
+      transform: translateY(-1px);
+    }
+    .bottom-nav-item.active i {
+      color: var(--blue);
+      transform: scale(1.1) translateY(-1px);
+    }
+    .bottom-nav-item.active span {
+      font-weight: 700;
+    }
+
+    .bottom-nav-item[data-action="jobs"]:hover i { color: var(--orange); }
+    .bottom-nav-item[data-action="jobs"].active i { color: var(--orange); }
+    .bottom-nav-item[data-action="jobs"].active { background: linear-gradient(135deg, #FEF3C7, #FDE68A); color: #92400E; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25); }
+    .bottom-nav-item[data-action="jobs"].active span { color: #92400E; }
+
+    .bottom-nav-item[data-action="withdraw"]:hover i { color: var(--green); }
+    .bottom-nav-item[data-action="withdraw"].active i { color: var(--green); }
+    .bottom-nav-item[data-action="withdraw"].active { background: linear-gradient(135deg, #D1FAE5, #A7F3D0); color: #065F46; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25); }
+    .bottom-nav-item[data-action="withdraw"].active span { color: #065F46; }
+
+    .bottom-nav-item[data-action="profile"]:hover i { color: var(--purple); }
+    .bottom-nav-item[data-action="profile"].active i { color: var(--purple); }
+    .bottom-nav-item[data-action="profile"].active { background: linear-gradient(135deg, #EDE9FE, #DDD6FE); color: #6D28D9; box-shadow: 0 4px 14px rgba(139, 92, 246, 0.25); }
+    .bottom-nav-item[data-action="profile"].active span { color: #6D28D9; }
+
+    .bottom-nav-item[data-action="menu"] { cursor: pointer; pointer-events: auto; opacity: 1; }
+    .bottom-nav-item[data-action="menu"] i { font-size: 1.35rem; color: var(--text-muted); transition: var(--transition); }
+    .bottom-nav-item[data-action="menu"] span { color: var(--text-muted); }
+    .bottom-nav-item[data-action="menu"]:hover { background: rgba(30, 109, 255, 0.07); color: var(--blue); transform: translateY(-2px); }
+    .bottom-nav-item[data-action="menu"]:hover i { color: var(--blue); transform: scale(1.1) translateY(-1px); }
+    .bottom-nav-item[data-action="menu"].active { background: linear-gradient(135deg, #FCE7F3, #FBCFE8); color: #9D174D; box-shadow: 0 4px 14px rgba(236, 72, 153, 0.25); transform: translateY(-1px); }
+    .bottom-nav-item[data-action="menu"].active i { color: var(--pink); transform: scale(1.1) translateY(-1px); }
+    .bottom-nav-item[data-action="menu"].active span { font-weight: 700; color: #9D174D; }
+
+    /* ===== MENU PAGE (was overlay, now full page) ===== */
+    .menu-page {
+      padding: 32px 0 40px;
+      animation: fadeSlide 0.35s ease;
+    }
+    .menu-title { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.02em; background: linear-gradient(135deg, #0A192F, #1E6DFF, #8B5CF6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 4px; }
+    .menu-sub { color: var(--text-muted); font-size: 1rem; margin-bottom: 28px; }
+
+    .menu-panel {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 36px 40px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--gray-border);
+      border-top: 5px solid var(--pink);
+      margin-bottom: 32px;
+    }
+    .menu-panel h2 { font-size: 1.8rem; font-weight: 800; color: var(--navy); margin-bottom: 6px; display: flex; align-items: center; gap: 12px; }
+    .menu-panel h2 i { color: var(--gold); }
+    .menu-panel .panel-sub { color: var(--text-muted); margin-bottom: 28px; font-size: 0.95rem; }
+
+    /* Advertisements section */
+    .ads-section { margin-bottom: 36px; }
+    .ads-section h3 { font-size: 1.2rem; font-weight: 700; color: var(--navy); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .ads-section h3 i { color: var(--orange); }
+    .ad-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+    .ad-card { border-radius: 20px; padding: 22px 20px; position: relative; overflow: hidden; transition: var(--transition); cursor: default; border: 1px solid transparent; }
+    .ad-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .ad-card .ad-icon { font-size: 2rem; margin-bottom: 10px; }
+    .ad-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .ad-card p { font-size: 0.82rem; line-height: 1.4; }
+    .ad-card .ad-badge { display: inline-block; font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 12px; border-radius: 30px; margin-top: 12px; }
+
+    .ad-card.variant-1 { background: linear-gradient(135deg, #EEF2FF, #E0E7FF); color: #3730A3; border-color: #C7D2FE; }
+    .ad-card.variant-1 .ad-icon { color: #4F46E5; }
+    .ad-card.variant-1 .ad-badge { background: #4F46E5; color: white; }
+    .ad-card.variant-2 { background: linear-gradient(135deg, #FEF3C7, #FDE68A); color: #92400E; border-color: #FCD34D; }
+    .ad-card.variant-2 .ad-icon { color: #D97706; }
+    .ad-card.variant-2 .ad-badge { background: #D97706; color: white; }
+    .ad-card.variant-3 { background: linear-gradient(135deg, #D1FAE5, #A7F3D0); color: #065F46; border-color: #6EE7B7; }
+    .ad-card.variant-3 .ad-icon { color: #059669; }
+    .ad-card.variant-3 .ad-badge { background: #059669; color: white; }
+    .ad-card.variant-4 { background: linear-gradient(135deg, #FCE7F3, #FBCFE8); color: #9D174D; border-color: #F9A8D4; }
+    .ad-card.variant-4 .ad-icon { color: #DB2777; }
+    .ad-card.variant-4 .ad-badge { background: #DB2777; color: white; }
+    .ad-card.variant-5 { background: linear-gradient(135deg, #EDE9FE, #DDD6FE); color: #5B21B6; border-color: #C4B5FD; }
+    .ad-card.variant-5 .ad-icon { color: #7C3AED; }
+    .ad-card.variant-5 .ad-badge { background: #7C3AED; color: white; }
+    .ad-card.variant-6 { background: linear-gradient(135deg, #CCFBF1, #99F6E4); color: #115E59; border-color: #5EEAD4; }
+    .ad-card.variant-6 .ad-icon { color: #0D9488; }
+    .ad-card.variant-6 .ad-badge { background: #0D9488; color: white; }
+
+    /* Reviews section */
+    .reviews-section h3 { font-size: 1.2rem; font-weight: 700; color: var(--navy); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .reviews-section h3 i { color: var(--gold); }
+    .review-meta-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; padding: 12px 20px; background: var(--gray-bg); border-radius: 60px; border: 1px solid var(--gray-border); }
+    .review-meta-bar .avg-rating { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--navy); }
+    .review-meta-bar .avg-rating .stars { color: var(--gold); letter-spacing: 2px; font-size: 1.1rem; }
+    .review-meta-bar .review-count { font-size: 0.85rem; color: var(--text-muted); font-weight: 500; }
+    .review-meta-bar .refresh-timer { font-size: 0.78rem; color: var(--blue); font-weight: 600; display: flex; align-items: center; gap: 6px; }
+    .reviews-list { display: flex; flex-direction: column; gap: 14px; }
+    .review-card { display: flex; gap: 16px; padding: 18px 20px; background: var(--gray-bg); border-radius: 18px; border: 1px solid var(--gray-border); transition: var(--transition); }
+    .review-card:hover { background: var(--blue-light); border-color: var(--blue-soft); transform: translateX(4px); }
+    .review-avatar { flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; color: white; box-shadow: var(--shadow-sm); }
+    .review-content { flex: 1; min-width: 0; }
+    .review-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+    .review-header .reviewer-name { font-weight: 700; font-size: 0.92rem; color: var(--navy); }
+    .review-header .review-stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 1px; }
+    .review-header .review-date { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; }
+    .review-content .review-text { font-size: 0.88rem; color: var(--text-dark); line-height: 1.5; margin-bottom: 4px; }
+    .review-content .review-assignment { font-size: 0.75rem; color: var(--blue); font-weight: 600; }
+    .review-content .review-assignment i { margin-right: 4px; }
+
+    /* ===== COMMUNITY CONVERSATION SECTION (NEW) ===== */
+    .community-conversation {
+      margin-top: 36px;
+      background: linear-gradient(145deg, #ffffff, #f5f0ff);
+      border-radius: var(--radius);
+      padding: 32px 36px;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+      box-shadow: 0 12px 40px rgba(139, 92, 246, 0.15);
+      position: relative;
+      overflow: hidden;
+      border-image: linear-gradient(135deg, var(--purple), var(--pink), var(--orange), var(--gold)) 1;
+      border-image-slice: 1;
+      animation: borderGlow 4s ease-in-out infinite alternate;
+    }
+    @keyframes borderGlow {
+      0% { box-shadow: 0 12px 40px rgba(139, 92, 246, 0.1); }
+      100% { box-shadow: 0 12px 40px rgba(236, 72, 153, 0.25); }
+    }
+    .community-conversation::before {
+      content: '';
+      position: absolute;
+      top: -50%; right: -20%;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(251,191,36,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .community-conversation h3 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--purple), var(--pink), var(--orange));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: -0.02em;
+    }
+    .community-conversation h3 i { color: var(--gold); -webkit-text-fill-color: var(--gold); animation: sparkle 2s infinite alternate; }
+    .community-conversation .conv-sub {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+    .community-conversation .conv-sub strong { color: var(--navy); }
+    .conv-prize-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--gold), #FDE68A);
+      color: var(--navy);
+      padding: 10px 24px;
+      border-radius: 60px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 20px rgba(251,191,36,0.4);
+      animation: pulsePrize 2s infinite alternate;
+    }
+    @keyframes pulsePrize {
+      0% { transform: scale(1); box-shadow: 0 6px 20px rgba(251,191,36,0.4); }
+      100% { transform: scale(1.03); box-shadow: 0 8px 28px rgba(251,191,36,0.6); }
+    }
+    .conv-prize-badge i { font-size: 1.3rem; color: #B45309; }
+    .conv-prize-badge small { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); display: block; line-height: 1.2; }
+    .conv-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .conv-input-group textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 18px 20px;
+      border: 2px solid var(--gray-border);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      background: var(--white);
+      transition: var(--transition);
+      resize: vertical;
+      outline: none;
+    }
+    .conv-input-group textarea:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 4px rgba(139,92,246,0.12);
+    }
+    .conv-input-group textarea::placeholder { color: #94A3B8; }
+    .conv-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-conv-submit {
+      background: linear-gradient(135deg, var(--purple), #A78BFA);
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 6px 20px rgba(139,92,246,0.35);
+    }
+    .btn-conv-submit:hover {
+      background: linear-gradient(135deg, #7C3AED, var(--purple));
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(139,92,246,0.45);
+    }
+    .btn-conv-submit:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-conv-clear {
+      background: transparent;
+      border: 2px solid var(--gray-border);
+      color: var(--text-muted);
+      padding: 14px 28px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-conv-clear:hover {
+      border-color: var(--red);
+      color: var(--red);
+      background: #FEF2F2;
+    }
+    .conv-feedback {
+      margin-top: 18px;
+      padding: 14px 20px;
+      border-radius: var(--radius-sm);
+      background: #F0FDF4;
+      border: 1px solid var(--green);
+      color: #065F46;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: fadeSlide 0.3s ease;
+    }
+    .conv-feedback i { font-size: 1.2rem; color: var(--green); }
+    .conv-saved-indicator {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .conv-saved-indicator i { color: var(--green); font-size: 0.85rem; }
+    .conv-saved-indicator.saving i { color: var(--orange); animation: spin 1s linear infinite; }
+
+    /* ===== WITHDRAW PAGE ===== */
+    .withdraw-page { padding: 32px 0 40px; animation: fadeSlide 0.35s ease; }
+    .withdraw-header { margin-bottom: 32px; }
+    .withdraw-title { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.02em; background: linear-gradient(135deg, #0A192F, #1E6DFF, #8B5CF6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 4px; }
+    .withdraw-sub { color: var(--text-muted); font-size: 1rem; margin-bottom: 20px; }
+    .balance-card { background: linear-gradient(135deg, #0A192F 0%, #1E3A8A 60%, #3B82F6 100%); border-radius: var(--radius); padding: 28px 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; margin-bottom: 36px; box-shadow: 0 12px 28px rgba(30,109,255,0.25); border: 1px solid rgba(251,191,36,0.25); position: relative; overflow: hidden; }
+    .balance-card::after { content: ''; position: absolute; top: -60%; right: -10%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(251,191,36,0.18) 0%, transparent 70%); border-radius: 50%; pointer-events: none; }
+    .balance-card-left h3 { color: rgba(255,255,255,0.8); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+    .balance-card-left .big-balance { color: #FDE68A; font-size: 2.4rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .balance-card-left .big-balance small { font-size: 1rem; font-weight: 600; color: rgba(255,255,255,0.7); margin-left: 8px; letter-spacing: 0; }
+    .balance-card-right { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.12); backdrop-filter: blur(8px); padding: 12px 24px; border-radius: 40px; border: 1px solid rgba(255,255,255,0.2); }
+    .balance-card-right i { color: var(--gold); font-size: 1.4rem; }
+    .balance-card-right span { color: white; font-weight: 600; font-size: 0.9rem; }
+    .withdraw-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: start; }
+    @media (max-width: 900px) { .withdraw-grid { grid-template-columns: 1fr; } }
+    .withdraw-form-card { background: var(--white); border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow-md); border: 1px solid var(--gray-border); border-top: 5px solid var(--blue); }
+    .withdraw-form-card h2 { font-size: 1.5rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+    .withdraw-form-card h2 i { color: var(--orange); font-size: 1.3rem; }
+    .withdraw-form-card .form-desc { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 24px; }
+    .form-group { margin-bottom: 22px; }
+    .form-group label { display: block; font-weight: 600; font-size: 0.88rem; color: var(--navy); margin-bottom: 8px; }
+    .form-group label .required { color: var(--red); margin-left: 2px; }
+    .input-wrapper { position: relative; display: flex; align-items: center; }
+    .input-wrapper .currency-prefix { position: absolute; left: 16px; font-weight: 700; color: var(--navy); font-size: 1rem; pointer-events: none; }
+    .form-input { width: 100%; padding: 14px 16px 14px 52px; border: 1.5px solid var(--gray-border); border-radius: var(--radius-sm); font-size: 1rem; font-family: inherit; color: var(--text-dark); background: var(--gray-bg); transition: var(--transition); outline: none; }
+    .form-input:focus { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(30,109,255,0.12); background: var(--white); }
+    .form-input::placeholder { color: #94A3B8; }
+    .input-hint { font-size: 0.78rem; color: var(--text-muted); margin-top: 6px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
+    .input-hint .min-amount { color: var(--text-muted); }
+    .input-hint .avail-amount { color: var(--blue); font-weight: 600; }
+    .payment-methods { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+    .payment-option { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 16px 18px; border-radius: var(--radius-sm); border: 2px solid var(--gray-border); background: var(--gray-bg); cursor: pointer; transition: var(--transition); }
+    .payment-option:hover { border-color: var(--blue-soft); background: var(--blue-light); }
+    .payment-option.selected { border-color: var(--blue); background: var(--blue-light); box-shadow: 0 0 0 3px rgba(30,109,255,0.12); }
+    .payment-option i { font-size: 1.4rem; margin-bottom: 2px; }
+    .payment-option .pm-name { font-weight: 700; font-size: 0.9rem; color: var(--navy); }
+    .payment-option .pm-desc { font-size: 0.72rem; color: var(--text-muted); line-height: 1.3; }
+    .payment-option[data-method="mpesa"] i { color: #4CAF50; }
+    .payment-option[data-method="bank"] i { color: var(--blue); }
+    .payment-option[data-method="paypal"] i { color: #0070BA; }
+    .payment-option[data-method="crypto"] i { color: var(--orange); }
+    .payment-option .check-icon { position: absolute; top: 12px; right: 12px; font-size: 0.9rem; color: var(--blue); opacity: 0; transition: var(--transition); }
+    .payment-option.selected .check-icon { opacity: 1; }
+    .payment-details-container { background: var(--gray-bg); border-radius: var(--radius-sm); padding: 20px 22px; margin: 16px 0 20px; border: 1.5px dashed var(--blue-soft); animation: fadeSlide 0.25s ease; }
+    .payment-details-container .pd-title { font-weight: 700; font-size: 0.9rem; color: var(--navy); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .payment-details-container .pd-title i { color: var(--blue); font-size: 1rem; }
+    .pd-field { margin-bottom: 14px; }
+    .pd-field:last-child { margin-bottom: 0; }
+    .pd-field label { display: block; font-weight: 600; font-size: 0.82rem; color: var(--navy); margin-bottom: 5px; }
+    .pd-field label .required { color: var(--red); margin-left: 2px; }
+    .pd-field input, .pd-field select { width: 100%; padding: 12px 14px; border: 1.5px solid var(--gray-border); border-radius: 10px; font-size: 0.92rem; font-family: inherit; color: var(--text-dark); background: var(--white); transition: var(--transition); outline: none; }
+    .pd-field input:focus, .pd-field select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(30,109,255,0.10); }
+    .pd-field input::placeholder { color: #94A3B8; }
+    .pd-hint { font-size: 0.72rem; color: var(--text-muted); margin-top: 4px; line-height: 1.3; }
+    .pd-hint.warning { color: #B45309; background: #FEF3C7; padding: 6px 10px; border-radius: 8px; margin-top: 6px; }
+    .pd-hint.warning i { color: #D97706; margin-right: 4px; }
+    .pd-hint.recommended { color: #065F46; background: #D1FAE5; padding: 6px 10px; border-radius: 8px; margin-top: 6px; font-weight: 600; }
+    .pd-hint.recommended i { color: var(--green); margin-right: 4px; }
+    .btn-submit-withdraw { width: 100%; padding: 16px; border: none; border-radius: 60px; background: linear-gradient(135deg, var(--orange), #FBBF24); color: var(--navy); font-weight: 800; font-size: 1rem; font-family: inherit; cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; box-shadow: 0 6px 18px rgba(245,158,11,0.35); letter-spacing: 0.01em; }
+    .btn-submit-withdraw:hover { background: linear-gradient(135deg, #D97706, var(--orange)); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(245,158,11,0.45); }
+    .btn-submit-withdraw:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .withdraw-info-card { background: var(--white); border-radius: var(--radius); padding: 28px 30px; box-shadow: var(--shadow-sm); border: 1px solid var(--gray-border); border-left: 5px solid var(--purple); }
+    .withdraw-info-card h3 { font-size: 1.2rem; font-weight: 700; color: var(--navy); margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+    .withdraw-info-card h3 i { color: var(--purple); }
+    .process-steps { display: flex; flex-direction: column; gap: 16px; margin-bottom: 28px; }
+    .process-step { display: flex; align-items: flex-start; gap: 14px; padding: 12px; border-radius: var(--radius-sm); background: var(--gray-bg); transition: var(--transition); }
+    .process-step:hover { background: var(--blue-light); transform: translateX(4px); }
+    .step-number { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--navy); color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; box-shadow: 0 4px 10px rgba(10,25,47,0.2); }
+    .step-content .step-title { font-weight: 700; font-size: 0.92rem; color: var(--navy); margin-bottom: 2px; }
+    .step-content .step-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; }
+    .info-notes h4 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .info-notes h4 i { color: var(--orange); }
+    .info-notes ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .info-notes li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.82rem; color: var(--text-muted); line-height: 1.45; }
+    .info-notes li i { color: var(--green); font-size: 0.9rem; margin-top: 2px; flex-shrink: 0; }
+    .withdraw-success-msg { background: #D1FAE5; border: 1px solid var(--green); color: #065F46; padding: 16px 22px; border-radius: var(--radius-sm); display: flex; align-items: center; gap: 12px; font-weight: 500; font-size: 0.92rem; margin-top: 20px; animation: fadeSlide 0.3s ease; }
+    .withdraw-success-msg i { font-size: 1.4rem; color: var(--green); }
+
+    /* ===== ACTIVATION MODAL (new) ===== */
+    .activation-modal {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(10, 25, 47, 0.85);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      animation: fadeIn 0.3s ease;
+    }
+    .activation-modal-card {
+      background: linear-gradient(145deg, #ffffff, #f0f4ff);
+      border-radius: 32px;
+      padding: 40px 44px;
+      max-width: 480px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+    }
+    .activation-modal-card .activation-icon {
+      font-size: 3.5rem;
+      color: var(--gold);
+      margin-bottom: 16px;
+      animation: bounce 1s infinite alternate;
+    }
+    .activation-modal-card h2 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .activation-modal-card p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+    .activation-modal-card p strong {
+      color: var(--navy);
+    }
+    .activation-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-activation-cancel {
+      background: transparent;
+      border: 2px solid var(--gray-border);
+      color: var(--text-muted);
+      padding: 14px 36px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: var(--transition);
+      flex: 1;
+      min-width: 130px;
+    }
+    .btn-activation-cancel:hover {
+      border-color: var(--red);
+      color: var(--red);
+      background: #FEF2F2;
+    }
+    .btn-activation-accept {
+      background: linear-gradient(135deg, var(--green), #34D399);
+      color: white;
+      border: none;
+      padding: 14px 36px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: var(--transition);
+      flex: 1;
+      min-width: 130px;
+      box-shadow: 0 6px 20px rgba(16,185,129,0.35);
+    }
+    .btn-activation-accept:hover {
+      background: linear-gradient(135deg, #059669, var(--green));
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(16,185,129,0.45);
+    }
+
+    /* ===== PROFILE PAGE ===== */
+    .profile-page { padding: 32px 0 40px; animation: fadeSlide 0.35s ease; }
+    .profile-title { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.02em; background: linear-gradient(135deg, #0A192F, #1E6DFF, #8B5CF6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 4px; }
+    .profile-sub { color: var(--text-muted); font-size: 1rem; margin-bottom: 28px; }
+    .profile-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: start; }
+    @media (max-width: 900px) { .profile-grid { grid-template-columns: 1fr; } }
+    .profile-card { background: var(--white); border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow-md); border: 1px solid var(--gray-border); border-top: 5px solid var(--purple); }
+    .profile-card h2 { font-size: 1.5rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+    .profile-card h2 i { color: var(--purple); font-size: 1.3rem; }
+    .profile-card .profile-desc { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 24px; }
+    .profile-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 600px) { .profile-form .form-row { grid-template-columns: 1fr; } }
+    .profile-form .form-group { margin-bottom: 20px; }
+    .profile-form label { display: block; font-weight: 600; font-size: 0.88rem; color: var(--navy); margin-bottom: 8px; }
+    .profile-form label i { color: var(--blue); margin-right: 6px; font-size: 0.9rem; }
+    .profile-form .form-input { width: 100%; padding: 14px 16px; border: 1.5px solid var(--gray-border); border-radius: var(--radius-sm); font-size: 0.95rem; font-family: inherit; color: var(--text-dark); background: var(--gray-bg); transition: var(--transition); outline: none; }
+    .profile-form .form-input:focus { border-color: var(--purple); box-shadow: 0 0 0 4px rgba(139,92,246,0.12); background: var(--white); }
+    .profile-form .form-input[readonly] { background: #F1F5F9; color: var(--text-muted); cursor: not-allowed; }
+    .status-active { display: inline-flex; align-items: center; gap: 6px; background: #D1FAE5; color: #065F46; padding: 6px 16px; border-radius: 30px; font-size: 0.85rem; font-weight: 700; }
+    .status-active i { color: var(--green); font-size: 0.8rem; }
+    .btn-update-profile { background: linear-gradient(135deg, var(--purple), #A78BFA); color: white; border: none; padding: 14px 28px; border-radius: 60px; font-weight: 700; font-size: 1rem; font-family: inherit; cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; gap: 10px; margin-top: 8px; box-shadow: 0 6px 18px rgba(139,92,246,0.35); }
+    .btn-update-profile:hover { background: linear-gradient(135deg, #7C3AED, var(--purple)); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(139,92,246,0.45); }
+    .account-summary-card { background: var(--white); border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow-md); border: 1px solid var(--gray-border); border-top: 5px solid var(--gold); }
+    .account-summary-card h2 { font-size: 1.5rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+    .account-summary-card h2 i { color: var(--gold); font-size: 1.3rem; }
+    .account-summary-card .summary-desc { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 24px; }
+    .summary-list { display: flex; flex-direction: column; gap: 0; }
+    .summary-item { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--gray-border); flex-wrap: wrap; gap: 8px; }
+    .summary-item:last-child { border-bottom: none; }
+    .summary-label { font-weight: 600; font-size: 0.92rem; color: var(--navy); display: flex; align-items: center; gap: 8px; }
+    .summary-label i { color: var(--blue); font-size: 1rem; width: 20px; text-align: center; }
+    .summary-value { font-weight: 700; font-size: 1rem; color: var(--text-dark); font-variant-numeric: tabular-nums; }
+    .summary-value.earnings { color: var(--green); }
+    .summary-value.rating { color: var(--gold); letter-spacing: 2px; }
+    .summary-timestamp { font-size: 0.75rem; color: var(--text-muted); text-align: right; margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--gray-border); }
+    .summary-timestamp i { margin-right: 4px; color: var(--text-muted); }
+
+    /* ===== REFERRAL & CASHBACK ===== */
+    .referral-card, .cashback-card { background: var(--white); border-radius: var(--radius); padding: 28px 30px; box-shadow: var(--shadow-sm); border: 1px solid var(--gray-border); margin-top: 24px; }
+    .referral-card { border-left: 5px solid var(--teal); }
+    .cashback-card { border-left: 5px solid var(--gold); }
+    .referral-card h3, .cashback-card h3 { font-size: 1.2rem; font-weight: 700; color: var(--navy); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .referral-card h3 i { color: var(--teal); }
+    .cashback-card h3 i { color: var(--gold); }
+    .referral-link-box { display: flex; align-items: center; gap: 10px; background: var(--gray-bg); border-radius: 60px; padding: 6px 6px 6px 20px; border: 1.5px solid var(--gray-border); margin-bottom: 14px; }
+    .referral-link-box input { flex: 1; border: none; background: transparent; font-size: 0.9rem; font-family: inherit; color: var(--navy); font-weight: 600; outline: none; min-width: 0; }
+    .btn-copy-referral { background: linear-gradient(135deg, var(--teal), #2DD4BF); color: white; border: none; padding: 10px 20px; border-radius: 60px; font-weight: 700; font-size: 0.85rem; font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: var(--transition); white-space: nowrap; }
+    .btn-copy-referral:hover { background: linear-gradient(135deg, #0D9488, var(--teal)); transform: scale(1.03); }
+    .referral-note { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; background: #F0FDFA; padding: 12px 16px; border-radius: 12px; border: 1px dashed #99F6E4; }
+    .referral-note i { color: var(--teal); margin-right: 4px; }
+    .cashback-balance-display { display: flex; align-items: center; justify-content: space-between; background: #FFFBEB; border-radius: 16px; padding: 16px 20px; border: 1.5px solid #FDE68A; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+    .cashback-balance-display .cb-label { font-weight: 600; font-size: 0.9rem; color: var(--navy); display: flex; align-items: center; gap: 8px; }
+    .cashback-balance-display .cb-label i { color: var(--gold); }
+    .cashback-balance-display .cb-amount { font-size: 1.5rem; font-weight: 800; color: #B45309; font-variant-numeric: tabular-nums; }
+    .btn-redeem-cashback { width: 100%; padding: 14px; border: none; border-radius: 60px; background: linear-gradient(135deg, var(--gold), #FCD34D); color: var(--navy); font-weight: 800; font-size: 0.95rem; font-family: inherit; cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 14px rgba(251,191,36,0.4); }
+    .btn-redeem-cashback:hover { background: linear-gradient(135deg, #D97706, var(--gold)); transform: translateY(-2px); }
+    .btn-redeem-cashback:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .cashback-hint { font-size: 0.78rem; color: var(--text-muted); margin-top: 10px; text-align: center; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .toolbar { flex-direction: column; align-items: stretch; }
+      .filter-group { justify-content: flex-start; }
+      .detail-title { font-size: 1.6rem; }
+      .details-panel { padding: 24px; }
+      .nav-content { flex-direction: column; align-items: stretch; }
+      .nav-links { justify-content: space-between; }
+      .logo { font-size: 1.4rem; }
+      .withdraw-title, .profile-title, .menu-title { font-size: 1.7rem; }
+      .balance-card { padding: 22px; }
+      .balance-card-left .big-balance { font-size: 1.9rem; }
+      .bottom-nav-item { font-size: 0.65rem; padding: 8px 6px 6px; }
+      .bottom-nav-item i { font-size: 1.2rem; }
+      .menu-panel { padding: 24px; }
+      .ad-grid { grid-template-columns: 1fr 1fr; }
+      .community-conversation { padding: 24px; }
+      .auth-card { padding: 32px 28px; }
+    }
+    @media (max-width: 600px) {
+      .nav-links a:not(.balance-display) { display: none; }
+      .container { padding: 0 16px; }
+      .assignment-grid { grid-template-columns: 1fr; }
+      .page-title { font-size: 1.6rem; }
+      .card-title { font-size: 1.1rem; }
+      .celebration-card { padding: 32px 24px; }
+      .celebration-card h2 { font-size: 1.5rem; }
+      .bottom-nav-item { padding: 6px 4px 4px; font-size: 0.6rem; max-width: 80px; }
+      .bottom-nav-item i { font-size: 1.1rem; }
+      .logo span { font-size: 1.2rem; }
+      .logo i { font-size: 1.1rem; padding: 8px; }
+      .withdraw-form-card { padding: 22px; }
+      .withdraw-info-card { padding: 22px; }
+      .payment-methods { grid-template-columns: 1fr 1fr; }
+      .profile-card { padding: 22px; }
+      .account-summary-card { padding: 22px; }
+      .menu-panel { padding: 20px 16px; }
+      .ad-grid { grid-template-columns: 1fr; }
+      .review-meta-bar { flex-direction: column; align-items: flex-start; }
+      .community-conversation { padding: 20px 16px; }
+      .community-conversation h3 { font-size: 1.3rem; }
+      .conv-prize-badge { font-size: 0.95rem; padding: 8px 18px; }
+      .activation-modal-card { padding: 28px 20px; }
+      .activation-modal-card h2 { font-size: 1.3rem; }
+      .activation-actions { flex-direction: column; }
+      .auth-card { padding: 28px 20px; border-radius: 28px; }
+      .auth-logo span { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== AUTH OVERLAY (LOGIN / SIGNUP) ===== -->
+  <div id="authOverlay" class="auth-overlay">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <i class="fas fa-feather-alt"></i>
+        <span>Acade Writers</span>
+      </div>
+      <p class="auth-subtitle">Your gateway to health &amp; environment assignments</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">
+          <i class="fas fa-sign-in-alt" style="margin-right:6px;"></i> Log In
+        </button>
+        <button class="auth-tab" id="tabSignup" onclick="switchAuthTab('signup')">
+          <i class="fas fa-user-plus" style="margin-right:6px;"></i> Sign Up
+        </button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="loginForm">
+        <div id="loginError" class="auth-error hidden">
+          <i class="fas fa-exclamation-circle"></i>
+          <span id="loginErrorText">Invalid phone number or password.</span>
+        </div>
+        <div id="loginSuccess" class="auth-success hidden">
+          <i class="fas fa-check-circle"></i>
+          <span>Login successful! Redirecting…</span>
+        </div>
+        <div class="auth-form-group">
+          <label><i class="fas fa-phone"></i> Phone Number</label>
+          <div class="auth-input-wrapper">
+            <i class="fas fa-phone input-icon"></i>
+            <input type="tel" id="loginPhone" placeholder="e.g. +254 712 345 678" autocomplete="tel">
+          </div>
+        </div>
+        <div class="auth-form-group">
+          <label><i class="fas fa-lock"></i> Password</label>
+          <div class="auth-input-wrapper">
+            <i class="fas fa-lock input-icon"></i>
+            <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password">
+            <button class="auth-password-toggle" onclick="togglePasswordVisibility('loginPassword', this)" type="button">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        <button class="auth-submit" onclick="handleLogin()">
+          <i class="fas fa-sign-in-alt"></i> Log In
+        </button>
+        <p class="auth-footer-text">
+          Don't have an account? <a onclick="switchAuthTab('signup')">Sign up here</a>
+        </p>
+      </div>
+
+      <!-- SIGNUP FORM -->
+      <div id="signupForm" class="hidden">
+        <div id="signupError" class="auth-error hidden">
+          <i class="fas fa-exclamation-circle"></i>
+          <span id="signupErrorText">Please fill in all fields.</span>
+        </div>
+        <div id="signupSuccess" class="auth-success hidden">
+          <i class="fas fa-check-circle"></i>
+          <span>Account created! You can now log in.</span>
+        </div>
+        <div class="auth-form-group">
+          <label><i class="fas fa-user"></i> Full Names</label>
+          <div class="auth-input-wrapper">
+            <i class="fas fa-user input-icon"></i>
+            <input type="text" id="signupFullName" placeholder="e.g. John Doe" autocomplete="name">
+          </div>
+        </div>
+        <div class="auth-form-group">
+          <label><i class="fas fa-envelope"></i> Gmail Address</label>
+          <div class="auth-input-wrapper">
+            <i class="fas fa-envelope input-icon"></i>
+            <input type="email" id="signupEmail" placeholder="e.g. johndoe@gmail.com" autocomplete="email">
+          </div>
+        </div>
+        <div class="auth-form-group">
+          <label><i class="fas fa-phone"></i> Phone Number</label>
+          <div class="auth-input-wrapper">
+            <i class="fas fa-phone input-icon"></i>
+            <input type="tel" id="signupPhone" placeholder="e.g. +254 712 345 678" autocomplete="tel">
+          </div>
+        </div>
+        <div class="auth-form-group">
+          <label><i class="fas fa-lock"></i> Password</label>
+          <div class="auth-input-wrapper">
+            <i class="fas fa-lock input-icon"></i>
+            <input type="password" id="signupPassword" placeholder="Create a password (min. 4 characters)" autocomplete="new-password">
+            <button class="auth-password-toggle" onclick="togglePasswordVisibility('signupPassword', this)" type="button">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        <button class="auth-submit" onclick="handleSignup()">
+          <i class="fas fa-user-plus"></i> Create Account
+        </button>
+        <p class="auth-footer-text">
+          Already have an account? <a onclick="switchAuthTab('login')">Log in here</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== NEGATIVE ADVERT BANNER ===== -->
+  <div class="negative-ad">
+    <i class="fas fa-exclamation-triangle"></i>
+    <span class="ad-strong">WARNING:</span> Don't let deadlines slip! Late submissions cost you <span class="ad-strong">KES 500–2,000</span> in penalties. 
+    <i class="fas fa-hourglass-end"></i> Only <span class="ad-strong">14 slots left</span> at this price — secure yours now! 
+    <i class="fas fa-exclamation-triangle"></i>
+  </div>
+
+  <!-- ===== MOVING TICKER (random withdrawals) ===== -->
+  <div class="ticker-wrapper">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="container nav-content">
+      <div class="logo" onclick="showDashboard()">
+        <i class="fas fa-feather-alt"></i>
+        <span>Acade Writers</span>
+      </div>
+      <div class="nav-links">
+        <a href="#" class="active" onclick="showDashboard(); return false;">Dashboard</a>
+        <div class="balance-display">
+          <i class="fas fa-wallet"></i>
+          <span>Balance:</span>
+          <span class="balance-amount" id="accountBalance">KES 0</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== DASHBOARD (Jobs) ===== -->
+  <main id="dashboardView" class="dashboard hidden">
+    <div class="container">
+      <h1 class="page-title">Social Health &amp; Environment Assignments</h1>
+      <p class="page-sub" id="assignmentCount">200 assignments available. Each assignment has a price between KES 470 and KES 1,860.</p>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Search by title or keyword..." oninput="resetPagination(); renderAssignments()">
+        </div>
+        <div class="filter-group">
+          <select id="courseFilter" class="filter-select" onchange="resetPagination(); renderAssignments()">
+            <option value="all">All Courses</option>
+          </select>
+          <select id="statusFilter" class="filter-select" onchange="resetPagination(); renderAssignments()">
+            <option value="all">All Status</option>
+            <option value="New">New</option>
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+            <option value="Overdue">Overdue</option>
+          </select>
+          <select id="deadlineFilter" class="filter-select" onchange="resetPagination(); renderAssignments()">
+            <option value="all">All Deadlines</option>
+            <option value="week">Due this week</option>
+            <option value="month">Due this month</option>
+          </select>
+          <select id="sortSelect" class="sort-select" onchange="resetPagination(); renderAssignments()">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="deadline">Upcoming deadline</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="assignmentGrid" class="assignment-grid"></div>
+
+      <div id="detailsPanel" class="details-panel hidden"></div>
+    </div>
+  </main>
+
+  <!-- ===== MENU PAGE (Full page, was overlay) ===== -->
+  <main id="menuView" class="menu-page">
+    <div class="container">
+      <h1 class="menu-title">Community Hub</h1>
+      <p class="menu-sub">Sponsored offers and what writers are saying right now.</p>
+
+      <div class="menu-panel">
+        <!-- Advertisements -->
+        <div class="ads-section">
+          <h3><i class="fas fa-tags"></i> Featured Advertisements</h3>
+          <div class="ad-grid" id="adsGrid">
+            <!-- Ads will be rendered here -->
+          </div>
+        </div>
+
+        <!-- Reviews -->
+        <div class="reviews-section">
+          <h3><i class="fas fa-comments"></i> Latest Reviews</h3>
+          <div class="review-meta-bar">
+            <div class="avg-rating">
+              <span class="stars" id="avgStars">★★★★☆</span>
+              <span id="avgRatingValue">4.3</span> / 5
+            </div>
+            <span class="review-count" id="reviewCount">50+ reviews</span>
+            <span class="refresh-timer" id="refreshTimer"><i class="fas fa-sync-alt"></i> refreshing in 5:00</span>
+          </div>
+          <div class="reviews-list" id="reviewsList">
+            <!-- Reviews will be rendered here -->
+          </div>
+        </div>
+
+        <!-- NEW: Community Conversation Section -->
+        <div class="community-conversation" id="communityConversation">
+          <h3><i class="fas fa-comment-dots"></i> A conversation with our community</h3>
+          <p class="conv-sub">
+            <strong>Your voice. Better platform.</strong><br>
+            You’re the reason Acade Writers exists. Tell us what you love and what would help you thrive.
+          </p>
+          <div class="conv-prize-badge">
+            <i class="fas fa-gift"></i>
+            <div>
+              As a thank you — <strong>Ksh 5,000 prize draw</strong>
+              <small>Chance to win when you share your feedback</small>
+            </div>
+          </div>
+          <div class="conv-input-group">
+            <textarea id="communityFeedbackInput" placeholder="Share your thoughts, suggestions, or a quick review… What do you love? What could be better?"></textarea>
+          </div>
+          <div class="conv-actions">
+            <button class="btn-conv-submit" id="btnSubmitFeedback" onclick="submitCommunityFeedback()">
+              <i class="fas fa-paper-plane"></i> Submit feedback &amp; enter draw
+            </button>
+            <button class="btn-conv-clear" onclick="clearCommunityFeedback()">
+              <i class="fas fa-eraser"></i> Clear
+            </button>
+            <span class="conv-saved-indicator" id="convSavedIndicator">
+              <i class="fas fa-check-circle"></i> Draft saved
+            </span>
+          </div>
+          <div id="convFeedbackSuccess" class="conv-feedback hidden">
+            <i class="fas fa-check-circle"></i>
+            <span>Thank you! Your feedback has been recorded. You’re automatically entered into the Ksh 5,000 prize draw. Winners are announced weekly.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== WITHDRAW PAGE ===== -->
+  <main id="withdrawView" class="withdraw-page hidden">
+    <div class="container">
+      <div class="withdraw-header">
+        <h1 class="withdraw-title">Withdraw Funds</h1>
+        <p class="withdraw-sub">Request a payout from your Acade Writers wallet.</p>
+      </div>
+
+      <div class="balance-card">
+        <div class="balance-card-left">
+          <h3><i class="fas fa-wallet" style="margin-right:6px;"></i> Available Balance</h3>
+          <div class="big-balance">Ksh <span id="withdrawBalance">0</span> <small>KES</small></div>
+        </div>
+        <div class="balance-card-right">
+          <i class="fas fa-shield-alt"></i>
+          <span>Minimum withdrawal: Ksh 1,000</span>
+        </div>
+      </div>
+
+      <div class="withdraw-grid">
+        <div class="withdraw-form-card">
+          <h2><i class="fas fa-hand-holding-usd"></i> Request Withdrawal</h2>
+          <p class="form-desc">Fill in the amount and choose your preferred payment method.</p>
+
+          <div class="form-group">
+            <label>Withdrawal Amount (KES) <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <span class="currency-prefix">Ksh</span>
+              <input type="number" id="withdrawAmountInput" class="form-input" placeholder="e.g. 1000" min="1000" step="100">
+            </div>
+            <div class="input-hint">
+              <span class="min-amount">Minimum: Ksh 1,000.00</span>
+              <span class="avail-amount">Available: Ksh <span id="availHint">0.00</span></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Payment Method <span class="required">*</span></label>
+            <div class="payment-methods" id="paymentMethods">
+              <div class="payment-option" data-method="mpesa" onclick="selectPaymentMethod('mpesa')">
+                <i class="fas fa-mobile-alt"></i>
+                <span class="pm-name">M-Pesa</span>
+                <span class="pm-desc">Fast payouts to Kenyan mobile wallets.</span>
+                <i class="fas fa-check-circle check-icon"></i>
+              </div>
+              <div class="payment-option" data-method="bank" onclick="selectPaymentMethod('bank')">
+                <i class="fas fa-university"></i>
+                <span class="pm-name">Bank Transfer</span>
+                <span class="pm-desc">Direct transfer to your bank account.</span>
+                <i class="fas fa-check-circle check-icon"></i>
+              </div>
+              <div class="payment-option" data-method="paypal" onclick="selectPaymentMethod('paypal')">
+                <i class="fab fa-paypal"></i>
+                <span class="pm-name">PayPal</span>
+                <span class="pm-desc">Best option for international writers.</span>
+                <i class="fas fa-check-circle check-icon"></i>
+              </div>
+              <div class="payment-option" data-method="crypto" onclick="selectPaymentMethod('crypto')">
+                <i class="fab fa-bitcoin"></i>
+                <span class="pm-name">Crypto (USDT)</span>
+                <span class="pm-desc">Withdraw to your USDT wallet address.</span>
+                <i class="fas fa-check-circle check-icon"></i>
+              </div>
+            </div>
+          </div>
+
+          <div id="paymentDetailsContainer"></div>
+
+          <button class="btn-submit-withdraw" id="btnSubmitWithdraw" onclick="handleWithdrawButtonClick()">
+            <i class="fas fa-paper-plane"></i> Submit Withdrawal Request
+          </button>
+
+          <div id="withdrawSuccessMsg" class="withdraw-success-msg hidden">
+            <i class="fas fa-check-circle"></i>
+            <span id="withdrawSuccessText">Your withdrawal request has been submitted successfully! You will receive a notification once processed.</span>
+          </div>
+        </div>
+
+        <div class="withdraw-info-card">
+          <h3><i class="fas fa-route"></i> Withdrawal Process</h3>
+          <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 18px;">Here's what happens after you submit your request.</p>
+
+          <div class="process-steps">
+            <div class="process-step">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <div class="step-title">Submit Request</div>
+                <div class="step-desc">Fill out the form with your amount and payment details.</div>
+              </div>
+            </div>
+            <div class="process-step">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <div class="step-title">Admin Review</div>
+                <div class="step-desc">Our team reviews your withdrawal to confirm eligibility and balance.</div>
+              </div>
+            </div>
+            <div class="process-step">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <div class="step-title">Payment Processing</div>
+                <div class="step-desc">Once approved, funds are sent to your chosen payment method.</div>
+              </div>
+            </div>
+            <div class="process-step">
+              <div class="step-number">4</div>
+              <div class="step-content">
+                <div class="step-title">Confirmation</div>
+                <div class="step-desc">You'll receive a notification when your withdrawal is completed.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-notes">
+            <h4><i class="fas fa-exclamation-triangle"></i> Important Notes</h4>
+            <ul>
+              <li><i class="fas fa-check-circle"></i> First payout may have a short waiting period after your first completed job.</li>
+              <li><i class="fas fa-check-circle"></i> Minimum withdrawal amount is Ksh 1,000.00.</li>
+              <li><i class="fas fa-check-circle"></i> Make sure your payment details are correct to avoid delays.</li>
+              <li><i class="fas fa-check-circle"></i> Processing time is typically 24–48 hours on business days.</li>
+              <li><i class="fas fa-check-circle"></i> You can contact support if you have questions about your withdrawal.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== PROFILE PAGE ===== -->
+  <main id="profileView" class="profile-page hidden">
+    <div class="container">
+      <h1 class="profile-title">Your Profile</h1>
+      <p class="profile-sub">Manage your saved information and view your account summary.</p>
+
+      <div class="profile-grid">
+        <div class="profile-card">
+          <h2><i class="fas fa-user-edit"></i> Your Saved Information</h2>
+          <p class="profile-desc">These details are detected automatically from your account. You can update them below.</p>
+          <div class="profile-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label><i class="fas fa-user"></i> First Name</label>
+                <input type="text" class="form-input" id="profileFirstName" value="John" readonly>
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-user"></i> Last Name</label>
+                <input type="text" class="form-input" id="profileLastName" value="Doe" readonly>
+              </div>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-at"></i> Username</label>
+              <input type="text" class="form-input" id="profileUsername" value="johndoe_aw" readonly>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-circle"></i> Status</label>
+              <div class="status-active"><i class="fas fa-circle"></i> Active</div>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-envelope"></i> Email Address</label>
+              <input type="email" class="form-input" id="profileEmail" value="john.doe@example.com" readonly>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-phone"></i> Phone Number</label>
+              <input type="tel" class="form-input" id="profilePhone" value="+254 712 345 678" readonly>
+            </div>
+            <button class="btn-update-profile" onclick="updateProfileDetails()">
+              <i class="fas fa-save"></i> UPDATE DETAILS
+            </button>
+          </div>
+        </div>
+
+        <div class="account-summary-card">
+          <h2><i class="fas fa-chart-pie"></i> Your Account Summary</h2>
+          <p class="summary-desc">Live snapshot of your activity and earnings.</p>
+          <div class="summary-list">
+            <div class="summary-item">
+              <span class="summary-label"><i class="fas fa-clock"></i> Updated</span>
+              <span class="summary-value" id="summaryUpdated">—</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label"><i class="fas fa-coins"></i> Total Earnings</span>
+              <span class="summary-value earnings" id="summaryEarnings">KES 0</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label"><i class="fas fa-briefcase"></i> Total Jobs</span>
+              <span class="summary-value" id="summaryTotalJobs">0</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label"><i class="fas fa-cloud-upload-alt"></i> Submissions</span>
+              <span class="summary-value" id="summarySubmissions">0</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label"><i class="fas fa-star"></i> Rating</span>
+              <span class="summary-value rating" id="summaryRating">⭐⭐☆☆☆</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label"><i class="fas fa-calendar-alt"></i> Joined</span>
+              <span class="summary-value" id="summaryJoined">—</span>
+            </div>
+          </div>
+          <div class="summary-timestamp">
+            <i class="fas fa-sync-alt"></i> Auto-updated in real time
+          </div>
+        </div>
+      </div>
+
+      <div class="referral-card">
+        <h3><i class="fas fa-user-plus"></i> Refer & Earn</h3>
+        <div class="referral-link-box">
+          <input type="text" id="referralLinkInput" readonly value="https://acadewriters.com/ref/johndoe_aw">
+          <button class="btn-copy-referral" onclick="copyReferralLink()">
+            <i class="fas fa-copy"></i> Copy
+          </button>
+        </div>
+        <div class="referral-note">
+          <i class="fas fa-gift"></i> Share your referral link with friends. When they sign up and complete their first assignment, 
+          you get a <strong>KES 50 bonus</strong> instantly added to your cashback balance!
+        </div>
+      </div>
+
+      <div class="cashback-card">
+        <h3><i class="fas fa-gift"></i> Cashback & Bonus</h3>
+        <div class="cashback-balance-display">
+          <span class="cb-label"><i class="fas fa-piggy-bank"></i> Bonus Balance</span>
+          <span class="cb-amount" id="cashbackBalanceDisplay">KES 0</span>
+        </div>
+        <button class="btn-redeem-cashback" id="btnRedeemCashback" onclick="redeemCashback()" disabled>
+          <i class="fas fa-hand-holding-usd"></i> Redeem to Main Balance
+        </button>
+        <p class="cashback-hint">Minimum redemption: KES 1,000. Redeemed bonus is added to your main balance automatically.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== ACTIVATION MODAL ===== -->
+  <div id="activationModal" class="activation-modal hidden">
+    <div class="activation-modal-card">
+      <div class="activation-icon"><i class="fas fa-lock"></i></div>
+      <h2>Account Activation Required</h2>
+      <p>To proceed with your withdrawal, please make the <strong>lifetime payment of KES 50</strong> to activate your account.</p>
+      <div class="activation-actions">
+        <button class="btn-activation-cancel" onclick="closeActivationModal()">Cancel</button>
+        <button class="btn-activation-accept" onclick="acceptActivation()">Accept</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST ===== -->
+  <div id="toast" class="toast hidden">
+    <i class="fas fa-check-circle" style="color: #34D399;"></i>
+    <span id="toastMessage">Notification</span>
+  </div>
+
+  <!-- ===== BOTTOM NAV (4 buttons: Menu, Jobs, Withdraw, Profile) ===== -->
+  <div class="bottom-nav">
+    <button class="bottom-nav-item active" data-action="menu" onclick="handleBottomNav('menu')">
+      <i class="fas fa-bars"></i>
+      <span>Menu</span>
+    </button>
+    <button class="bottom-nav-item" data-action="jobs" onclick="handleBottomNav('jobs')">
+      <i class="fas fa-briefcase"></i>
+      <span>Jobs</span>
+    </button>
+    <button class="bottom-nav-item" data-action="withdraw" onclick="handleBottomNav('withdraw')">
+      <i class="fas fa-hand-holding-usd"></i>
+      <span>Withdraw</span>
+    </button>
+    <button class="bottom-nav-item" data-action="profile" onclick="handleBottomNav('profile')">
+      <i class="fas fa-user-circle"></i>
+      <span>Profile</span>
+    </button>
+  </div>
+
+  <script>
+    // ============================================================
+    // AUTHENTICATION SYSTEM
+    // ============================================================
+    const AUTH_STORAGE_KEY = 'acadeAuthUsers';
+    const SESSION_KEY = 'acadeSessionUser';
+
+    function getStoredUsers() {
+      try {
+        const data = localStorage.getItem(AUTH_STORAGE_KEY);
+        return data ? JSON.parse(data) : [];
+      } catch(e) { return []; }
+    }
+
+    function saveStoredUsers(users) {
+      try { localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(users)); } catch(e) {}
+    }
+
+    function findUserByPhone(phone) {
+      const users = getStoredUsers();
+      return users.find(u => u.phone.replace(/\s/g, '') === phone.replace(/\s/g, ''));
+    }
+
+    function setSessionUser(user) {
+      try { localStorage.setItem(SESSION_KEY, JSON.stringify(user)); } catch(e) {}
+    }
+
+    function getSessionUser() {
+      try {
+        const data = localStorage.getItem(SESSION_KEY);
+        return data ? JSON.parse(data) : null;
+      } catch(e) { return null; }
+    }
+
+    function clearSession() {
+      try { localStorage.removeItem(SESSION_KEY); } catch(e) {}
+    }
+
+    function switchAuthTab(tab) {
+      const loginForm = document.getElementById('loginForm');
+      const signupForm = document.getElementById('signupForm');
+      const tabLogin = document.getElementById('tabLogin');
+      const tabSignup = document.getElementById('tabSignup');
+
+      if (tab === 'login') {
+        loginForm.classList.remove('hidden');
+        signupForm.classList.add('hidden');
+        tabLogin.classList.add('active');
+        tabSignup.classList.remove('active');
+        document.getElementById('loginError').classList.add('hidden');
+        document.getElementById('loginSuccess').classList.add('hidden');
+      } else {
+        loginForm.classList.add('hidden');
+        signupForm.classList.remove('hidden');
+        tabLogin.classList.remove('active');
+        tabSignup.classList.add('active');
+        document.getElementById('signupError').classList.add('hidden');
+        document.getElementById('signupSuccess').classList.add('hidden');
+      }
+    }
+
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.innerHTML = '<i class="fas fa-eye-slash"></i>';
+      } else {
+        input.type = 'password';
+        btn.innerHTML = '<i class="fas fa-eye"></i>';
+      }
+    }
+
+    function showAuthError(form, message) {
+      const errorDiv = document.getElementById(form + 'Error');
+      const errorText = document.getElementById(form + 'ErrorText');
+      if (errorDiv && errorText) {
+        errorText.textContent = message;
+        errorDiv.classList.remove('hidden');
+        setTimeout(() => errorDiv.classList.add('hidden'), 5000);
+      }
+    }
+
+    function showAuthSuccess(form, message) {
+      const successDiv = document.getElementById(form + 'Success');
+      if (successDiv) {
+        successDiv.querySelector('span').textContent = message;
+        successDiv.classList.remove('hidden');
+        setTimeout(() => successDiv.classList.add('hidden'), 4000);
+      }
+    }
+
+    function handleSignup() {
+      const fullName = document.getElementById('signupFullName').value.trim();
+      const email = document.getElementById('signupEmail').value.trim();
+      const phone = document.getElementById('signupPhone').value.trim();
+      const password = document.getElementById('signupPassword').value;
+
+      // Validation
+      if (!fullName || !email || !phone || !password) {
+        showAuthError('signup', 'Please fill in all fields.');
+        return;
+      }
+      if (fullName.length < 2) {
+        showAuthError('signup', 'Please enter your full names.');
+        return;
+      }
+      if (!email.includes('@') || !email.includes('.')) {
+        showAuthError('signup', 'Please enter a valid Gmail address.');
+        return;
+      }
+      if (phone.replace(/\D/g, '').length < 7) {
+        showAuthError('signup', 'Please enter a valid phone number.');
+        return;
+      }
+      if (password.length < 4) {
+        showAuthError('signup', 'Password must be at least 4 characters.');
+        return;
+      }
+
+      // Check if phone already registered
+      if (findUserByPhone(phone)) {
+        showAuthError('signup', 'This phone number is already registered. Please log in.');
+        return;
+      }
+
+      // Split full name into first and last
+      const nameParts = fullName.split(' ');
+      const firstName = nameParts[0] || '';
+      const lastName = nameParts.slice(1).join(' ') || '';
+
+      // Save user
+      const users = getStoredUsers();
+      const newUser = {
+        id: 'user-' + Date.now(),
+        fullName: fullName,
+        firstName: firstName,
+        lastName: lastName,
+        email: email,
+        phone: phone,
+        password: password,
+        joined: new Date().toISOString()
+      };
+      users.push(newUser);
+      saveStoredUsers(users);
+
+      // Also update profile data in the main app
+      profileData.firstName = firstName;
+      profileData.lastName = lastName;
+      profileData.email = email;
+      profileData.phone = phone;
+      profileData.username = firstName.toLowerCase() + '_' + (lastName.toLowerCase().slice(0, 2) || 'aw');
+      profileData.joined = newUser.joined;
+      try { localStorage.setItem('acadeWritersProfile', JSON.stringify(profileData)); } catch(e) {}
+
+      // Show success and switch to login
+      showAuthSuccess('signup', 'Account created successfully! Please log in.');
+      setTimeout(() => {
+        switchAuthTab('login');
+        document.getElementById('loginPhone').value = phone;
+        document.getElementById('loginPassword').focus();
+      }, 1200);
+    }
+
+    function handleLogin() {
+      const phone = document.getElementById('loginPhone').value.trim();
+      const password = document.getElementById('loginPassword').value;
+
+      if (!phone || !password) {
+        showAuthError('login', 'Please enter your phone number and password.');
+        return;
+      }
+
+      const user = findUserByPhone(phone);
+      if (!user) {
+        showAuthError('login', 'No account found with this phone number. Please sign up first.');
+        return;
+      }
+      if (user.password !== password) {
+        showAuthError('login', 'Incorrect password. Please try again.');
+        return;
+      }
+
+      // Success - set session and unlock the app
+      setSessionUser(user);
+      showAuthSuccess('login', 'Login successful! Welcome back, ' + user.firstName + '!');
+
+      // Update profile data from logged-in user
+      profileData.firstName = user.firstName;
+      profileData.lastName = user.lastName;
+      profileData.email = user.email;
+      profileData.phone = user.phone;
+      profileData.username = user.firstName.toLowerCase() + '_' + (user.lastName.toLowerCase().slice(0, 2) || 'aw');
+      profileData.joined = user.joined;
+      try { localStorage.setItem('acadeWritersProfile', JSON.stringify(profileData)); } catch(e) {}
+
+      setTimeout(() => {
+        document.getElementById('authOverlay').classList.add('hidden');
+        // Refresh the profile display
+        populateProfileFields();
+        // Show dashboard by default after login
+        handleBottomNav('menu');
+        showToast('Welcome back, ' + user.firstName + '!');
+      }, 800);
+    }
+
+    // ============================================================
+    // MOCK DATA — EXPANDED TO 200+ JOBS, US POSTERS, PRICE 470-1860
+    // ============================================================
+    const coursePool = [
+      'PUBH 310', 'ENVH 420', 'ENVS 350', 'NUTR 320', 'PSYC 380',
+      'PUBH 415', 'ENVH 330', 'ENVS 410', 'NUTR 250', 'PSYC 420',
+      'PUBH 520', 'ENVH 510', 'ENVS 380', 'NUTR 410', 'PSYC 310'
+    ];
+    const institutionPool = [
+      'Department of Public Health', 'Department of Environmental Health',
+      'School of Environmental Studies', 'Department of Nutrition',
+      'Department of Psychology', 'Institute of Global Health',
+      'Centre for Sustainability', 'School of Community Medicine'
+    ];
+    const posterPool = [
+      'Dr. Emily Carter', 'Prof. Michael Reynolds', 'Dr. Sarah Thompson',
+      'Mr. James Rodriguez', 'Dr. Jennifer Lee', 'Prof. David Kim',
+      'Dr. Amanda Clark', 'Mr. Christopher Harris', 'Dr. Jessica Lewis',
+      'Prof. Matthew Walker', 'Dr. Ashley Young', 'Mr. Daniel King',
+      'Dr. Olivia Martinez', 'Prof. Andrew Wright', 'Dr. Rachel Green',
+      'Mr. Ryan Scott', 'Dr. Lauren Adams', 'Prof. Kevin Baker',
+      'Dr. Megan Turner', 'Mr. Justin Hall'
+    ];
+
+    const subjectAreaMap = {
+      'public health': 'Public Health',
+      'community health': 'Public Health',
+      'climate change': 'Environmental Health',
+      'environmental justice': 'Environmental Health',
+      'sustainable food': 'Nutrition & Sustainability',
+      'mental health': 'Mental Health',
+      'water sanitation': 'Environmental Health',
+      'air pollution': 'Environmental Health',
+      'food insecurity': 'Nutrition',
+      'waste management': 'Environmental Health',
+      'noise pollution': 'Environmental Health',
+      'green infrastructure': 'Environmental Health',
+      'pesticide': 'Environmental Health',
+      'heatwaves': 'Environmental Health',
+      'antibiotic resistance': 'Public Health',
+      'indoor air': 'Environmental Health',
+      'clean drinking water': 'Environmental Health',
+      'climate migration': 'Environmental Health',
+      'urban heat': 'Environmental Health',
+      'plastic pollution': 'Environmental Health',
+      'biodiversity': 'Environmental Health',
+      'transport emissions': 'Environmental Health',
+      'food deserts': 'Nutrition',
+      'occupational health': 'Public Health',
+      'radon': 'Environmental Health',
+      'lead contamination': 'Environmental Health',
+      'microplastics': 'Environmental Health',
+      'deforestation': 'Environmental Health',
+      'coastal erosion': 'Environmental Health',
+      'renewable energy': 'Environmental Health',
+      'sanitation workers': 'Public Health',
+      'environmental racism': 'Environmental Health',
+      'healthy building': 'Environmental Health',
+      'vector ecology': 'Public Health',
+      'water scarcity': 'Environmental Health',
+      'air quality index': 'Environmental Health',
+      'food waste': 'Nutrition',
+      'light pollution': 'Environmental Health',
+      'heavy metals': 'Environmental Health',
+      'soil contamination': 'Environmental Health',
+      'flooding': 'Environmental Health',
+      'wildfire smoke': 'Environmental Health',
+      'sustainable diets': 'Nutrition',
+      'pharmaceutical waste': 'Environmental Health',
+      'climate anxiety': 'Mental Health',
+      'green prescriptions': 'Public Health',
+      'active travel': 'Environmental Health',
+      'pesticide residues': 'Nutrition',
+      'antimicrobials': 'Public Health',
+      'noise barriers': 'Environmental Health',
+      'urban farming': 'Nutrition',
+      'sunscreen': 'Environmental Health',
+      'extreme weather': 'Environmental Health',
+      'ventilation': 'Public Health',
+      'chemical safety': 'Public Health',
+      'refugee camps': 'Public Health',
+      'drought': 'Environmental Health',
+      'coastal water quality': 'Environmental Health',
+      'wastewater surveillance': 'Public Health',
+      'environmental triggers': 'Public Health',
+      'obesity': 'Nutrition',
+      'food additives': 'Nutrition',
+      'radiation': 'Environmental Health',
+      'damp housing': 'Environmental Health',
+      'vehicle idling': 'Environmental Health',
+      'green space': 'Mental Health',
+      'climate adaptation': 'Environmental Health',
+      'pesticide-free': 'Nutrition',
+      'sustainable healthcare waste': 'Environmental Health',
+      'water fluoridation': 'Public Health',
+      'airborne microplastics': 'Environmental Health',
+      'heat stress': 'Public Health',
+      'food packaging': 'Nutrition',
+      'indoor mold': 'Environmental Health',
+      'urban trees': 'Environmental Health',
+      'healthy hospital food': 'Nutrition',
+      'hydraulic fracturing': 'Environmental Health',
+      'bike lanes': 'Public Health',
+      'plastic bag bans': 'Environmental Health',
+      'community gardens': 'Mental Health',
+      'clean cookstoves': 'Environmental Health',
+      'school bus emissions': 'Environmental Health',
+      'recycling programs': 'Environmental Health',
+      'green roofs': 'Environmental Health',
+      'pesticide drift': 'Environmental Health',
+      'mercury': 'Environmental Health',
+      'chemical spills': 'Public Health',
+      'ultrafine particles': 'Environmental Health',
+      'food safety': 'Nutrition',
+      'climate-resilient': 'Environmental Health',
+      'sanitation access': 'Public Health',
+      'air quality in subways': 'Environmental Health',
+      'herbicide exposure': 'Public Health',
+      'water conservation': 'Environmental Health',
+      'biodiversity & mental health': 'Mental Health',
+      'plastic microbeads': 'Environmental Health',
+      'environmental education': 'Environmental Health',
+      'noise exposure': 'Public Health',
+      'urban greenways': 'Public Health',
+      'pesticide use': 'Environmental Health',
+      'air quality near schools': 'Environmental Health',
+      'waterborne disease': 'Public Health',
+      'food labelling': 'Nutrition',
+      'heat action plans': 'Environmental Health',
+      'sanitation in informal settlements': 'Public Health',
+      'chemical exposure in e-waste': 'Environmental Health',
+      'climate change & mental health': 'Mental Health',
+      'vector control': 'Public Health',
+      'healthy aging': 'Public Health',
+      'nutrition in climate crises': 'Nutrition',
+      'environmental health literacy': 'Public Health',
+      'waste pickers': 'Public Health',
+      'road traffic noise': 'Environmental Health',
+      'antibiotic use': 'Public Health',
+      'coastal resilience': 'Environmental Health',
+      'air purifiers': 'Environmental Health',
+      'school gardens': 'Nutrition',
+      'noise & cognitive development': 'Public Health',
+      'water recycling': 'Environmental Health',
+      'food waste & greenhouse gases': 'Environmental Health',
+      'green jobs': 'Public Health',
+      'plastic pollution & wildlife': 'Environmental Health',
+      'drought & mental wellbeing': 'Mental Health',
+      'chemical safety in cosmetics': 'Public Health',
+      'urban heat & physical activity': 'Environmental Health',
+      'sanitation & child growth': 'Public Health',
+      'renewable energy & jobs': 'Environmental Health',
+      'indoor air & respiratory': 'Public Health',
+      'climate adaptation & equity': 'Environmental Health',
+      'pesticide bans': 'Environmental Health',
+      'waste management & emissions': 'Environmental Health',
+      'water scarcity & conflict': 'Environmental Health',
+      'air quality & dementia': 'Public Health',
+      'green spaces & social cohesion': 'Mental Health',
+      'food systems & biodiversity': 'Nutrition',
+      'chemical pollution & fertility': 'Public Health',
+      'flood resilience': 'Environmental Health',
+      'sustainable transport': 'Environmental Health',
+      'noise & mental health': 'Mental Health',
+      'water pollution & cancer': 'Environmental Health',
+      'climate education': 'Environmental Health',
+      'environmental health policy': 'Public Health',
+      'waste-to-energy': 'Environmental Health',
+      'sanitation & women\'s health': 'Public Health',
+      'air quality & pregnancy': 'Public Health',
+      'healthy sustainable diets': 'Nutrition',
+      'climate migration & health': 'Environmental Health',
+      'environmental justice & race': 'Environmental Health',
+      'plastic alternatives': 'Environmental Health',
+      'heatwaves & emergency planning': 'Environmental Health',
+      'water safety plans': 'Public Health',
+      'food security & climate': 'Nutrition',
+      'green infrastructure & health': 'Environmental Health',
+      'chemical mixtures': 'Environmental Health',
+      'urban agriculture & lead': 'Environmental Health',
+      'renewable energy & health co-benefits': 'Environmental Health',
+      'wastewater & antimicrobial resistance': 'Public Health',
+      'noise barriers & wellbeing': 'Environmental Health',
+      'indoor air & asthma': 'Environmental Health',
+      'sustainable hospitals': 'Environmental Health',
+      'climate communication': 'Environmental Health'
+    };
+
+    const assignmentTitles = [
+      'Community Health Needs Assessment', 'Climate Change & Vector-Borne Diseases',
+      'Environmental Justice & Air Quality', 'Sustainable Food Systems & Public Health',
+      'Mental Health in Urban Green Spaces', 'Water Sanitation & Hygiene in Rural Areas',
+      'Air Pollution & Respiratory Health', 'Food Insecurity & Nutritional Deficits',
+      'Waste Management & Community Health', 'Noise Pollution & Sleep Quality',
+      'Green Infrastructure & Mental Wellbeing', 'Pesticide Exposure & Farmworker Health',
+      'Heatwaves & Vulnerable Populations', 'Antibiotic Resistance & Environmental Spread',
+      'Indoor Air Quality in Schools', 'Access to Clean Drinking Water',
+      'Climate Migration & Health Systems', 'Urban Heat Islands & Mortality',
+      'Plastic Pollution & Human Health', 'Biodiversity Loss & Medicine Discovery',
+      'Transport Emissions & Childhood Asthma', 'Food Deserts & Obesity',
+      'Occupational Health in Green Industries', 'Radon Exposure & Lung Cancer',
+      'Lead Contamination in Water Systems', 'Microplastics in the Food Chain',
+      'Deforestation & Zoonotic Disease', 'Coastal Erosion & Mental Health',
+      'Renewable Energy & Public Health', 'Sanitation Workers & Occupational Risks',
+      'Environmental Racism & Health Disparities', 'Healthy Building Design',
+      'Vector Ecology in Urban Slums', 'Water Scarcity & Hygiene Behaviors',
+      'Air Quality Index & Public Warnings', 'Food Waste & Nutritional Loss',
+      'Light Pollution & Circadian Rhythms', 'Heavy Metals in Seafood',
+      'Soil Contamination & Crop Safety', 'Flooding & Waterborne Illness',
+      'Wildfire Smoke & Cardiovascular Risk', 'Sustainable Diets & Chronic Disease',
+      'Pharmaceutical Waste in Waterways', 'Climate Anxiety in Youth',
+      'Green Prescriptions & Primary Care', 'Active Travel & Air Quality',
+      'Pesticide Residues in Produce', 'Antimicrobials in Agriculture',
+      'Health Impacts of Noise Barriers', 'Urban Farming & Food Access',
+      'Sunscreen & Coral Reef Health', 'Extreme Weather & Emergency Response',
+      'Ventilation & Infectious Disease', 'Chemical Safety in Consumer Products',
+      'Sanitation in Refugee Camps', 'Drought & Nutritional Security',
+      'Coastal Water Quality & Recreation', 'Wastewater Surveillance for Disease',
+      'Environmental Triggers of Asthma', 'Obesity & Built Environment',
+      'Food Additives & Hypersensitivity', 'Radiation from Electronics',
+      'Damp Housing & Respiratory Health', 'Vehicle Idling & Local Pollution',
+      'Green Space Accessibility & Equity', 'Climate Adaptation & Health Costs',
+      'Pesticide-Free Schools', 'Sustainable Healthcare Waste',
+      'Water Fluoridation & Dental Health', 'Airborne Microplastics & Lungs',
+      'Heat Stress in Outdoor Workers', 'Noise & Cardiovascular Disease',
+      'Food Packaging Chemicals', 'Indoor Mold & Allergies',
+      'Urban Trees & Air Filtration', 'Healthy Hospital Food',
+      'Hydraulic Fracturing & Water', 'Bike Lanes & Injury Prevention',
+      'Plastic Bag Bans & Litter', 'Community Gardens & Wellbeing',
+      'Clean Cookstoves & Indoor Air', 'School Bus Emissions & Asthma',
+      'Recycling Programs & Health', 'Green Roofs & Stormwater',
+      'Pesticide Drift & Schools', 'Mercury in Fish & Pregnancy',
+      'Chemical Spills & Emergency Care', 'Ultrafine Particles & Brain Health',
+      'Food Safety in Street Vendors', 'Climate-Resilient Health Facilities',
+      'Sanitation Access & Gender Equity', 'Air Quality in Subways',
+      'Herbicide Exposure & Birth Outcomes', 'Water Conservation & Health',
+      'Renewable Energy & Air Quality', 'Biodiversity & Mental Health',
+      'Plastic Microbeads & Water', 'Environmental Education & Behavior',
+      'Noise Exposure in Neonatal Units', 'Urban Greenways & Physical Activity',
+      'Pesticide Use in Public Parks', 'Air Quality Near Schools',
+      'Waterborne Disease Surveillance', 'Food Labelling & Consumer Choice',
+      'Heat Action Plans & Cities', 'Sanitation in Informal Settlements',
+      'Chemical Exposure in E-Waste', 'Climate Change & Mental Health',
+      'Vector Control & Dengue', 'Healthy Aging & Environment',
+      'Nutrition in Climate Crises', 'Environmental Health Literacy',
+      'Waste Pickers & Health Risks', 'Road Traffic Noise & Sleep',
+      'Antibiotic Use in Livestock', 'Coastal Resilience & Health',
+      'Air Purifiers & Indoor Health', 'School Gardens & Nutrition',
+      'Noise & Cognitive Development', 'Water Recycling & Safety',
+      'Food Waste & Greenhouse Gases', 'Green Jobs & Worker Safety',
+      'Plastic Pollution & Wildlife', 'Drought & Mental Wellbeing',
+      'Chemical Safety in Cosmetics', 'Urban Heat & Physical Activity',
+      'Sanitation & Child Growth', 'Renewable Energy & Jobs',
+      'Indoor Air & Respiratory Infections', 'Climate Adaptation & Equity',
+      'Pesticide Bans & Health', 'Waste Management & Emissions',
+      'Water Scarcity & Conflict', 'Air Quality & Dementia',
+      'Green Spaces & Social Cohesion', 'Food Systems & Biodiversity',
+      'Chemical Pollution & Fertility', 'Flood Resilience & Health',
+      'Sustainable Transport & Health', 'Noise & Mental Health',
+      'Water Pollution & Cancer', 'Climate Education & Youth',
+      'Environmental Health Policy', 'Waste-to-Energy & Air Quality',
+      'Sanitation & Women\'s Health', 'Air Quality & Pregnancy',
+      'Healthy Sustainable Diets', 'Climate Migration & Health',
+      'Environmental Justice & Race', 'Plastic Alternatives & Health',
+      'Heatwaves & Emergency Planning', 'Water Safety Plans',
+      'Food Security & Climate', 'Green Infrastructure & Health',
+      'Chemical Mixtures & Health', 'Urban Agriculture & Lead',
+      'Renewable Energy & Health Co-Benefits', 'Wastewater & Antimicrobial Resistance',
+      'Noise Barriers & Wellbeing', 'Indoor Air & Asthma',
+      'Sustainable Hospitals & Waste', 'Climate Communication & Health'
+    ];
+
+    function randomPrice() {
+      return Math.floor(Math.random() * (1860 - 470 + 1)) + 470;
+    }
+
+    function randomPages() {
+      return Math.floor(Math.random() * 6) + 1;
+    }
+
+    function randomDueDate() {
+      const now = new Date();
+      const days = Math.floor(Math.random() * 30) + 3;
+      const due = new Date(now);
+      due.setDate(now.getDate() + days);
+      return due.toISOString().split('T')[0];
+    }
+
+    function detectSubjectArea(title) {
+      const lowerTitle = title.toLowerCase();
+      for (const [key, value] of Object.entries(subjectAreaMap)) {
+        if (lowerTitle.includes(key)) {
+          return value;
+        }
+      }
+      if (lowerTitle.includes('health') || lowerTitle.includes('disease') || lowerTitle.includes('asthma') || lowerTitle.includes('cancer') || lowerTitle.includes('obesity') || lowerTitle.includes('mental')) {
+        return 'Public Health';
+      }
+      if (lowerTitle.includes('environment') || lowerTitle.includes('climate') || lowerTitle.includes('pollution') || lowerTitle.includes('water') || lowerTitle.includes('air') || lowerTitle.includes('waste')) {
+        return 'Environmental Health';
+      }
+      if (lowerTitle.includes('food') || lowerTitle.includes('nutrition') || lowerTitle.includes('diet')) {
+        return 'Nutrition';
+      }
+      return 'Public Health & Environment';
+    }
+
+    let assignments = [];
+    const totalJobs = 200;
+
+    for (let i = 1; i <= totalJobs; i++) {
+      const course = coursePool[(i - 1) % coursePool.length];
+      const institution = institutionPool[(i - 1) % institutionPool.length];
+      const title = assignmentTitles[(i - 1) % assignmentTitles.length];
+      const id = 'job-' + String(i).padStart(3, '0');
+      const postedBy = posterPool[(i - 1) % posterPool.length];
+      const dueDate = randomDueDate();
+      const pages = randomPages();
+      const price = randomPrice();
+      const subjectArea = detectSubjectArea(title);
+
+      assignments.push({
+        id: id,
+        title: title,
+        course: course,
+        institution: institution,
+        postedBy: postedBy,
+        description: 'Analyze and propose solutions for ' + title.toLowerCase() + '. Focus on social health and environmental sustainability.',
+        fullInstructions: 'Conduct a thorough investigation of "' + title + '". Use at least three credible sources, analyze the health and environmental impacts, and propose evidence-based interventions. Include a stakeholder analysis and policy recommendations. Submit a structured report.',
+        postedDate: '2025-04-01',
+        deadline: dueDate,
+        status: 'New',
+        submittedFile: null,
+        price: price,
+        pages: pages,
+        subjectArea: subjectArea,
+        attachments: [
+          { name: 'Guidelines_' + id + '.pdf', type: 'pdf', url: '#' },
+          { name: 'Template_' + id + '.docx', type: 'docx', url: '#' }
+        ],
+        externalLinks: [
+          { name: 'WHO Health & Environment', url: 'https://www.who.int/health-topics/environmental-health' },
+          { name: 'CDC Environmental Health', url: 'https://www.cdc.gov/environmental-health/' }
+        ],
+        learningObjectives: [
+          'Understand the link between environment and public health.',
+          'Apply analytical frameworks to real-world scenarios.',
+          'Develop evidence-based recommendations.'
+        ],
+        format: 'PDF report',
+        wordCount: '2000–2500 words',
+        referencing: 'APA 7th Edition',
+        gradingCriteria: 'Content (40%), Analysis (30%), Recommendations (20%), Presentation (10%)'
+      });
+    }
+
+    // ============================================================
+    // STATE & HELPERS
+    // ============================================================
+    let currentView = 'menu';
+    let currentAssignmentId = null;
+    let displayedCount = 12;
+    const BATCH_SIZE = 12;
+
+    let accountBalance = 0;
+    let cashbackBalance = 0;
+    let selectedPaymentMethod = null;
+
+    const dashboardView = document.getElementById('dashboardView');
+    const menuView = document.getElementById('menuView');
+    const withdrawView = document.getElementById('withdrawView');
+    const profileView = document.getElementById('profileView');
+    const detailsPanel = document.getElementById('detailsPanel');
+    const assignmentGrid = document.getElementById('assignmentGrid');
+    const searchInput = document.getElementById('searchInput');
+    const courseFilter = document.getElementById('courseFilter');
+    const statusFilter = document.getElementById('statusFilter');
+    const deadlineFilter = document.getElementById('deadlineFilter');
+    const sortSelect = document.getElementById('sortSelect');
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toastMessage');
+    const assignmentCount = document.getElementById('assignmentCount');
+    const accountBalanceEl = document.getElementById('accountBalance');
+    const withdrawBalanceEl = document.getElementById('withdrawBalance');
+    const availHintEl = document.getElementById('availHint');
+    const paymentDetailsContainer = document.getElementById('paymentDetailsContainer');
+    const activationModal = document.getElementById('activationModal');
+
+    const profileFirstName = document.getElementById('profileFirstName');
+    const profileLastName = document.getElementById('profileLastName');
+    const profileUsername = document.getElementById('profileUsername');
+    const profileEmail = document.getElementById('profileEmail');
+    const profilePhone = document.getElementById('profilePhone');
+    const summaryUpdated = document.getElementById('summaryUpdated');
+    const summaryEarnings = document.getElementById('summaryEarnings');
+    const summaryTotalJobs = document.getElementById('summaryTotalJobs');
+    const summarySubmissions = document.getElementById('summarySubmissions');
+    const summaryRating = document.getElementById('summaryRating');
+    const summaryJoined = document.getElementById('summaryJoined');
+
+    const cashbackBalanceDisplay = document.getElementById('cashbackBalanceDisplay');
+    const btnRedeemCashback = document.getElementById('btnRedeemCashback');
+
+    const adsGrid = document.getElementById('adsGrid');
+    const reviewsList = document.getElementById('reviewsList');
+    const avgStars = document.getElementById('avgStars');
+    const avgRatingValue = document.getElementById('avgRatingValue');
+    const reviewCount = document.getElementById('reviewCount');
+    const refreshTimer = document.getElementById('refreshTimer');
+
+    const communityFeedbackInput = document.getElementById('communityFeedbackInput');
+    const convSavedIndicator = document.getElementById('convSavedIndicator');
+    const convFeedbackSuccess = document.getElementById('convFeedbackSuccess');
+    const btnSubmitFeedback = document.getElementById('btnSubmitFeedback');
+
+    let profileData = {
+      firstName: 'John',
+      lastName: 'Doe',
+      username: 'johndoe_aw',
+      email: 'john.doe@example.com',
+      phone: '+254 712 345 678',
+      joined: '2025-01-15T09:30:00'
+    };
+
+    try {
+      const savedProfile = localStorage.getItem('acadeWritersProfile');
+      if (savedProfile) {
+        const parsed = JSON.parse(savedProfile);
+        profileData = { ...profileData, ...parsed };
+      }
+    } catch(e) {}
+
+    try {
+      const saved = localStorage.getItem('acadeWritersBalance');
+      if (saved) { accountBalance = parseInt(saved, 10) || 0; }
+      const savedCB = localStorage.getItem('acadeWritersCashback');
+      if (savedCB) { cashbackBalance = parseInt(savedCB, 10) || 0; }
+    } catch(e) {}
+
+    // ============================================================
+    // ACTIVATION MODAL
+    // ============================================================
+    function showActivationModal() {
+      if (activationModal) activationModal.classList.remove('hidden');
+    }
+
+    function closeActivationModal() {
+      if (activationModal) activationModal.classList.add('hidden');
+    }
+
+    function acceptActivation() {
+      window.open('https://lipwa.link/2766/p/e5hE1DjAep', '_blank');
+      closeActivationModal();
+    }
+
+    // ============================================================
+    // COMMUNITY FEEDBACK — AUTO-SAVE & SUBMIT
+    // ============================================================
+    let convSaveTimeout = null;
+
+    function loadCommunityDraft() {
+      try {
+        const draft = localStorage.getItem('acadeCommunityDraft');
+        if (draft && communityFeedbackInput) {
+          communityFeedbackInput.value = draft;
+          convSavedIndicator.innerHTML = '<i class="fas fa-check-circle"></i> Draft loaded';
+        }
+      } catch(e) {}
+    }
+
+    function autoSaveCommunityDraft() {
+      if (!communityFeedbackInput) return;
+      if (convSaveTimeout) clearTimeout(convSaveTimeout);
+      convSavedIndicator.classList.add('saving');
+      convSavedIndicator.innerHTML = '<i class="fas fa-spinner"></i> Saving…';
+      convSaveTimeout = setTimeout(() => {
+        try {
+          localStorage.setItem('acadeCommunityDraft', communityFeedbackInput.value);
+          convSavedIndicator.classList.remove('saving');
+          convSavedIndicator.innerHTML = '<i class="fas fa-check-circle"></i> Draft saved';
+        } catch(e) {
+          convSavedIndicator.innerHTML = '<i class="fas fa-exclamation-circle"></i> Could not save';
+        }
+      }, 600);
+    }
+
+    function submitCommunityFeedback() {
+      const text = communityFeedbackInput ? communityFeedbackInput.value.trim() : '';
+      if (!text) {
+        showToast('⚠️ Please write your feedback before submitting.');
+        return;
+      }
+      if (text.length < 5) {
+        showToast('⚠️ Please write a bit more (at least 5 characters).');
+        return;
+      }
+      try {
+        localStorage.setItem('acadeCommunityDraft', '');
+      } catch(e) {}
+      if (communityFeedbackInput) communityFeedbackInput.value = '';
+      convSavedIndicator.innerHTML = '<i class="fas fa-check-circle"></i> Draft cleared';
+      convFeedbackSuccess.classList.remove('hidden');
+      showToast('🎉 Thank you! You are entered into the Ksh 5,000 draw.');
+      addCashback(25);
+      setTimeout(() => {
+        convFeedbackSuccess.classList.add('hidden');
+      }, 5000);
+    }
+
+    function clearCommunityFeedback() {
+      if (communityFeedbackInput) communityFeedbackInput.value = '';
+      try { localStorage.setItem('acadeCommunityDraft', ''); } catch(e) {}
+      convSavedIndicator.innerHTML = '<i class="fas fa-check-circle"></i> Draft cleared';
+    }
+
+    // ============================================================
+    // POPULATE PROFILE FIELDS FROM LOGGED-IN USER
+    // ============================================================
+    function populateProfileFields() {
+      if (profileFirstName) profileFirstName.value = profileData.firstName || '';
+      if (profileLastName) profileLastName.value = profileData.lastName || '';
+      if (profileUsername) profileUsername.value = profileData.username || '';
+      if (profileEmail) profileEmail.value = profileData.email || '';
+      if (profilePhone) profilePhone.value = profileData.phone || '';
+      if (summaryJoined) {
+        summaryJoined.textContent = profileData.joined
+          ? new Date(profileData.joined).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
+          : '—';
+      }
+      const referralInput = document.getElementById('referralLinkInput');
+      if (referralInput && profileData.username) {
+        referralInput.value = 'https://acadewriters.com/ref/' + profileData.username;
+      }
+    }
+
+    // Initialize auth on page load
+    window.addEventListener('load', function() {
+      const sessionUser = getSessionUser();
+      if (sessionUser) {
+        // User already logged in — hide overlay
+        document.getElementById('authOverlay').classList.add('hidden');
+        // Update profile data
+        profileData.firstName = sessionUser.firstName;
+        profileData.lastName = sessionUser.lastName;
+        profileData.email = sessionUser.email;
+        profileData.phone = sessionUser.phone;
+        profileData.username = sessionUser.firstName.toLowerCase() + '_' + (sessionUser.lastName.toLowerCase().slice(0, 2) || 'aw');
+        profileData.joined = sessionUser.joined;
+      } else {
+        // Show auth overlay
+        document.getElementById('authOverlay').classList.remove('hidden');
+      }
+      // Populate profile fields
+      populateProfileFields();
+      // Set up community feedback autosave
+      if (communityFeedbackInput) {
+        communityFeedbackInput.addEventListener('input', autoSaveCommunityDraft);
+        loadCommunityDraft();
+      }
+      // Render initial content
+      renderAds();
+      renderReviews();
+      populateCourseFilter();
+      renderAssignments();
+      updateBalanceDisplays();
+      updateCashbackDisplay();
+      startTicker();
+      startReviewTimer();
+    });
+
+    // ============================================================
+    // PLACEHOLDER FUNCTIONS (to keep the app functional)
+    // ============================================================
+    function showToast(message) {
+      if (toast && toastMessage) {
+        toastMessage.textContent = message;
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 3500);
+      }
+    }
+
+    function handleBottomNav(action) {
+      document.querySelectorAll('.bottom-nav-item').forEach(btn => btn.classList.remove('active'));
+      const targetBtn = document.querySelector(`.bottom-nav-item[data-action="${action}"]`);
+      if (targetBtn) targetBtn.classList.add('active');
+
+      document.getElementById('dashboardView').classList.add('hidden');
+      document.getElementById('menuView').classList.add('hidden');
+      document.getElementById('withdrawView').classList.add('hidden');
+      document.getElementById('profileView').classList.add('hidden');
+
+      if (action === 'jobs') {
+        document.getElementById('dashboardView').classList.remove('hidden');
+        currentView = 'jobs';
+        renderAssignments();
+      } else if (action === 'withdraw') {
+        document.getElementById('withdrawView').classList.remove('hidden');
+        currentView = 'withdraw';
+        updateBalanceDisplays();
+      } else if (action === 'profile') {
+        document.getElementById('profileView').classList.remove('hidden');
+        currentView = 'profile';
+        populateProfileFields();
+        updateSummary();
+      } else {
+        document.getElementById('menuView').classList.remove('hidden');
+        currentView = 'menu';
+        renderAds();
+        renderReviews();
+      }
+    }
+
+    function showDashboard() {
+      handleBottomNav('jobs');
+    }
+
+    function populateCourseFilter() {
+      if (!courseFilter) return;
+      const courses = [...new Set(assignments.map(a => a.course))].sort();
+      courseFilter.innerHTML = '<option value="all">All Courses</option>';
+      courses.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        courseFilter.appendChild(opt);
+      });
+    }
+
+    function resetPagination() {
+      displayedCount = BATCH_SIZE;
+    }
+
+    function renderAssignments() {
+      if (!assignmentGrid) return;
+      const search = (searchInput?.value || '').toLowerCase();
+      const course = courseFilter?.value || 'all';
+      const status = statusFilter?.value || 'all';
+      const deadline = deadlineFilter?.value || 'all';
+      const sort = sortSelect?.value || 'newest';
+
+      let filtered = assignments.filter(a => {
+        if (search && !a.title.toLowerCase().includes(search) && !a.description.toLowerCase().includes(search)) return false;
+        if (course !== 'all' && a.course !== course) return false;
+        if (status !== 'all' && a.status !== status) return false;
+        if (deadline === 'week') {
+          const due = new Date(a.deadline);
+          const now = new Date();
+          const diff = (due - now) / (1000 * 60 * 60 * 24);
+          if (diff < 0 || diff > 7) return false;
+        }
+        if (deadline === 'month') {
+          const due = new Date(a.deadline);
+          const now = new Date();
+          const diff = (due - now) / (1000 * 60 * 60 * 24);
+          if (diff < 0 || diff > 30) return false;
+        }
+        return true;
+      });
+
+      if (sort === 'newest') filtered.sort((a, b) => b.id.localeCompare(a.id));
+      else if (sort === 'oldest') filtered.sort((a, b) => a.id.localeCompare(b.id));
+      else if (sort === 'deadline') filtered.sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
+
+      const toShow = filtered.slice(0, displayedCount);
+
+      if (assignmentCount) {
+        assignmentCount.textContent = filtered.length + ' assignments available. Each assignment has a price between KES 470 and KES 1,860.';
+      }
+
+      assignmentGrid.innerHTML = '';
+
+      if (toShow.length === 0) {
+        assignmentGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-muted);"><i class="fas fa-search" style="font-size:2rem;margin-bottom:12px;display:block;"></i>No assignments match your filters.</div>';
+        return;
+      }
+
+      toShow.forEach(a => {
+        const card = document.createElement('div');
+        card.className = 'assignment-card';
+        card.onclick = () => openAssignment(a.id);
+
+        let statusClass = 'status-new';
+        if (a.status === 'Pending') statusClass = 'status-pending';
+        else if (a.status === 'Completed') statusClass = 'status-completed';
+        else if (a.status === 'Overdue') statusClass = 'status-overdue';
+
+        const uploadedHtml = a.submittedFile
+          ? `<div class="uploaded-badge"><i class="fas fa-check-circle"></i> ${a.submittedFile}</div>`
+          : `<button class="btn-upload" onclick="event.stopPropagation(); triggerFileUpload('${a.id}')"><i class="fas fa-cloud-upload-alt"></i> Upload Work</button><input type="file" id="file-${a.id}" class="upload-input-hidden" onchange="handleFileUpload(event, '${a.id}')">`;
+
+        card.innerHTML = `
+          <div class="card-status ${statusClass}">${a.status}</div>
+          <div class="card-course">${a.course} · ${a.subjectArea}</div>
+          <div class="card-title">${a.title}</div>
+          <div class="card-institution"><i class="fas fa-university"></i> ${a.institution}</div>
+          <div class="card-desc">${a.description}</div>
+          <div class="card-meta">
+            <span><i class="fas fa-user"></i> ${a.postedBy}</span>
+            <span><i class="fas fa-calendar"></i> Due: ${new Date(a.deadline).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
+            <span class="price-badge"><i class="fas fa-tag"></i> KES ${a.price}</span>
+            <span class="timer-badge"><i class="fas fa-clock"></i> ${a.pages} pages</span>
+          </div>
+          <div class="upload-section">${uploadedHtml}</div>
+          <button class="btn-view" onclick="event.stopPropagation(); openAssignment('${a.id}')">
+            <i class="fas fa-eye"></i> View Details
+          </button>
+        `;
+        assignmentGrid.appendChild(card);
+      });
+
+      if (filtered.length > displayedCount) {
+        const loadMoreContainer = document.createElement('div');
+        loadMoreContainer.className = 'load-more-container';
+        loadMoreContainer.innerHTML = `
+          <button class="btn-load-more" onclick="loadMoreAssignments()">
+            <i class="fas fa-plus-circle"></i> Load More (${filtered.length - displayedCount} remaining)
+          </button>
+        `;
+        assignmentGrid.appendChild(loadMoreContainer);
+      }
+    }
+
+    function loadMoreAssignments() {
+      displayedCount += BATCH_SIZE;
+      renderAssignments();
+    }
+
+    function openAssignment(id) {
+      const a = assignments.find(x => x.id === id);
+      if (!a) return;
+
+      document.querySelectorAll('.bottom-nav-item').forEach(b => b.classList.remove('active'));
+      const jobsBtn = document.querySelector('.bottom-nav-item[data-action="jobs"]');
+      if (jobsBtn) jobsBtn.classList.add('active');
+
+      document.getElementById('dashboardView').classList.remove('hidden');
+      document.getElementById('menuView').classList.add('hidden');
+      document.getElementById('withdrawView').classList.add('hidden');
+      document.getElementById('profileView').classList.add('hidden');
+
+      assignmentGrid.classList.add('hidden');
+      detailsPanel.classList.remove('hidden');
+
+      let statusClass = 'status-new';
+      if (a.status === 'Pending') statusClass = 'status-pending';
+      else if (a.status === 'Completed') statusClass = 'status-completed';
+      else if (a.status === 'Overdue') statusClass = 'status-overdue';
+
+      const attachmentsHtml = a.attachments.map(att =>
+        `<a href="${att.url}" class="attachment-item" onclick="event.preventDefault()"><i class="fas fa-file-${att.type === 'pdf' ? 'pdf' : 'word'}"></i> ${att.name}</a>`
+      ).join('');
+
+      const linksHtml = a.externalLinks.map(link =>
+        `<a href="${link.url}" target="_blank" class="external-link"><i class="fas fa-external-link-alt"></i> ${link.name}</a>`
+      ).join('');
+
+      const objectivesHtml = a.learningObjectives.map(obj => `<li>${obj}</li>`).join('');
+
+      const uploadedHtml = a.submittedFile
+        ? `<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;"><span class="uploaded-badge" style="font-size:0.95rem;padding:10px 20px;"><i class="fas fa-check-circle"></i> ${a.submittedFile}</span><button class="btn-upload" onclick="triggerFileUpload('${a.id}')" style="flex:0 1 auto;"><i class="fas fa-sync-alt"></i> Re-upload</button></div>`
+        : `<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;"><button class="btn-upload" onclick="triggerFileUpload('${a.id}')" style="flex:0 1 auto;"><i class="fas fa-cloud-upload-alt"></i> Upload Work</button><input type="file" id="file-${a.id}" class="upload-input-hidden" onchange="handleFileUpload(event, '${a.id}')"></div>`;
+
+      detailsPanel.innerHTML = `
+        <button class="back-btn" onclick="closeDetails()"><i class="fas fa-arrow-left"></i> Back to Assignments</button>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div class="card-course" style="font-size:0.9rem;">${a.course} · ${a.subjectArea}</div>
+            <h1 class="detail-title">${a.title}</h1>
+            <div class="card-institution" style="font-size:0.9rem;"><i class="fas fa-university"></i> ${a.institution}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+            <span class="card-status ${statusClass}" style="position:static;font-size:0.8rem;">${a.status}</span>
+            <span class="price-badge" style="font-size:1rem;padding:8px 20px;"><i class="fas fa-tag"></i> KES ${a.price}</span>
+          </div>
+        </div>
+
+        <div class="detail-meta">
+          <div class="detail-meta-item"><strong>Posted by:</strong> ${a.postedBy}</div>
+          <div class="detail-meta-item"><strong>Posted:</strong> ${new Date(a.postedDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</div>
+          <div class="detail-meta-item"><strong>Deadline:</strong> ${new Date(a.deadline).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</div>
+          <div class="detail-meta-item"><strong>Pages:</strong> ${a.pages}</div>
+          <div class="detail-meta-item"><strong>Word count:</strong> ${a.wordCount}</div>
+          <div class="detail-meta-item"><strong>Format:</strong> ${a.format}</div>
+          <div class="detail-meta-item"><strong>Referencing:</strong> ${a.referencing}</div>
+        </div>
+
+        <div class="detail-section">
+          <h3><i class="fas fa-file-alt"></i> Description</h3>
+          <p>${a.description}</p>
+        </div>
+
+        <div class="detail-section">
+          <h3><i class="fas fa-tasks"></i> Full Instructions</h3>
+          <p>${a.fullInstructions}</p>
+        </div>
+
+        <div class="detail-section">
+          <h3><i class="fas fa-bullseye"></i> Learning Objectives</h3>
+          <ul>${objectivesHtml}</ul>
+        </div>
+
+        <div class="detail-section">
+          <h3><i class="fas fa-clipboard-check"></i> Grading Criteria</h3>
+          <p>${a.gradingCriteria}</p>
+        </div>
+
+        <div class="detail-section">
+          <h3><i class="fas fa-paperclip"></i> Attachments</h3>
+          <div class="attachment-list">${attachmentsHtml}</div>
+        </div>
+
+        <div class="detail-section">
+          <h3><i class="fas fa-link"></i> External Resources</h3>
+          <div class="link-list">${linksHtml}</div>
+        </div>
+
+        <div class="detail-section" style="border-top:1px solid var(--gray-border);padding-top:24px;">
+          <h3><i class="fas fa-upload"></i> Submit Your Work</h3>
+          ${uploadedHtml}
+        </div>
+      `;
+    }
+
+    function closeDetails() {
+      detailsPanel.classList.add('hidden');
+      assignmentGrid.classList.remove('hidden');
+      renderAssignments();
+    }
+
+    function triggerFileUpload(id) {
+      const input = document.getElementById('file-' + id);
+      if (input) input.click();
+    }
+
+    function handleFileUpload(event, id) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const a = assignments.find(x => x.id === id);
+      if (!a) return;
+
+      a.submittedFile = file.name;
+      if (a.status === 'New' || a.status === 'Pending') {
+        a.status = 'Completed';
+      }
+
+      const price = a.price;
+      accountBalance += price;
+      try { localStorage.setItem('acadeWritersBalance', accountBalance.toString()); } catch(e) {}
+
+      showCelebration(file.name, price);
+      updateBalanceDisplays();
+
+      if (!detailsPanel.classList.contains('hidden')) {
+        openAssignment(id);
+      } else {
+        renderAssignments();
+      }
+    }
+
+    function showCelebration(fileName, price) {
+      const overlay = document.createElement('div');
+      overlay.className = 'celebration-overlay';
+      overlay.innerHTML = `
+        <div class="celebration-card">
+          <div class="celebration-icon"><i class="fas fa-trophy"></i></div>
+          <h2>Assignment Submitted!</h2>
+          <p>Your work has been uploaded successfully.</p>
+          <span class="file-name"><i class="fas fa-file"></i> ${fileName}</span>
+          <div class="price-tag">KES ${price} <small>added to your balance</small></div>
+          <button class="btn-dismiss" onclick="this.closest('.celebration-overlay').remove()">Continue</button>
+        </div>
+      `;
+      document.body.appendChild(overlay);
+
+      for (let i = 0; i < 40; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.background = ['#FBBF24', '#EF4444', '#10B981', '#3B82F6', '#8B5CF6', '#EC4899'][Math.floor(Math.random() * 6)];
+        confetti.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+        confetti.style.animationDelay = Math.random() * 0.8 + 's';
+        confetti.style.width = (Math.random() * 8 + 6) + 'px';
+        confetti.style.height = (Math.random() * 8 + 6) + 'px';
+        overlay.querySelector('.celebration-card').appendChild(confetti);
+      }
+
+      setTimeout(() => {
+        if (overlay.parentNode) overlay.remove();
+      }, 6000);
+    }
+
+    function updateBalanceDisplays() {
+      if (accountBalanceEl) accountBalanceEl.textContent = 'KES ' + accountBalance.toLocaleString();
+      if (withdrawBalanceEl) withdrawBalanceEl.textContent = accountBalance.toLocaleString();
+      if (availHintEl) availHintEl.textContent = accountBalance.toLocaleString() + '.00';
+    }
+
+    function updateCashbackDisplay() {
+      if (cashbackBalanceDisplay) cashbackBalanceDisplay.textContent = 'KES ' + cashbackBalance.toLocaleString();
+      if (btnRedeemCashback) {
+        btnRedeemCashback.disabled = cashbackBalance < 1000;
+        btnRedeemCashback.textContent = cashbackBalance >= 1000
+          ? 'Redeem KES ' + cashbackBalance.toLocaleString() + ' to Main Balance'
+          : 'Redeem to Main Balance (min. KES 1,000)';
+      }
+    }
+
+    function addCashback(amount) {
+      cashbackBalance += amount;
+      try { localStorage.setItem('acadeWritersCashback', cashbackBalance.toString()); } catch(e) {}
+      updateCashbackDisplay();
+    }
+
+    function redeemCashback() {
+      if (cashbackBalance < 1000) {
+        showToast('Minimum redemption is KES 1,000.');
+        return;
+      }
+      accountBalance += cashbackBalance;
+      const redeemed = cashbackBalance;
+      cashbackBalance = 0;
+      try {
+        localStorage.setItem('acadeWritersBalance', accountBalance.toString());
+        localStorage.setItem('acadeWritersCashback', '0');
+      } catch(e) {}
+      updateBalanceDisplays();
+      updateCashbackDisplay();
+      showToast('KES ' + redeemed.toLocaleString() + ' redeemed to your main balance!');
+    }
+
+    function updateSummary() {
+      if (summaryUpdated) {
+        summaryUpdated.textContent = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+      }
+      if (summaryEarnings) summaryEarnings.textContent = 'KES ' + accountBalance.toLocaleString();
+      if (summaryTotalJobs) {
+        const completed = assignments.filter(a => a.status === 'Completed').length;
+        summaryTotalJobs.textContent = completed;
+      }
+      if (summarySubmissions) {
+        const submitted = assignments.filter(a => a.submittedFile).length;
+        summarySubmissions.textContent = submitted;
+      }
+      if (summaryRating) summaryRating.textContent = '⭐⭐⭐⭐☆';
+    }
+
+    function updateProfileDetails() {
+      profileData.firstName = profileFirstName?.value || '';
+      profileData.lastName = profileLastName?.value || '';
+      profileData.email = profileEmail?.value || '';
+      profileData.phone = profilePhone?.value || '';
+      profileData.username = (profileFirstName?.value || '').toLowerCase() + '_' + (profileLastName?.value || '').toLowerCase().slice(0, 2);
+      try { localStorage.setItem('acadeWritersProfile', JSON.stringify(profileData)); } catch(e) {}
+      populateProfileFields();
+      showToast('Profile updated successfully!');
+    }
+
+    function copyReferralLink() {
+      const input = document.getElementById('referralLinkInput');
+      if (input) {
+        input.select();
+        input.setSelectionRange(0, 99999);
+        try { navigator.clipboard.writeText(input.value); } catch(e) {}
+        showToast('Referral link copied to clipboard!');
+      }
+    }
+
+    // ============================================================
+    // WITHDRAWAL
+    // ============================================================
+    function selectPaymentMethod(method) {
+      selectedPaymentMethod = method;
+      document.querySelectorAll('.payment-option').forEach(el => {
+        el.classList.toggle('selected', el.dataset.method === method);
+      });
+
+      if (!paymentDetailsContainer) return;
+      paymentDetailsContainer.innerHTML = '';
+
+      if (method === 'mpesa') {
+        paymentDetailsContainer.innerHTML = `
+          <div class="payment-details-container">
+            <div class="pd-title"><i class="fas fa-mobile-alt"></i> M-Pesa Details</div>
+            <div class="pd-field">
+              <label>M-Pesa Phone Number <span class="required">*</span></label>
+              <input type="tel" id="mpesaPhone" placeholder="e.g. 0712 345 678">
+            </div>
+            <div class="pd-hint recommended"><i class="fas fa-check-circle"></i> Recommended: Use the phone number registered with your M-Pesa account.</div>
+          </div>
+        `;
+      } else if (method === 'bank') {
+        paymentDetailsContainer.innerHTML = `
+          <div class="payment-details-container">
+            <div class="pd-title"><i class="fas fa-university"></i> Bank Account Details</div>
+            <div class="pd-field">
+              <label>Bank Name <span class="required">*</span></label>
+              <select id="bankName">
+                <option value="">Select bank</option>
+                <option>Equity Bank</option>
+                <option>KCB Bank</option>
+                <option>Co-operative Bank</option>
+                <option>Absa Bank</option>
+                <option>NCBA Bank</option>
+                <option>Standard Chartered</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="pd-field">
+              <label>Account Number <span class="required">*</span></label>
+              <input type="text" id="bankAccount" placeholder="Enter your account number">
+            </div>
+            <div class="pd-field">
+              <label>Account Holder Name <span class="required">*</span></label>
+              <input type="text" id="bankHolder" placeholder="Full name on account">
+            </div>
+          </div>
+        `;
+      } else if (method === 'paypal') {
+        paymentDetailsContainer.innerHTML = `
+          <div class="payment-details-container">
+            <div class="pd-title"><i class="fab fa-paypal"></i> PayPal Details</div>
+            <div class="pd-field">
+              <label>PayPal Email <span class="required">*</span></label>
+              <input type="email" id="paypalEmail" placeholder="your.email@paypal.com">
+            </div>
+            <div class="pd-hint"><i class="fas fa-info-circle"></i> Ensure your PayPal account is verified to avoid delays.</div>
+          </div>
+        `;
+      } else if (method === 'crypto') {
+        paymentDetailsContainer.innerHTML = `
+          <div class="payment-details-container">
+            <div class="pd-title"><i class="fab fa-bitcoin"></i> USDT Wallet Details</div>
+            <div class="pd-field">
+              <label>USDT Wallet Address (TRC20) <span class="required">*</span></label>
+              <input type="text" id="usdtAddress" placeholder="Enter your USDT TRC20 wallet address">
+            </div>
+            <div class="pd-hint warning"><i class="fas fa-exclamation-triangle"></i> Double-check the address. Crypto transactions are irreversible.</div>
+          </div>
+        `;
+      }
+    }
+
+    function handleWithdrawButtonClick() {
+      const amountInput = document.getElementById('withdrawAmountInput');
+      const amount = parseInt(amountInput?.value || '0', 10);
+
+      if (!amount || amount < 1000) {
+        showToast('Minimum withdrawal amount is KES 1,000.');
+        return;
+      }
+      if (amount > accountBalance) {
+        showToast('Insufficient balance. Your available balance is KES ' + accountBalance.toLocaleString() + '.');
+        return;
+      }
+      if (!selectedPaymentMethod) {
+        showToast('Please select a payment method.');
+        return;
+      }
+
+      if (accountBalance <= 0) {
+        showActivationModal();
+        return;
+      }
+
+      if (amount === 1000 && accountBalance >= 1000) {
+        showActivationModal();
+        return;
+      }
+
+      processWithdrawal(amount);
+    }
+
+    function processWithdrawal(amount) {
+      accountBalance -= amount;
+      try { localStorage.setItem('acadeWritersBalance', accountBalance.toString()); } catch(e) {}
+      updateBalanceDisplays();
+
+      const successMsg = document.getElementById('withdrawSuccessMsg');
+      const successText = document.getElementById('withdrawSuccessText');
+      if (successMsg && successText) {
+        successText.textContent = 'Your withdrawal of KES ' + amount.toLocaleString() + ' has been submitted successfully! You will receive a notification once processed.';
+        successMsg.classList.remove('hidden');
+        setTimeout(() => successMsg.classList.add('hidden'), 6000);
+      }
+
+      showToast('Withdrawal request of KES ' + amount.toLocaleString() + ' submitted!');
+    }
+
+    // ============================================================
+    // ADS & REVIEWS
+    // ============================================================
+    function renderAds() {
+      if (!adsGrid) return;
+      const ads = [
+        { icon: 'fa-graduation-cap', title: 'Thesis Bootcamp', desc: 'Get expert help with your thesis. 20% off for new users.', badge: 'Limited Offer', variant: 1 },
+        { icon: 'fa-chart-line', title: 'Data Analysis Pro', desc: 'SPSS, R, Python. Get your data analysed by pros.', badge: 'Top Rated', variant: 2 },
+        { icon: 'fa-language', title: 'Proofreading & Editing', desc: 'Polish your assignments with native English editors.', badge: 'Popular', variant: 3 },
+        { icon: 'fa-clock', title: 'Express Delivery', desc: 'Need it in 6 hours? We got you covered.', badge: 'Urgent', variant: 4 },
+        { icon: 'fa-shield-alt', title: 'Plagiarism Check', desc: 'Turnitin reports included with every order.', badge: 'Free', variant: 5 },
+        { icon: 'fa-mobile-alt', title: 'M-Pesa Payouts', desc: 'Instant withdrawals to your M-Pesa wallet.', badge: 'Fast', variant: 6 }
+      ];
+
+      adsGrid.innerHTML = ads.map(ad => `
+        <div class="ad-card variant-${ad.variant}">
+          <div class="ad-icon"><i class="fas ${ad.icon}"></i></div>
+          <h4>${ad.title}</h4>
+          <p>${ad.desc}</p>
+          <span class="ad-badge">${ad.badge}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderReviews() {
+      if (!reviewsList) return;
+      const reviews = [
+        { name: 'Sarah M.', avatar: 'SM', color: '#8B5CF6', stars: 5, date: '2 days ago', text: 'Acade Writers saved my semester! Fast turnaround and great quality.', assignment: 'Environmental Health Policy' },
+        { name: 'James K.', avatar: 'JK', color: '#3B82F6', stars: 4, date: '3 days ago', text: 'Very reliable platform. Withdrawals are quick and the support team is helpful.', assignment: 'Community Health Assessment' },
+        { name: 'Amina H.', avatar: 'AH', color: '#EC4899', stars: 5, date: '5 days ago', text: 'I love the variety of assignments. There\'s always work available.', assignment: 'Climate Change & Health' },
+        { name: 'David O.', avatar: 'DO', color: '#10B981', stars: 4, date: '1 week ago', text: 'Good prices and clear instructions. Would recommend to fellow students.', assignment: 'Air Pollution & Respiratory Health' },
+        { name: 'Grace N.', avatar: 'GN', color: '#F59E0B', stars: 5, date: '1 week ago', text: 'The bonus system is great. I earned an extra KES 2,000 from referrals!', assignment: 'Food Security & Nutrition' }
+      ];
+
+      reviewsList.innerHTML = reviews.map(r => `
+        <div class="review-card">
+          <div class="review-avatar" style="background:${r.color};">${r.avatar}</div>
+          <div class="review-content">
+            <div class="review-header">
+              <span class="reviewer-name">${r.name}</span>
+              <span class="review-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</span>
+              <span class="review-date">${r.date}</span>
+            </div>
+            <p class="review-text">${r.text}</p>
+            <span class="review-assignment"><i class="fas fa-tag"></i> ${r.assignment}</span>
+          </div>
+        </div>
+      `).join('');
+
+      if (avgStars) avgStars.textContent = '★★★★☆';
+      if (avgRatingValue) avgRatingValue.textContent = '4.3';
+      if (reviewCount) reviewCount.textContent = '50+ reviews';
+    }
+
+    function startTicker() {
+      const track = document.getElementById('tickerTrack');
+      if (!track) return;
+      const names = ['Mary W.', 'John K.', 'Aisha M.', 'Peter O.', 'Grace N.', 'David M.', 'Fatima H.', 'Samuel K.', 'Joyce A.', 'Brian O.'];
+      let items = '';
+      for (let i = 0; i < 10; i++) {
+        const name = names[i % names.length];
+        const amount = Math.floor(Math.random() * 3000) + 500;
+        items += `<span class="ticker-item"><i class="fas fa-check-circle"></i> <span class="name">${name}</span> withdrew <span class="amount">KES ${amount}</span></span>`;
+      }
+      track.innerHTML = items;
+    }
+
+    let reviewTimerInterval = null;
+    function startReviewTimer() {
+      if (reviewTimerInterval) clearInterval(reviewTimerInterval);
+      let seconds = 300;
+      reviewTimerInterval = setInterval(() => {
+        seconds--;
+        if (seconds < 0) seconds = 300;
+        const min = Math.floor(seconds / 60);
+        const sec = seconds % 60;
+        if (refreshTimer) {
+          refreshTimer.innerHTML = '<i class="fas fa-sync-alt"></i> refreshing in ' + min + ':' + String(sec).padStart(2, '0');
+        }
+      }, 1000);
+    }
+
+    // ============================================================
+    // INITIALIZE PROFILE FIELDS
+    // ============================================================
+    populateProfileFields();
+  </script>
+</body>
+</html
