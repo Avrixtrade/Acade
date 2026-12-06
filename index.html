@@ -63,7 +63,7 @@
       z-index: 0;
     }
 
-    nav, main, .bottom-nav, .toast, .celebration-overlay, .ticker-wrapper, .activation-modal, .auth-modal {
+    nav, main, .bottom-nav, .toast, .celebration-overlay, .ticker-wrapper, .activation-modal {
       position: relative;
       z-index: 1;
     }
@@ -813,7 +813,576 @@
     .btn-redeem-cashback:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
     .cashback-hint { font-size: 0.78rem; color: var(--text-muted); margin-top: 10px; text-align: center; }
 
-    /* Responsive */
+    /* ============================================================= */
+    /* ==========  🔐 AUTH SYSTEM (NEW — SIGN IN / SIGN UP)  ======== */
+    /* ============================================================= */
+
+    /* ---------- Full-screen AUTH GATE (locks the site) ---------- */
+    #authGate {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(30,109,255,0.35) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(139,92,246,0.35) 0%, transparent 45%),
+        linear-gradient(135deg, #0A192F 0%, #112240 45%, #1E3A8A 100%);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      animation: authFadeIn 0.4s ease;
+    }
+    @keyframes authFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    #authGate::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=2071&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    .auth-shell {
+      position: relative;
+      width: 100%;
+      max-width: 980px;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      background: rgba(255, 255, 255, 0.98);
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.15) inset;
+      animation: authPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @keyframes authPop {
+      0% { transform: scale(0.92) translateY(20px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    /* Left visual panel */
+    .auth-visual {
+      background: linear-gradient(150deg, #0A192F 0%, #1E3A8A 55%, #3B82F6 100%);
+      padding: 48px 40px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-visual::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(251,191,36,0.35) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .auth-visual::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 260px; height: 260px;
+      background: radial-gradient(circle, rgba(139,92,246,0.35) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .auth-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      position: relative;
+      z-index: 1;
+    }
+    .auth-brand i {
+      color: var(--gold);
+      background: rgba(255,255,255,0.15);
+      padding: 10px;
+      border-radius: 14px;
+      font-size: 1.3rem;
+      animation: sparkle 2s infinite alternate;
+    }
+    .auth-brand span {
+      background: linear-gradient(120deg, #FBBF24, #FDE68A, #FBBF24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .auth-visual-body { position: relative; z-index: 1; }
+    .auth-visual-body h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+    .auth-visual-body h1 em {
+      font-style: normal;
+      background: linear-gradient(120deg, #FBBF24, #FDE68A);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .auth-visual-body p {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.78);
+      line-height: 1.6;
+      margin-bottom: 26px;
+    }
+    .auth-perks { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .auth-perks li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.92);
+      font-weight: 500;
+    }
+    .auth-perks li i {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(16,185,129,0.18);
+      color: #34D399;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+    .auth-visual-footer {
+      position: relative;
+      z-index: 1;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.55);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .auth-visual-footer i { color: var(--gold); }
+
+    /* Right form panel */
+    .auth-form-panel {
+      padding: 44px 44px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--white);
+    }
+
+    /* Tabs */
+    .auth-tabs {
+      display: flex;
+      background: var(--gray-bg);
+      border-radius: 60px;
+      padding: 5px;
+      margin-bottom: 28px;
+      border: 1px solid var(--gray-border);
+      position: relative;
+    }
+    .auth-tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 12px 10px;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .auth-tab i { font-size: 0.9rem; }
+    .auth-tab.active { color: var(--navy); }
+    .auth-tab.active::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--white);
+      border-radius: 60px;
+      box-shadow: 0 4px 14px rgba(10,25,47,0.10);
+      z-index: -1;
+      animation: authFadeIn 0.25s ease;
+    }
+
+    /* Auth headings */
+    .auth-form-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .auth-form-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    /* Auth form inputs */
+    .auth-field { margin-bottom: 16px; }
+    .auth-field label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.82rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .auth-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .auth-input-wrap > i.field-icon {
+      position: absolute;
+      left: 16px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      pointer-events: none;
+      transition: var(--transition);
+    }
+    .auth-input {
+      width: 100%;
+      padding: 13px 46px 13px 44px;
+      border: 1.5px solid var(--gray-border);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text-dark);
+      background: var(--gray-bg);
+      transition: var(--transition);
+      outline: none;
+    }
+    .auth-input:focus {
+      border-color: var(--blue);
+      background: var(--white);
+      box-shadow: 0 0 0 4px rgba(30,109,255,0.12);
+    }
+    .auth-input:focus ~ i.field-icon { color: var(--blue); }
+    .auth-input::placeholder { color: #94A3B8; }
+    .auth-input-wrap .toggle-pw {
+      position: absolute;
+      right: 10px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 50%;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .auth-input-wrap .toggle-pw:hover { color: var(--blue); background: var(--blue-light); }
+
+    /* Password strength bar */
+    .pw-strength {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pw-strength-bar {
+      flex: 1;
+      height: 5px;
+      background: var(--gray-border);
+      border-radius: 30px;
+      overflow: hidden;
+    }
+    .pw-strength-bar span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: 30px;
+      transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      background: var(--red);
+    }
+    .pw-strength-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      min-width: 62px;
+      text-align: right;
+    }
+
+    /* Remember + forgot row */
+    .auth-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 6px 0 20px;
+      flex-wrap: wrap;
+    }
+    .auth-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+      font-weight: 500;
+    }
+    .auth-check input { width: 16px; height: 16px; accent-color: var(--blue); cursor: pointer; }
+    .auth-link {
+      font-size: 0.82rem;
+      color: var(--blue);
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
+      padding: 0;
+    }
+    .auth-link:hover { text-decoration: underline; }
+
+    /* Submit button */
+    .auth-submit {
+      width: 100%;
+      border: none;
+      padding: 15px;
+      border-radius: 60px;
+      background: linear-gradient(135deg, var(--blue), #3B82F6);
+      color: white;
+      font-weight: 700;
+      font-size: 1rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 22px rgba(30,109,255,0.35);
+      letter-spacing: 0.01em;
+    }
+    .auth-submit:hover {
+      background: linear-gradient(135deg, #1557CC, var(--blue));
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(30,109,255,0.45);
+    }
+    .auth-submit:active { transform: translateY(0); }
+    .auth-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    /* Divider */
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .auth-divider::before,
+    .auth-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gray-border);
+    }
+
+    /* Error / success messages */
+    .auth-alert {
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 16px;
+      animation: authFadeIn 0.25s ease;
+      line-height: 1.45;
+    }
+    .auth-alert i { font-size: 1rem; margin-top: 1px; flex-shrink: 0; }
+    .auth-alert.error { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; }
+    .auth-alert.error i { color: var(--red); }
+    .auth-alert.success { background: #F0FDF4; border: 1px solid #A7F3D0; color: #065F46; }
+    .auth-alert.success i { color: var(--green); }
+
+    /* Auth footer */
+    .auth-footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 20px;
+      line-height: 1.5;
+    }
+    .auth-footer-note i { color: var(--gold); margin-right: 4px; }
+
+    /* ---------- Header PROFILE CHIP + LOGOUT (visible after login) ---------- */
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.12);
+      border: 1.5px solid rgba(251,191,36,0.4);
+      padding: 6px 8px 6px 6px;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      backdrop-filter: blur(6px);
+    }
+    .user-chip:hover { background: rgba(255,255,255,0.2); border-color: var(--gold); }
+    .user-chip .user-avatar {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #F59E0B);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(251,191,36,0.4);
+    }
+    .user-chip .user-name {
+      color: white;
+      font-size: 0.85rem;
+      font-weight: 600;
+      max-width: 110px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .user-chip .user-caret { color: rgba(255,255,255,0.7); font-size: 0.7rem; margin-right: 6px; }
+
+    /* Dropdown menu */
+    .user-menu-dropdown {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      min-width: 230px;
+      background: var(--white);
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(10,25,47,0.28);
+      border: 1px solid var(--gray-border);
+      padding: 8px;
+      z-index: 999;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px) scale(0.97);
+      transform-origin: top right;
+      transition: all 0.22s cubic-bezier(0.2, 0, 0, 1);
+    }
+    .user-menu-dropdown.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+    .user-menu-header {
+      padding: 12px 14px 14px;
+      border-bottom: 1px solid var(--gray-border);
+      margin-bottom: 6px;
+    }
+    .user-menu-header .umh-name {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--navy);
+      margin-bottom: 2px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .user-menu-header .umh-email {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .user-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+      background: transparent;
+      width: 100%;
+      font-family: inherit;
+      text-align: left;
+    }
+    .user-menu-item:hover { background: var(--blue-light); color: var(--blue); }
+    .user-menu-item i { font-size: 0.95rem; width: 18px; text-align: center; color: var(--text-muted); }
+    .user-menu-item:hover i { color: var(--blue); }
+    .user-menu-item.danger { color: var(--red); }
+    .user-menu-item.danger i { color: var(--red); }
+    .user-menu-item.danger:hover { background: #FEF2F2; color: #B91C1C; }
+
+    /* Lock overlay (used briefly during logout) */
+    #authLockOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      background: linear-gradient(135deg, #0A192F 0%, #112240 60%, #1E3A8A 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      color: white;
+      animation: authFadeIn 0.3s ease;
+    }
+    #authLockOverlay .lock-icon {
+      font-size: 3rem;
+      color: var(--gold);
+      animation: bounce 1s infinite alternate;
+    }
+    #authLockOverlay .lock-text {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: rgba(255,255,255,0.85);
+    }
+
+    /* ---------- Responsive AUTH ---------- */
+    @media (max-width: 900px) {
+      .auth-shell { grid-template-columns: 1fr; max-width: 480px; }
+      .auth-visual { display: none; }
+      .auth-form-panel { padding: 36px 28px 32px; }
+    }
+    @media (max-width: 480px) {
+      #authGate { padding: 12px; }
+      .auth-shell { border-radius: 24px; }
+      .auth-form-panel { padding: 28px 20px 24px; }
+      .auth-form-title { font-size: 1.4rem; }
+      .user-chip .user-name { display: none; }
+      .user-chip { padding: 6px; }
+      .user-menu-dropdown { min-width: 200px; right: -8px; }
+    }
+
+    /* Responsive (existing) */
     @media (max-width: 900px) {
       .toolbar { flex-direction: column; align-items: stretch; }
       .filter-group { justify-content: flex-start; }
@@ -858,485 +1427,161 @@
       .activation-modal-card h2 { font-size: 1.3rem; }
       .activation-actions { flex-direction: column; }
     }
-
-    /* ============================================================
-       ===== NEW: AUTHENTICATION (SIGN IN / SIGN UP) STYLES =====
-       ============================================================ */
-
-    /* ---- Header auth area (right side of navbar) ---- */
-    .nav-auth-area {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-left: auto;
-    }
-
-    /* Small ghost button for "Sign In" */
-    .btn-auth {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 22px;
-      border-radius: 40px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: var(--transition);
-      border: 1.5px solid transparent;
-      white-space: nowrap;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .btn-auth-signin {
-      background: rgba(255,255,255,0.10);
-      color: #fff;
-      border-color: rgba(255,255,255,0.35);
-      backdrop-filter: blur(4px);
-    }
-    .btn-auth-signin:hover {
-      background: rgba(255,255,255,0.22);
-      border-color: rgba(255,255,255,0.6);
-      transform: translateY(-1px);
-    }
-    .btn-auth-signup {
-      background: linear-gradient(135deg, var(--gold), #FDE68A);
-      color: var(--navy);
-      box-shadow: 0 4px 14px rgba(251,191,36,0.35);
-    }
-    .btn-auth-signup:hover {
-      background: linear-gradient(135deg, #D97706, var(--gold));
-      color: #fff;
-      transform: translateY(-1px);
-      box-shadow: 0 8px 20px rgba(251,191,36,0.45);
-    }
-
-    /* ---- Logged-in user pill in navbar ---- */
-    .nav-user-chip {
-      display: none;
-      align-items: center;
-      gap: 10px;
-      background: rgba(255,255,255,0.12);
-      border: 1.5px solid rgba(255,255,255,0.25);
-      border-radius: 40px;
-      padding: 6px 8px 6px 6px;
-      color: #fff;
-      cursor: pointer;
-      transition: var(--transition);
-      backdrop-filter: blur(4px);
-      -webkit-tap-highlight-color: transparent;
-    }
-    .nav-user-chip:hover { background: rgba(255,255,255,0.22); transform: translateY(-1px); }
-    .nav-user-chip .nav-user-avatar {
-      width: 34px; height: 34px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--purple), var(--pink));
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 0.85rem; color: #fff;
-      text-transform: uppercase;
-      flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
-    }
-    .nav-user-chip .nav-user-name {
-      font-weight: 700;
-      font-size: 0.85rem;
-      max-width: 110px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .nav-user-chip .nav-user-caret { font-size: 0.7rem; opacity: 0.8; margin-right: 4px; }
-
-    /* Hide auth buttons when logged in, show chip (toggled via JS) */
-    .nav-auth-area.logged-in .btn-auth { display: none; }
-    .nav-auth-area.logged-in .nav-user-chip { display: inline-flex; }
-
-    /* Small "LOGGED IN" badge on the profile bottom-nav item */
-    .bottom-nav-item .nav-login-dot {
-      position: absolute;
-      top: 6px; right: 14px;
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 0 2px #fff;
-      display: none;
-    }
-    .bottom-nav-item .nav-login-dot.on { display: block; animation: dotPulse 2s infinite; }
-    @keyframes dotPulse {
-      0% { box-shadow: 0 0 0 2px #fff, 0 0 0 0 rgba(16,185,129,0.5); }
-      70% { box-shadow: 0 0 0 2px #fff, 0 0 0 8px rgba(16,185,129,0); }
-      100% { box-shadow: 0 0 0 2px #fff, 0 0 0 0 rgba(16,185,129,0); }
-    }
-
-    /* ===== AUTH MODAL ===== */
-    .auth-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 25, 47, 0.82);
-      backdrop-filter: blur(10px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 3000;
-      padding: 20px;
-      animation: fadeIn 0.25s ease;
-    }
-    .auth-modal.open { display: flex; }
-
-    .auth-card {
-      background: linear-gradient(155deg, #ffffff 0%, #f4f7ff 100%);
-      border-radius: 28px;
-      width: 100%;
-      max-width: 440px;
-      padding: 34px 34px 28px;
-      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
-      border: 1px solid rgba(251,191,36,0.25);
-      position: relative;
-      animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      max-height: 92vh;
-      overflow-y: auto;
-    }
-    .auth-card::-webkit-scrollbar { width: 6px; }
-    .auth-card::-webkit-scrollbar-thumb { background: var(--blue-soft); border-radius: 6px; }
-
-    .auth-close {
-      position: absolute;
-      top: 14px; right: 14px;
-      width: 34px; height: 34px;
-      border-radius: 50%;
-      border: none;
-      background: var(--gray-bg);
-      color: var(--text-muted);
-      font-size: 1rem;
-      cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      transition: var(--transition);
-    }
-    .auth-close:hover { background: #FEE2E2; color: var(--red); transform: rotate(90deg); }
-
-    .auth-logo {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 4px;
-    }
-    .auth-logo i {
-      color: var(--gold);
-      background: var(--navy);
-      padding: 9px;
-      border-radius: 14px;
-      font-size: 1.1rem;
-    }
-    .auth-logo span {
-      background: linear-gradient(135deg, var(--blue), var(--purple));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .auth-subtitle {
-      text-align: center;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-bottom: 22px;
-      line-height: 1.4;
-    }
-
-    /* Tabs */
-    .auth-tabs {
-      display: flex;
-      background: var(--gray-bg);
-      border-radius: 60px;
-      padding: 5px;
-      margin-bottom: 24px;
-      border: 1px solid var(--gray-border);
-    }
-    .auth-tab {
-      flex: 1;
-      padding: 11px 10px;
-      border: none;
-      background: transparent;
-      border-radius: 50px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: var(--transition);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-    }
-    .auth-tab.active {
-      background: var(--navy);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(10,25,47,0.25);
-    }
-
-    /* Forms */
-    .auth-form { display: none; flex-direction: column; gap: 15px; }
-    .auth-form.active { display: flex; animation: fadeSlide 0.3s ease; }
-
-    .auth-field { position: relative; }
-    .auth-field label {
-      display: block;
-      font-weight: 600;
-      font-size: 0.8rem;
-      color: var(--navy);
-      margin-bottom: 6px;
-      letter-spacing: 0.01em;
-    }
-    .auth-field .auth-input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-    .auth-field .auth-input-wrap > i.field-icon {
-      position: absolute;
-      left: 15px;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      pointer-events: none;
-      transition: var(--transition);
-    }
-    .auth-field input {
-      width: 100%;
-      padding: 13px 44px 13px 42px;
-      border: 1.5px solid var(--gray-border);
-      border-radius: 14px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      color: var(--text-dark);
-      background: var(--white);
-      outline: none;
-      transition: var(--transition);
-    }
-    .auth-field input:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 4px rgba(30,109,255,0.12);
-    }
-    .auth-field input:focus ~ i.field-icon { color: var(--blue); }
-    .auth-field input::placeholder { color: #94A3B8; }
-
-    /* Password toggle eye */
-    .toggle-password {
-      position: absolute;
-      right: 8px;
-      width: 32px; height: 32px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      cursor: pointer;
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.9rem;
-      transition: var(--transition);
-    }
-    .toggle-password:hover { background: var(--blue-light); color: var(--blue); }
-
-    /* Inline error text */
-    .auth-error {
-      font-size: 0.78rem;
-      color: var(--red);
-      display: none;
-      align-items: center;
-      gap: 6px;
-      margin-top: 4px;
-      font-weight: 500;
-    }
-    .auth-error.show { display: flex; }
-
-    /* Password strength meter */
-    .pw-meter {
-      display: none;
-      gap: 4px;
-      margin-top: 8px;
-    }
-    .pw-meter.show { display: flex; }
-    .pw-meter .pw-bar {
-      flex: 1;
-      height: 5px;
-      border-radius: 4px;
-      background: var(--gray-border);
-      transition: var(--transition);
-    }
-    .pw-meter.strength-1 .pw-bar:nth-child(1) { background: var(--red); }
-    .pw-meter.strength-2 .pw-bar:nth-child(-n+2) { background: var(--orange); }
-    .pw-meter.strength-3 .pw-bar:nth-child(-n+3) { background: var(--gold); }
-    .pw-meter.strength-4 .pw-bar { background: var(--green); }
-
-    .pw-hint {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      display: none;
-      margin-top: 4px;
-    }
-    .pw-hint.show { display: block; }
-
-    /* Remember / forgot row */
-    .auth-row-between {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.82rem;
-    }
-    .auth-check {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      color: var(--text-muted);
-      cursor: pointer;
-      font-weight: 500;
-      user-select: none;
-    }
-    .auth-check input {
-      width: 16px; height: 16px;
-      accent-color: var(--blue);
-      cursor: pointer;
-    }
-    .auth-link {
-      color: var(--blue);
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      transition: var(--transition);
-    }
-    .auth-link:hover { color: var(--purple); text-decoration: underline; }
-
-    /* Submit button */
-    .btn-auth-submit {
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 60px;
-      background: linear-gradient(135deg, var(--blue), #3B82F6);
-      color: #fff;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 0.98rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      transition: var(--transition);
-      box-shadow: 0 6px 18px rgba(30,109,255,0.35);
-      margin-top: 4px;
-      letter-spacing: 0.01em;
-    }
-    .btn-auth-submit:hover { background: linear-gradient(135deg, #1557CC, var(--blue)); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(30,109,255,0.45); }
-    .btn-auth-submit:active { transform: translateY(0); }
-    .btn-auth-submit.loading { opacity: 0.75; pointer-events: none; }
-    .btn-auth-submit .fa-spinner { display: none; }
-    .btn-auth-submit.loading .fa-spinner { display: inline-block; }
-    .btn-auth-submit.loading .fa-arrow-right-to-bracket,
-    .btn-auth-submit.loading .fa-user-plus { display: none; }
-
-    /* Divider + socials (decorative, keeps design consistent) */
-    .auth-divider {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: var(--text-muted);
-      font-size: 0.75rem;
-      margin: 6px 0 2px;
-    }
-    .auth-divider::before, .auth-divider::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--gray-border);
-    }
-
-    .auth-footer-note {
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 6px;
-      line-height: 1.45;
-    }
-    .auth-footer-note a { color: var(--blue); font-weight: 600; cursor: pointer; text-decoration: none; }
-
-    /* ---- Global logout button (used inside profile page) ---- */
-    .btn-logout {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 14px 26px;
-      border-radius: 60px;
-      border: 2px solid #FECACA;
-      background: #FEF2F2;
-      color: #B91C1C;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: var(--transition);
-      width: 100%;
-      margin-top: 18px;
-    }
-    .btn-logout:hover {
-      background: #EF4444;
-      border-color: #EF4444;
-      color: #fff;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(239,68,68,0.35);
-    }
-    .btn-logout i { font-size: 0.95rem; }
-
-    /* Small logout icon button for navbar user chip dropdown */
-    .nav-user-chip .chip-logout {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 30px; height: 30px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(255,255,255,0.15);
-      color: #fff;
-      cursor: pointer;
-      font-size: 0.8rem;
-      transition: var(--transition);
-      margin-left: 2px;
-    }
-    .nav-user-chip .chip-logout:hover { background: #EF4444; transform: rotate(10deg); }
-
-    /* Auth-only guard: hide profile page internals when not signed in */
-    .guest-block-note {
-      display: none;
-      text-align: center;
-      padding: 40px 24px;
-      background: var(--white);
-      border-radius: var(--radius);
-      border: 1px dashed var(--blue-soft);
-      color: var(--text-muted);
-      box-shadow: var(--shadow-sm);
-    }
-    .guest-block-note.show { display: block; }
-    .guest-block-note i { font-size: 2.4rem; color: var(--blue-soft); margin-bottom: 12px; display: block; }
-    .guest-block-note h3 { font-size: 1.2rem; color: var(--navy); margin-bottom: 6px; font-weight: 700; }
-    .guest-block-note p { font-size: 0.9rem; margin-bottom: 18px; }
-    .guest-block-note .btn-auth-signup { display: inline-flex; }
-
-    /* Responsive tweaks for auth */
-    @media (max-width: 600px) {
-      .btn-auth { padding: 8px 16px; font-size: 0.82rem; }
-      .nav-auth-area { width: 100%; justify-content: center; margin-left: 0; }
-      .nav-user-chip { width: 100%; justify-content: center; }
-      .auth-card { padding: 26px 20px 22px; border-radius: 24px; }
-      .auth-logo { font-size: 1.15rem; }
-      .auth-tab { font-size: 0.8rem; padding: 9px 8px; }
-    }
   </style>
 </head>
 <body>
+  <!-- ============================================================= -->
+  <!-- 🔐 AUTH GATE — blocks the entire website until sign in / sign up -->
+  <!-- ============================================================= -->
+  <div id="authGate">
+    <div class="auth-shell">
+      <!-- LEFT VISUAL PANEL -->
+      <aside class="auth-visual">
+        <div class="auth-brand">
+          <i class="fas fa-feather-alt"></i>
+          <span>Acade Writers</span>
+        </div>
+        <div class="auth-visual-body">
+          <h1>Your <em>Health &amp; Environment</em> writing career starts here.</h1>
+          <p>Join 12,000+ writers earning from curated social-health and environmental assignments. Get paid instantly on upload.</p>
+          <ul class="auth-perks">
+            <li><i class="fas fa-check"></i> Instant payouts on accepted work</li>
+            <li><i class="fas fa-check"></i> 200+ live assignments daily</li>
+            <li><i class="fas fa-check"></i> Cashback &amp; referral bonuses</li>
+            <li><i class="fas fa-check"></i> Secure M-Pesa, Bank, PayPal &amp; Crypto</li>
+          </ul>
+        </div>
+        <div class="auth-visual-footer">
+          <i class="fas fa-shield-alt"></i>
+          <span>Your data is stored locally &amp; encrypted</span>
+        </div>
+      </aside>
+
+      <!-- RIGHT FORM PANEL -->
+      <section class="auth-form-panel">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" id="tabSignIn" onclick="switchAuthTab('signin')">
+            <i class="fas fa-sign-in-alt"></i> Sign In
+          </button>
+          <button type="button" class="auth-tab" id="tabSignUp" onclick="switchAuthTab('signup')">
+            <i class="fas fa-user-plus"></i> Sign Up
+          </button>
+        </div>
+
+        <div id="authAlert" class="auth-alert hidden"></div>
+
+        <!-- SIGN IN FORM -->
+        <form id="signInForm" onsubmit="handleSignIn(event)" autocomplete="off">
+          <h2 class="auth-form-title">Welcome back 👋</h2>
+          <p class="auth-form-sub">Sign in to access your dashboard, jobs and wallet.</p>
+
+          <div class="auth-field">
+            <label for="signinIdentifier">Email or Username</label>
+            <div class="auth-input-wrap">
+              <input type="text" id="signinIdentifier" class="auth-input" placeholder="you@example.com" required>
+              <i class="fas fa-user field-icon"></i>
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <label for="signinPassword">Password</label>
+            <div class="auth-input-wrap">
+              <input type="password" id="signinPassword" class="auth-input" placeholder="Enter your password" required>
+              <i class="fas fa-lock field-icon"></i>
+              <button type="button" class="toggle-pw" onclick="togglePassword('signinPassword', this)" aria-label="Show password">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-row">
+            <label class="auth-check"><input type="checkbox" id="signinRemember" checked> Remember me</label>
+            <button type="button" class="auth-link" onclick="showToast('🔐 Please contact support to reset your password.')">Forgot password?</button>
+          </div>
+
+          <button type="submit" class="auth-submit" id="signinBtn">
+            <i class="fas fa-sign-in-alt"></i> Sign In
+          </button>
+        </form>
+
+        <!-- SIGN UP FORM -->
+        <form id="signUpForm" class="hidden" onsubmit="handleSignUp(event)" autocomplete="off">
+          <h2 class="auth-form-title">Create your account ✨</h2>
+          <p class="auth-form-sub">Takes less than 60 seconds. No card required.</p>
+
+          <div class="auth-field">
+            <label for="signupName">Full Name</label>
+            <div class="auth-input-wrap">
+              <input type="text" id="signupName" class="auth-input" placeholder="e.g. John Doe" required>
+              <i class="fas fa-user field-icon"></i>
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <label for="signupUsername">Username</label>
+            <div class="auth-input-wrap">
+              <input type="text" id="signupUsername" class="auth-input" placeholder="e.g. johndoe_aw" required>
+              <i class="fas fa-at field-icon"></i>
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <label for="signupEmail">Email Address</label>
+            <div class="auth-input-wrap">
+              <input type="email" id="signupEmail" class="auth-input" placeholder="you@example.com" required>
+              <i class="fas fa-envelope field-icon"></i>
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <label for="signupPhone">Phone Number</label>
+            <div class="auth-input-wrap">
+              <input type="tel" id="signupPhone" class="auth-input" placeholder="+254 712 345 678">
+              <i class="fas fa-phone field-icon"></i>
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <label for="signupPassword">Password</label>
+            <div class="auth-input-wrap">
+              <input type="password" id="signupPassword" class="auth-input" placeholder="Min 6 characters" required minlength="6" oninput="updatePwStrength(this.value)">
+              <i class="fas fa-lock field-icon"></i>
+              <button type="button" class="toggle-pw" onclick="togglePassword('signupPassword', this)" aria-label="Show password">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+            <div class="pw-strength">
+              <div class="pw-strength-bar"><span id="pwStrengthBar"></span></div>
+              <span class="pw-strength-label" id="pwStrengthLabel">—</span>
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <label for="signupConfirm">Confirm Password</label>
+            <div class="auth-input-wrap">
+              <input type="password" id="signupConfirm" class="auth-input" placeholder="Re-enter your password" required minlength="6">
+              <i class="fas fa-lock field-icon"></i>
+            </div>
+          </div>
+
+          <button type="submit" class="auth-submit" id="signupBtn">
+            <i class="fas fa-user-plus"></i> Create Account
+          </button>
+
+          <p class="auth-footer-note">
+            <i class="fas fa-lock"></i> By signing up you agree to our Terms &amp; Privacy Policy.
+          </p>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <!-- Brief locking overlay during logout -->
+  <div id="authLockOverlay" class="hidden">
+    <div class="lock-icon"><i class="fas fa-lock"></i></div>
+    <div class="lock-text">Locking your session…</div>
+  </div>
+
   <!-- ===== NEGATIVE ADVERT BANNER ===== -->
   <div class="negative-ad">
     <i class="fas fa-exclamation-triangle"></i>
@@ -1364,20 +1609,24 @@
           <span>Balance:</span>
           <span class="balance-amount" id="accountBalance">KES 0</span>
         </div>
-        <!-- ===== NEW: AUTH AREA (Sign In / Sign Up OR Logged-in chip) ===== -->
-        <div class="nav-auth-area" id="navAuthArea">
-          <button class="btn-auth btn-auth-signin" onclick="openAuthModal('signin')">
-            <i class="fas fa-arrow-right-to-bracket"></i> Sign In
-          </button>
-          <button class="btn-auth btn-auth-signup" onclick="openAuthModal('signup')">
-            <i class="fas fa-user-plus"></i> Sign Up
-          </button>
-          <div class="nav-user-chip" id="navUserChip" onclick="showProfile()">
-            <div class="nav-user-avatar" id="navUserAvatar">U</div>
-            <span class="nav-user-name" id="navUserName">User</span>
-            <i class="fas fa-chevron-down nav-user-caret"></i>
-            <button class="chip-logout" onclick="event.stopPropagation(); handleLogout()" title="Logout">
-              <i class="fas fa-sign-out-alt"></i>
+        <!-- USER CHIP (Profile + Logout) -->
+        <div class="user-chip" id="userChip" onclick="toggleUserMenu(event)">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <span class="user-name" id="userNameChip">User</span>
+          <i class="fas fa-chevron-down user-caret"></i>
+          <div class="user-menu-dropdown" id="userMenuDropdown" onclick="event.stopPropagation()">
+            <div class="user-menu-header">
+              <div class="umh-name" id="userMenuName">User</div>
+              <div class="umh-email" id="userMenuEmail">—</div>
+            </div>
+            <button type="button" class="user-menu-item" onclick="closeUserMenu(); showProfile();">
+              <i class="fas fa-user-circle"></i> My Profile
+            </button>
+            <button type="button" class="user-menu-item" onclick="closeUserMenu(); showWithdraw();">
+              <i class="fas fa-wallet"></i> Wallet &amp; Withdraw
+            </button>
+            <button type="button" class="user-menu-item danger" onclick="handleLogout()">
+              <i class="fas fa-sign-out-alt"></i> Log Out
             </button>
           </div>
         </div>
@@ -1436,7 +1685,9 @@
         <!-- Advertisements -->
         <div class="ads-section">
           <h3><i class="fas fa-tags"></i> Featured Advertisements</h3>
-          <div class="ad-grid" id="adsGrid"></div>
+          <div class="ad-grid" id="adsGrid">
+            <!-- Ads will be rendered here -->
+          </div>
         </div>
 
         <!-- Reviews -->
@@ -1450,10 +1701,12 @@
             <span class="review-count" id="reviewCount">50+ reviews</span>
             <span class="refresh-timer" id="refreshTimer"><i class="fas fa-sync-alt"></i> refreshing in 5:00</span>
           </div>
-          <div class="reviews-list" id="reviewsList"></div>
+          <div class="reviews-list" id="reviewsList">
+            <!-- Reviews will be rendered here -->
+          </div>
         </div>
 
-        <!-- Community Conversation Section -->
+        <!-- NEW: Community Conversation Section -->
         <div class="community-conversation" id="communityConversation">
           <h3><i class="fas fa-comment-dots"></i> A conversation with our community</h3>
           <p class="conv-sub">
@@ -1624,120 +1877,102 @@
       <h1 class="profile-title">Your Profile</h1>
       <p class="profile-sub">Manage your saved information and view your account summary.</p>
 
-      <!-- ===== NEW: GUEST BLOCK (shown when not signed in) ===== -->
-      <div class="guest-block-note" id="guestBlockNote">
-        <i class="fas fa-user-lock"></i>
-        <h3>You're not signed in</h3>
-        <p>Please sign in or create an account to view and manage your profile details.</p>
-        <button class="btn-auth btn-auth-signup" onclick="openAuthModal('signup')">
-          <i class="fas fa-user-plus"></i> Create Free Account
-        </button>
-      </div>
-
-      <!-- ===== NEW: LOGGED-IN PROFILE AREA ===== -->
-      <div id="loggedInProfileArea" class="hidden">
-
-        <div class="profile-grid">
-          <div class="profile-card">
-            <h2><i class="fas fa-user-edit"></i> Your Saved Information</h2>
-            <p class="profile-desc">These details are captured when you sign up. You can update them below.</p>
-            <div class="profile-form">
-              <div class="form-row">
-                <div class="form-group">
-                  <label><i class="fas fa-user"></i> First Name</label>
-                  <input type="text" class="form-input" id="profileFirstName">
-                </div>
-                <div class="form-group">
-                  <label><i class="fas fa-user"></i> Last Name</label>
-                  <input type="text" class="form-input" id="profileLastName">
-                </div>
+      <div class="profile-grid">
+        <div class="profile-card">
+          <h2><i class="fas fa-user-edit"></i> Your Saved Information</h2>
+          <p class="profile-desc">These details are detected automatically from your account. You can update them below.</p>
+          <div class="profile-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label><i class="fas fa-user"></i> First Name</label>
+                <input type="text" class="form-input" id="profileFirstName" value="" readonly>
               </div>
               <div class="form-group">
-                <label><i class="fas fa-at"></i> Username</label>
-                <input type="text" class="form-input" id="profileUsername" readonly>
-              </div>
-              <div class="form-group">
-                <label><i class="fas fa-circle"></i> Status</label>
-                <div class="status-active"><i class="fas fa-circle"></i> Active</div>
-              </div>
-              <div class="form-group">
-                <label><i class="fas fa-envelope"></i> Email Address</label>
-                <input type="email" class="form-input" id="profileEmail">
-              </div>
-              <div class="form-group">
-                <label><i class="fas fa-phone"></i> Phone Number</label>
-                <input type="tel" class="form-input" id="profilePhone">
-              </div>
-              <button class="btn-update-profile" onclick="updateProfileDetails()">
-                <i class="fas fa-save"></i> UPDATE DETAILS
-              </button>
-              <!-- ===== NEW: LOGOUT BUTTON ===== -->
-              <button class="btn-logout" onclick="handleLogout()">
-                <i class="fas fa-sign-out-alt"></i> LOG OUT
-              </button>
-            </div>
-          </div>
-
-          <div class="account-summary-card">
-            <h2><i class="fas fa-chart-pie"></i> Your Account Summary</h2>
-            <p class="summary-desc">Live snapshot of your activity and earnings.</p>
-            <div class="summary-list">
-              <div class="summary-item">
-                <span class="summary-label"><i class="fas fa-clock"></i> Updated</span>
-                <span class="summary-value" id="summaryUpdated">—</span>
-              </div>
-              <div class="summary-item">
-                <span class="summary-label"><i class="fas fa-coins"></i> Total Earnings</span>
-                <span class="summary-value earnings" id="summaryEarnings">KES 0</span>
-              </div>
-              <div class="summary-item">
-                <span class="summary-label"><i class="fas fa-briefcase"></i> Total Jobs</span>
-                <span class="summary-value" id="summaryTotalJobs">0</span>
-              </div>
-              <div class="summary-item">
-                <span class="summary-label"><i class="fas fa-cloud-upload-alt"></i> Submissions</span>
-                <span class="summary-value" id="summarySubmissions">0</span>
-              </div>
-              <div class="summary-item">
-                <span class="summary-label"><i class="fas fa-star"></i> Rating</span>
-                <span class="summary-value rating" id="summaryRating">⭐⭐☆☆☆</span>
-              </div>
-              <div class="summary-item">
-                <span class="summary-label"><i class="fas fa-calendar-alt"></i> Joined</span>
-                <span class="summary-value" id="summaryJoined">—</span>
+                <label><i class="fas fa-user"></i> Last Name</label>
+                <input type="text" class="form-input" id="profileLastName" value="" readonly>
               </div>
             </div>
-            <div class="summary-timestamp">
-              <i class="fas fa-sync-alt"></i> Auto-updated in real time
+            <div class="form-group">
+              <label><i class="fas fa-at"></i> Username</label>
+              <input type="text" class="form-input" id="profileUsername" value="" readonly>
             </div>
-          </div>
-        </div>
-
-        <div class="referral-card">
-          <h3><i class="fas fa-user-plus"></i> Refer & Earn</h3>
-          <div class="referral-link-box">
-            <input type="text" id="referralLinkInput" readonly>
-            <button class="btn-copy-referral" onclick="copyReferralLink()">
-              <i class="fas fa-copy"></i> Copy
+            <div class="form-group">
+              <label><i class="fas fa-circle"></i> Status</label>
+              <div class="status-active"><i class="fas fa-circle"></i> Active</div>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-envelope"></i> Email Address</label>
+              <input type="email" class="form-input" id="profileEmail" value="" readonly>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-phone"></i> Phone Number</label>
+              <input type="tel" class="form-input" id="profilePhone" value="" readonly>
+            </div>
+            <button class="btn-update-profile" onclick="updateProfileDetails()">
+              <i class="fas fa-save"></i> UPDATE DETAILS
             </button>
           </div>
-          <div class="referral-note">
-            <i class="fas fa-gift"></i> Share your referral link with friends. When they sign up and complete their first assignment, 
-            you get a <strong>KES 50 bonus</strong> instantly added to your cashback balance!
-          </div>
         </div>
 
-        <div class="cashback-card">
-          <h3><i class="fas fa-gift"></i> Cashback & Bonus</h3>
-          <div class="cashback-balance-display">
-            <span class="cb-label"><i class="fas fa-piggy-bank"></i> Bonus Balance</span>
-            <span class="cb-amount" id="cashbackBalanceDisplay">KES 0</span>
+        <div class="account-summary-card">
+          <h2><i class="fas fa-chart-pie"></i> Your Account Summary</h2>
+          <p class="summary-desc">Live snapshot of your activity and earnings.</p>
+          <div class="summary-list">
+            <div class="summary-item">
+              <span class="summary-label"><i class="fas fa-clock"></i> Updated</span>
+              <span class="summary-value" id="summaryUpdated">—</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label"><i class="fas fa-coins"></i> Total Earnings</span>
+              <span class="summary-value earnings" id="summaryEarnings">KES 0</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label"><i class="fas fa-briefcase"></i> Total Jobs</span>
+              <span class="summary-value" id="summaryTotalJobs">0</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label"><i class="fas fa-cloud-upload-alt"></i> Submissions</span>
+              <span class="summary-value" id="summarySubmissions">0</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label"><i class="fas fa-star"></i> Rating</span>
+              <span class="summary-value rating" id="summaryRating">⭐⭐☆☆☆</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label"><i class="fas fa-calendar-alt"></i> Joined</span>
+              <span class="summary-value" id="summaryJoined">—</span>
+            </div>
           </div>
-          <button class="btn-redeem-cashback" id="btnRedeemCashback" onclick="redeemCashback()" disabled>
-            <i class="fas fa-hand-holding-usd"></i> Redeem to Main Balance
-          </button>
-          <p class="cashback-hint">Minimum redemption: KES 1,000. Redeemed bonus is added to your main balance automatically.</p>
+          <div class="summary-timestamp">
+            <i class="fas fa-sync-alt"></i> Auto-updated in real time
+          </div>
         </div>
+      </div>
+
+      <div class="referral-card">
+        <h3><i class="fas fa-user-plus"></i> Refer & Earn</h3>
+        <div class="referral-link-box">
+          <input type="text" id="referralLinkInput" readonly value="">
+          <button class="btn-copy-referral" onclick="copyReferralLink()">
+            <i class="fas fa-copy"></i> Copy
+          </button>
+        </div>
+        <div class="referral-note">
+          <i class="fas fa-gift"></i> Share your referral link with friends. When they sign up and complete their first assignment, 
+          you get a <strong>KES 50 bonus</strong> instantly added to your cashback balance!
+        </div>
+      </div>
+
+      <div class="cashback-card">
+        <h3><i class="fas fa-gift"></i> Cashback & Bonus</h3>
+        <div class="cashback-balance-display">
+          <span class="cb-label"><i class="fas fa-piggy-bank"></i> Bonus Balance</span>
+          <span class="cb-amount" id="cashbackBalanceDisplay">KES 0</span>
+        </div>
+        <button class="btn-redeem-cashback" id="btnRedeemCashback" onclick="redeemCashback()" disabled>
+          <i class="fas fa-hand-holding-usd"></i> Redeem to Main Balance
+        </button>
+        <p class="cashback-hint">Minimum redemption: KES 1,000. Redeemed bonus is added to your main balance automatically.</p>
       </div>
     </div>
   </main>
@@ -1761,7 +1996,7 @@
     <span id="toastMessage">Notification</span>
   </div>
 
-  <!-- ===== BOTTOM NAV (4 buttons) ===== -->
+  <!-- ===== BOTTOM NAV (4 buttons: Menu, Jobs, Withdraw, Profile) ===== -->
   <div class="bottom-nav">
     <button class="bottom-nav-item active" data-action="menu" onclick="handleBottomNav('menu')">
       <i class="fas fa-bars"></i>
@@ -1778,618 +2013,352 @@
     <button class="bottom-nav-item" data-action="profile" onclick="handleBottomNav('profile')">
       <i class="fas fa-user-circle"></i>
       <span>Profile</span>
-      <span class="nav-login-dot" id="navLoginDot"></span>
     </button>
-  </div>
-
-  <!-- ============================================================
-       ===== NEW: AUTH MODAL (SIGN IN / SIGN UP) =====
-       ============================================================ -->
-  <div class="auth-modal" id="authModal">
-    <div class="auth-card">
-      <button class="auth-close" onclick="closeAuthModal()" title="Close">
-        <i class="fas fa-times"></i>
-      </button>
-
-      <div class="auth-logo">
-        <i class="fas fa-feather-alt"></i>
-        <span>Acade Writers</span>
-      </div>
-      <p class="auth-subtitle">Sign in to your account or create a new one to start earning.</p>
-
-      <!-- Tabs -->
-      <div class="auth-tabs">
-        <button class="auth-tab active" id="tabSignin" onclick="switchAuthTab('signin')">
-          <i class="fas fa-arrow-right-to-bracket"></i> Sign In
-        </button>
-        <button class="auth-tab" id="tabSignup" onclick="switchAuthTab('signup')">
-          <i class="fas fa-user-plus"></i> Sign Up
-        </button>
-      </div>
-
-      <!-- ===== SIGN IN FORM ===== -->
-      <form class="auth-form active" id="signinForm" onsubmit="handleSignIn(event)" novalidate>
-        <div class="auth-field">
-          <label for="signinIdentifier">Email or Username</label>
-          <div class="auth-input-wrap">
-            <input type="text" id="signinIdentifier" placeholder="you@example.com or username" autocomplete="username">
-            <i class="fas fa-user field-icon"></i>
-          </div>
-          <div class="auth-error" id="signinIdentifierErr"><i class="fas fa-exclamation-circle"></i> <span></span></div>
-        </div>
-
-        <div class="auth-field">
-          <label for="signinPassword">Password</label>
-          <div class="auth-input-wrap">
-            <input type="password" id="signinPassword" placeholder="Enter your password" autocomplete="current-password">
-            <i class="fas fa-lock field-icon"></i>
-            <button type="button" class="toggle-password" onclick="togglePassword('signinPassword', this)">
-              <i class="fas fa-eye"></i>
-            </button>
-          </div>
-          <div class="auth-error" id="signinPasswordErr"><i class="fas fa-exclamation-circle"></i> <span></span></div>
-        </div>
-
-        <div class="auth-row-between">
-          <label class="auth-check">
-            <input type="checkbox" id="signinRemember" checked> Remember me
-          </label>
-          <a class="auth-link" onclick="showToast('ℹ️ Password reset coming soon. Contact support.')">Forgot password?</a>
-        </div>
-
-        <button type="submit" class="btn-auth-submit" id="signinSubmitBtn">
-          <i class="fas fa-arrow-right-to-bracket"></i>
-          <i class="fas fa-spinner fa-spin"></i>
-          <span>Sign In</span>
-        </button>
-
-        <p class="auth-footer-note">
-          New here? <a onclick="switchAuthTab('signup')">Create a free account</a>
-        </p>
-      </form>
-
-      <!-- ===== SIGN UP FORM ===== -->
-      <form class="auth-form" id="signupForm" onsubmit="handleSignUp(event)" novalidate>
-        <div class="auth-field">
-          <label for="signupFullName">Full Name</label>
-          <div class="auth-input-wrap">
-            <input type="text" id="signupFullName" placeholder="e.g. John Doe" autocomplete="name">
-            <i class="fas fa-user field-icon"></i>
-          </div>
-          <div class="auth-error" id="signupFullNameErr"><i class="fas fa-exclamation-circle"></i> <span></span></div>
-        </div>
-
-        <div class="auth-field">
-          <label for="signupEmail">Email Address</label>
-          <div class="auth-input-wrap">
-            <input type="email" id="signupEmail" placeholder="you@example.com" autocomplete="email">
-            <i class="fas fa-envelope field-icon"></i>
-          </div>
-          <div class="auth-error" id="signupEmailErr"><i class="fas fa-exclamation-circle"></i> <span></span></div>
-        </div>
-
-        <div class="auth-field">
-          <label for="signupPhone">Phone Number</label>
-          <div class="auth-input-wrap">
-            <input type="tel" id="signupPhone" placeholder="+254 712 345 678" autocomplete="tel">
-            <i class="fas fa-phone field-icon"></i>
-          </div>
-          <div class="auth-error" id="signupPhoneErr"><i class="fas fa-exclamation-circle"></i> <span></span></div>
-        </div>
-
-        <div class="auth-field">
-          <label for="signupPassword">Password</label>
-          <div class="auth-input-wrap">
-            <input type="password" id="signupPassword" placeholder="At least 6 characters" autocomplete="new-password">
-            <i class="fas fa-lock field-icon"></i>
-            <button type="button" class="toggle-password" onclick="togglePassword('signupPassword', this)">
-              <i class="fas fa-eye"></i>
-            </button>
-          </div>
-          <div class="pw-meter" id="pwMeter">
-            <div class="pw-bar"></div><div class="pw-bar"></div><div class="pw-bar"></div><div class="pw-bar"></div>
-          </div>
-          <div class="pw-hint" id="pwHint">Use 6+ characters with letters &amp; numbers.</div>
-          <div class="auth-error" id="signupPasswordErr"><i class="fas fa-exclamation-circle"></i> <span></span></div>
-        </div>
-
-        <div class="auth-field">
-          <label for="signupConfirmPassword">Confirm Password</label>
-          <div class="auth-input-wrap">
-            <input type="password" id="signupConfirmPassword" placeholder="Re-type your password" autocomplete="new-password">
-            <i class="fas fa-lock field-icon"></i>
-            <button type="button" class="toggle-password" onclick="togglePassword('signupConfirmPassword', this)">
-              <i class="fas fa-eye"></i>
-            </button>
-          </div>
-          <div class="auth-error" id="signupConfirmPasswordErr"><i class="fas fa-exclamation-circle"></i> <span></span></div>
-        </div>
-
-        <label class="auth-check">
-          <input type="checkbox" id="signupTerms">
-          <span>I agree to the <a class="auth-link" onclick="event.preventDefault(); showToast('📄 Terms & Conditions')">Terms</a> and <a class="auth-link" onclick="event.preventDefault(); showToast('📄 Privacy Policy')">Privacy Policy</a></span>
-        </label>
-        <div class="auth-error" id="signupTermsErr"><i class="fas fa-exclamation-circle"></i> <span></span></div>
-
-        <button type="submit" class="btn-auth-submit" id="signupSubmitBtn">
-          <i class="fas fa-user-plus"></i>
-          <i class="fas fa-spinner fa-spin"></i>
-          <span>Create Account</span>
-        </button>
-
-        <p class="auth-footer-note">
-          Already have an account? <a onclick="switchAuthTab('signin')">Sign in</a>
-        </p>
-      </form>
-    </div>
   </div>
 
   <script>
     // ============================================================
-    // ===== NEW: AUTH SYSTEM (Sign Up / Sign In / Profile / Logout) =====
+    // 0. AUTH SYSTEM (SIGN IN / SIGN UP / SESSION / LOGOUT)
     // ============================================================
-    const AUTH_USERS_KEY   = 'acadeWritersUsers';    // all registered users
-    const AUTH_SESSION_KEY = 'acadeWritersSession';  // currently logged-in email
+    const AUTH_USER_KEY = 'acadeWritersAuthUser';
+    const AUTH_SESSION_KEY = 'acadeWritersSession';
 
-    let currentUser = null; // { email, fullName, phone, username, joined }
+    // -- Simple SHA-256 (for demo obfuscation; not production-grade) --
+    async function sha256(str) {
+      const buf = new TextEncoder().encode(str);
+      const hash = await crypto.subtle.digest('SHA-256', buf);
+      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
 
-    // ---- Storage helpers ----
-    function loadUsers() {
-      try { return JSON.parse(localStorage.getItem(AUTH_USERS_KEY) || '[]'); } catch(e) { return []; }
+    // -- Read users DB --
+    function getUsers() {
+      try { return JSON.parse(localStorage.getItem(AUTH_USER_KEY) || '[]'); }
+      catch(e) { return []; }
     }
     function saveUsers(users) {
-      try { localStorage.setItem(AUTH_USERS_KEY, JSON.stringify(users)); } catch(e) {}
+      try { localStorage.setItem(AUTH_USER_KEY, JSON.stringify(users)); } catch(e) {}
+    }
+
+    // -- Read/write session --
+    function getSession() {
+      try { return JSON.parse(localStorage.getItem(AUTH_SESSION_KEY) || 'null'); }
+      catch(e) { return null; }
     }
     function setSession(email) {
-      try { localStorage.setItem(AUTH_SESSION_KEY, email); } catch(e) {}
+      try { localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify({ email, at: Date.now() })); } catch(e) {}
     }
     function clearSession() {
       try { localStorage.removeItem(AUTH_SESSION_KEY); } catch(e) {}
     }
-    function getSessionEmail() {
-      try { return localStorage.getItem(AUTH_SESSION_KEY); } catch(e) { return null; }
-    }
 
-    // Simple hash (NOT secure - just obfuscation for demo; use backend in production)
-    function hashPassword(pw) {
-      let h = 0;
-      for (let i = 0; i < pw.length; i++) {
-        h = ((h << 5) - h) + pw.charCodeAt(i);
-        h |= 0;
-      }
-      return 'h' + Math.abs(h).toString(36) + '_' + pw.length;
-    }
-
-    // Generate a username from full name (e.g. "John Doe" -> "johndoe_aw")
-    function generateUsername(fullName, email) {
-      const base = (fullName || email || 'user').toLowerCase()
-        .replace(/[^a-z0-9]+/g, '')
-        .slice(0, 14) || 'user';
-      let candidate = base + '_aw';
-      const users = loadUsers();
-      let n = 1;
-      while (users.some(u => u.username === candidate)) {
-        candidate = base + n + '_aw';
-        n++;
-      }
-      return candidate;
-    }
-
-    // ---- Modal controls ----
-    function openAuthModal(tab) {
-      const modal = document.getElementById('authModal');
-      if (!modal) return;
-      modal.classList.add('open');
-      document.body.style.overflow = 'hidden';
-      switchAuthTab(tab || 'signin');
-      // focus first input
-      setTimeout(() => {
-        const formId = (tab === 'signup') ? 'signupForm' : 'signinForm';
-        const form = document.getElementById(formId);
-        const firstInput = form?.querySelector('input:not([type="checkbox"])');
-        firstInput?.focus();
-      }, 150);
-    }
-    function closeAuthModal() {
-      const modal = document.getElementById('authModal');
-      if (!modal) return;
-      modal.classList.remove('open');
-      document.body.style.overflow = '';
-      clearAuthErrors();
-      // reset forms
-      document.getElementById('signinForm')?.reset();
-      document.getElementById('signupForm')?.reset();
-      const pwMeter = document.getElementById('pwMeter');
-      if (pwMeter) { pwMeter.className = 'pw-meter'; }
-      const pwHint = document.getElementById('pwHint');
-      if (pwHint) pwHint.classList.remove('show');
-    }
+    // -- Tab switching --
     function switchAuthTab(tab) {
-      const signinForm = document.getElementById('signinForm');
-      const signupForm = document.getElementById('signupForm');
-      const tabSignin = document.getElementById('tabSignin');
-      const tabSignup = document.getElementById('tabSignup');
+      const signInForm = document.getElementById('signInForm');
+      const signUpForm = document.getElementById('signUpForm');
+      const tabSignIn = document.getElementById('tabSignIn');
+      const tabSignUp = document.getElementById('tabSignUp');
+      hideAuthAlert();
+
       if (tab === 'signup') {
-        signinForm.classList.remove('active');
-        signupForm.classList.add('active');
-        tabSignin.classList.remove('active');
-        tabSignup.classList.add('active');
+        signInForm.classList.add('hidden');
+        signUpForm.classList.remove('hidden');
+        tabSignUp.classList.add('active');
+        tabSignIn.classList.remove('active');
       } else {
-        signupForm.classList.remove('active');
-        signinForm.classList.add('active');
-        tabSignup.classList.remove('active');
-        tabSignin.classList.add('active');
+        signUpForm.classList.add('hidden');
+        signInForm.classList.remove('hidden');
+        tabSignIn.classList.add('active');
+        tabSignUp.classList.remove('active');
       }
-      clearAuthErrors();
     }
 
-    // ---- Password show/hide ----
-    function togglePassword(inputId, btn) {
-      const input = document.getElementById(inputId);
+    // -- Alerts --
+    function showAuthAlert(msg, type = 'error') {
+      const el = document.getElementById('authAlert');
+      el.className = `auth-alert ${type}`;
+      el.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i><span>${msg}</span>`;
+      el.classList.remove('hidden');
+    }
+    function hideAuthAlert() {
+      const el = document.getElementById('authAlert');
+      if (!el) return;
+      el.classList.add('hidden');
+      el.innerHTML = '';
+    }
+
+    // -- Password visibility toggle --
+    function togglePassword(id, btn) {
+      const input = document.getElementById(id);
       if (!input) return;
       const isPw = input.type === 'password';
       input.type = isPw ? 'text' : 'password';
-      btn.innerHTML = isPw ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+      const icon = btn.querySelector('i');
+      if (icon) icon.className = isPw ? 'fas fa-eye-slash' : 'fas fa-eye';
     }
 
-    // ---- Inline error helpers ----
-    function setFieldError(errId, msg) {
-      const el = document.getElementById(errId);
-      if (!el) return;
-      if (msg) {
-        el.classList.add('show');
-        el.querySelector('span').textContent = msg;
-      } else {
-        el.classList.remove('show');
-        el.querySelector('span').textContent = '';
-      }
-    }
-    function clearAuthErrors() {
-      document.querySelectorAll('.auth-error').forEach(el => el.classList.remove('show'));
-    }
-
-    // ---- Password strength meter ----
-    function scorePassword(pw) {
+    // -- Password strength meter --
+    function updatePwStrength(pw) {
+      const bar = document.getElementById('pwStrengthBar');
+      const label = document.getElementById('pwStrengthLabel');
+      if (!bar || !label) return;
       let score = 0;
-      if (!pw) return 0;
       if (pw.length >= 6) score++;
       if (pw.length >= 10) score++;
-      if (/[A-Z]/.test(pw) && /[a-z]/.test(pw)) score++;
-      if (/[0-9]/.test(pw) && /[^A-Za-z0-9]/.test(pw)) score++;
-      return Math.min(score, 4);
+      if (/[A-Z]/.test(pw)) score++;
+      if (/[0-9]/.test(pw)) score++;
+      if (/[^A-Za-z0-9]/.test(pw)) score++;
+
+      const config = [
+        { w: '0%', color: '#E2E8F0', label: '—' },
+        { w: '20%', color: '#EF4444', label: 'Weak' },
+        { w: '40%', color: '#F59E0B', label: 'Fair' },
+        { w: '60%', color: '#FBBF24', label: 'Good' },
+        { w: '80%', color: '#10B981', label: 'Strong' },
+        { w: '100%', color: '#059669', label: 'Very Strong' }
+      ][score];
+
+      bar.style.width = config.w;
+      bar.style.background = config.color;
+      label.textContent = config.label;
+      label.style.color = config.color;
     }
 
-    document.getElementById('signupPassword')?.addEventListener('input', function() {
-      const meter = document.getElementById('pwMeter');
-      const hint = document.getElementById('pwHint');
-      if (!meter) return;
-      const score = scorePassword(this.value);
-      meter.className = 'pw-meter show' + (score ? ' strength-' + score : '');
-      if (hint) hint.classList.toggle('show', this.value.length > 0);
-    });
+    // -- GATE helpers --
+    function showAuthGate() {
+      const gate = document.getElementById('authGate');
+      const lockOverlay = document.getElementById('authLockOverlay');
+      if (lockOverlay) lockOverlay.classList.add('hidden');
+      if (gate) gate.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+    function hideAuthGate() {
+      const gate = document.getElementById('authGate');
+      if (gate) gate.style.display = 'none';
+      document.body.style.overflow = '';
+    }
 
-    // ---- Sign Up handler ----
-    function handleSignUp(e) {
+    // -- Populate user chip + profile from active user --
+    function hydrateUserUI(user) {
+      if (!user) return;
+      const fullName = `${user.firstName || ''} ${user.lastName || ''}`.trim() || user.username || 'User';
+      const initials = (user.firstName?.[0] || user.username?.[0] || 'U').toUpperCase();
+
+      const chipAvatar = document.getElementById('userAvatar');
+      const chipName = document.getElementById('userNameChip');
+      const menuName = document.getElementById('userMenuName');
+      const menuEmail = document.getElementById('userMenuEmail');
+
+      if (chipAvatar) chipAvatar.textContent = initials;
+      if (chipName) chipName.textContent = fullName;
+      if (menuName) menuName.textContent = fullName;
+      if (menuEmail) menuEmail.textContent = user.email || '—';
+
+      // Mirror into profileData (used by existing profile page logic)
+      profileData.firstName = user.firstName || '';
+      profileData.lastName = user.lastName || '';
+      profileData.username = user.username || '';
+      profileData.email = user.email || '';
+      profileData.phone = user.phone || '';
+      profileData.joined = user.createdAt || profileData.joined;
+
+      // Populate profile page inputs
+      if (profileFirstName) profileFirstName.value = profileData.firstName;
+      if (profileLastName) profileLastName.value = profileData.lastName;
+      if (profileUsername) profileUsername.value = profileData.username;
+      if (profileEmail) profileEmail.value = profileData.email;
+      if (profilePhone) profilePhone.value = profileData.phone;
+
+      const refLink = document.getElementById('referralLinkInput');
+      if (refLink) refLink.value = 'https://acadewriters.com/ref/' + (profileData.username || 'user');
+    }
+
+    // -- SIGN UP --
+    async function handleSignUp(e) {
       e.preventDefault();
-      clearAuthErrors();
+      hideAuthAlert();
 
-      const fullName = (document.getElementById('signupFullName')?.value || '').trim();
-      const email    = (document.getElementById('signupEmail')?.value || '').trim().toLowerCase();
-      const phone    = (document.getElementById('signupPhone')?.value || '').trim();
-      const password = document.getElementById('signupPassword')?.value || '';
-      const confirm  = document.getElementById('signupConfirmPassword')?.value || '';
-      const terms    = document.getElementById('signupTerms')?.checked;
+      const name = document.getElementById('signupName').value.trim();
+      const username = document.getElementById('signupUsername').value.trim();
+      const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+      const phone = document.getElementById('signupPhone').value.trim();
+      const password = document.getElementById('signupPassword').value;
+      const confirm = document.getElementById('signupConfirm').value;
 
-      let hasError = false;
+      if (!name || name.length < 2) return showAuthAlert('Please enter your full name.');
+      if (!username || username.length < 3) return showAuthAlert('Username must be at least 3 characters.');
+      if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) return showAuthAlert('Username: 3–20 chars, letters, numbers or underscores.');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showAuthAlert('Please enter a valid email address.');
+      if (password.length < 6) return showAuthAlert('Password must be at least 6 characters.');
+      if (password !== confirm) return showAuthAlert('Passwords do not match.');
 
-      if (!fullName || fullName.length < 2) { setFieldError('signupFullNameErr', 'Please enter your full name.'); hasError = true; }
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setFieldError('signupEmailErr', 'Please enter a valid email address.'); hasError = true; }
-      if (!phone || phone.replace(/\D/g, '').length < 9) { setFieldError('signupPhoneErr', 'Please enter a valid phone number.'); hasError = true; }
-      if (!password || password.length < 6) { setFieldError('signupPasswordErr', 'Password must be at least 6 characters.'); hasError = true; }
-      if (password !== confirm) { setFieldError('signupConfirmPasswordErr', 'Passwords do not match.'); hasError = true; }
-      if (!terms) { setFieldError('signupTermsErr', 'Please agree to the terms.'); hasError = true; }
+      const users = getUsers();
+      if (users.some(u => u.email === email)) return showAuthAlert('An account with this email already exists. Try signing in.');
+      if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) return showAuthAlert('That username is taken. Please choose another.');
 
-      if (hasError) return;
+      const btn = document.getElementById('signupBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating account…';
 
-      const users = loadUsers();
-      if (users.some(u => u.email === email)) {
-        setFieldError('signupEmailErr', 'An account with this email already exists.');
-        return;
-      }
-
-      // Build user object
-      const username = generateUsername(fullName, email);
-      const newUser = {
-        email,
-        fullName,
-        phone,
-        username,
-        passwordHash: hashPassword(password),
-        joined: new Date().toISOString()
-      };
-      users.push(newUser);
-      saveUsers(users);
-
-      // Auto-login
-      setSession(email);
-      currentUser = publicUser(newUser);
-      applyAuthState();
-
-      // Show loading state briefly then close
-      const btn = document.getElementById('signupSubmitBtn');
-      btn.classList.add('loading');
-      setTimeout(() => {
-        btn.classList.remove('loading');
-        closeAuthModal();
-        showToast('🎉 Welcome, ' + fullName.split(' ')[0] + '! Your account is ready.');
-        // Update balance store keyed per user
-        syncUserStorage();
-      }, 700);
-    }
-
-    // ---- Sign In handler ----
-    function handleSignIn(e) {
-      e.preventDefault();
-      clearAuthErrors();
-
-      const identifier = (document.getElementById('signinIdentifier')?.value || '').trim().toLowerCase();
-      const password   = document.getElementById('signinPassword')?.value || '';
-      const remember   = document.getElementById('signinRemember')?.checked;
-
-      let hasError = false;
-      if (!identifier) { setFieldError('signinIdentifierErr', 'Enter your email or username.'); hasError = true; }
-      if (!password) { setFieldError('signinPasswordErr', 'Enter your password.'); hasError = true; }
-      if (hasError) return;
-
-      const users = loadUsers();
-      const user = users.find(u => u.email === identifier || u.username.toLowerCase() === identifier);
-
-      if (!user) {
-        setFieldError('signinIdentifierErr', 'No account found with those details.');
-        return;
-      }
-      if (user.passwordHash !== hashPassword(password)) {
-        setFieldError('signinPasswordErr', 'Incorrect password. Please try again.');
-        return;
-      }
-
-      // Success
-      const btn = document.getElementById('signinSubmitBtn');
-      btn.classList.add('loading');
-      setTimeout(() => {
-        btn.classList.remove('loading');
-        if (remember) setSession(user.email);
-        else {
-          // session-only in-memory (still persist for simplicity; remove on tab close)
-          setSession(user.email);
-        }
-        currentUser = publicUser(user);
-        applyAuthState();
-        closeAuthModal();
-        showToast('👋 Welcome back, ' + user.fullName.split(' ')[0] + '!');
-        syncUserStorage();
-      }, 600);
-    }
-
-    // Convert stored user -> public user shape used by profile
-    function publicUser(u) {
-      const parts = (u.fullName || '').trim().split(/\s+/);
-      return {
-        email: u.email,
-        firstName: parts[0] || '',
-        lastName: parts.slice(1).join(' ') || '',
-        fullName: u.fullName,
-        phone: u.phone || '',
-        username: u.username,
-        joined: u.joined
-      };
-    }
-
-    // ---- Logout ----
-    function handleLogout() {
-      // Persist current data under user key first
-      persistUserData();
-      clearSession();
-      currentUser = null;
-      // reset visible state
-      applyAuthState();
-      // Clear sensitive display values
-      const refInput = document.getElementById('referralLinkInput');
-      if (refInput) refInput.value = '';
-      showToast('👋 You have been logged out.');
-      // If on profile page, refresh
-      if (currentView === 'profile') showProfile();
-    }
-
-    // ---- Apply auth state across the UI ----
-    function applyAuthState() {
-      const navAuthArea = document.getElementById('navAuthArea');
-      const navUserChip = document.getElementById('navUserChip');
-      const navUserAvatar = document.getElementById('navUserAvatar');
-      const navUserName = document.getElementById('navUserName');
-      const navLoginDot = document.getElementById('navLoginDot');
-      const guestBlock = document.getElementById('guestBlockNote');
-      const loggedInArea = document.getElementById('loggedInProfileArea');
-
-      if (currentUser) {
-        navAuthArea?.classList.add('logged-in');
-        const initials = (currentUser.firstName?.[0] || '') + (currentUser.lastName?.[0] || '');
-        if (navUserAvatar) navUserAvatar.textContent = (initials || currentUser.username[0] || 'U').toUpperCase();
-        if (navUserName) navUserName.textContent = currentUser.firstName || currentUser.username;
-        navLoginDot?.classList.add('on');
-
-        guestBlock?.classList.remove('show');
-        loggedInArea?.classList.remove('hidden');
-
-        // Sync profile page fields
-        if (profileFirstName) profileFirstName.value = currentUser.firstName || '';
-        if (profileLastName)  profileLastName.value  = currentUser.lastName || '';
-        if (profileUsername)  profileUsername.value  = currentUser.username || '';
-        if (profileEmail)     profileEmail.value     = currentUser.email || '';
-        if (profilePhone)     profilePhone.value     = currentUser.phone || '';
-        const refInput = document.getElementById('referralLinkInput');
-        if (refInput) refInput.value = 'https://acadewriters.com/ref/' + (currentUser.username || 'user');
-      } else {
-        navAuthArea?.classList.remove('logged-in');
-        navLoginDot?.classList.remove('on');
-        guestBlock?.classList.add('show');
-        loggedInArea?.classList.add('hidden');
-      }
-    }
-
-    // ---- Persist per-user balance/cashback on logout / updates ----
-    function syncUserStorage() {
-      if (!currentUser) return;
       try {
-        localStorage.setItem('acadeWritersBalance_' + currentUser.email, accountBalance);
-        localStorage.setItem('acadeWritersCashback_' + currentUser.email, cashbackBalance);
-        // profile snapshot
-        localStorage.setItem('acadeWritersProfile_' + currentUser.email, JSON.stringify({
-          firstName: currentUser.firstName,
-          lastName: currentUser.lastName,
-          username: currentUser.username,
-          email: currentUser.email,
-          phone: currentUser.phone,
-          joined: currentUser.joined
-        }));
-      } catch(e) {}
-    }
+        const passwordHash = await sha256(password);
+        const [firstName, ...rest] = name.split(' ');
+        const lastName = rest.join(' ');
 
-    function persistUserData() { syncUserStorage(); }
-
-    // ---- Load per-user data on login ----
-    function loadUserDataFromStorage() {
-      if (!currentUser) return;
-      try {
-        const bal = parseInt(localStorage.getItem('acadeWritersBalance_' + currentUser.email) || '0', 10);
-        const cb  = parseInt(localStorage.getItem('acadeWritersCashback_' + currentUser.email) || '0', 10);
-        if (!isNaN(bal)) accountBalance = bal;
-        if (!isNaN(cb))  cashbackBalance = cb;
-        updateBalanceUI && updateBalanceUI();
-        updateCashbackUI && updateCashbackUI();
-      } catch(e) {}
-    }
-
-    // ---- Update profile details (overrides original, wired to auth) ----
-    // We keep original name but enhance it with auth guard + persistence
-    const _origUpdateProfile = window.updateProfileDetails;
-    window.updateProfileDetails = function() {
-      if (!currentUser) {
-        showToast('⚠️ Please sign in to update your profile.');
-        openAuthModal('signin');
-        return;
-      }
-      const fn = document.getElementById('profileFirstName')?.value.trim() || '';
-      const ln = document.getElementById('profileLastName')?.value.trim() || '';
-      const em = document.getElementById('profileEmail')?.value.trim() || '';
-      const ph = document.getElementById('profilePhone')?.value.trim() || '';
-
-      if (!fn || !ln || !em) {
-        showToast('⚠️ Please fill in all required fields.');
-        return;
-      }
-
-      // Update currentUser
-      currentUser.firstName = fn;
-      currentUser.lastName = ln;
-      currentUser.fullName = (fn + ' ' + ln).trim();
-      currentUser.email = em;
-      currentUser.phone = ph;
-
-      // Persist to users array
-      const users = loadUsers();
-      const idx = users.findIndex(u => u.username === currentUser.username);
-      if (idx >= 0) {
-        users[idx].fullName = currentUser.fullName;
-        users[idx].phone = ph;
-        // email change: keep original as ID for storage simplicity
+        const newUser = {
+          firstName: firstName || name,
+          lastName: lastName || '',
+          username,
+          email,
+          phone,
+          passwordHash,
+          createdAt: new Date().toISOString()
+        };
+        users.push(newUser);
         saveUsers(users);
-      }
-      syncUserStorage();
-      applyAuthState();
-      showToast('✅ Profile updated successfully!');
-      updateSummary && updateSummary();
-    };
 
-    // ---- Enhance updateBalanceUI / updateCashbackUI to also sync per-user ----
-    (function patchBalanceSync() {
-      if (typeof updateBalanceUI === 'function') {
-        const _orig = updateBalanceUI;
-        window.updateBalanceUI = function() { _orig(); syncUserStorage(); };
+        showAuthAlert('🎉 Account created! Signing you in…', 'success');
+        setTimeout(() => {
+          setSession(email);
+          const gate = document.getElementById('authGate');
+          gate.style.animation = 'authFadeIn 0.3s ease reverse';
+          setTimeout(() => {
+            hideAuthGate();
+            hydrateUserUI(newUser);
+            showToast('✅ Welcome, ' + firstName + '! Your account is ready.');
+            showMenu();
+          }, 300);
+        }, 700);
+      } catch(err) {
+        showAuthAlert('Something went wrong. Please try again.');
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
       }
-      if (typeof updateCashbackUI === 'function') {
-        const _origCB = updateCashbackUI;
-        window.updateCashbackUI = function() { _origCB(); syncUserStorage(); };
-      }
-    })();
+    }
 
-    // ---- Enhanced showProfile: enforce auth ----
-    const _origShowProfile = window.showProfile;
-    window.showProfile = function() {
-      if (!currentUser) {
-        // still show page but with guest note + hide internals
-        hideAllViews && hideAllViews();
-        document.getElementById('profileView')?.classList.remove('hidden');
-        currentView = 'profile';
-        document.querySelectorAll('.bottom-nav-item').forEach(b => b.classList.remove('active'));
-        document.querySelector('.bottom-nav-item[data-action="profile"]')?.classList.add('active');
-        applyAuthState();
-        return;
-      }
-      _origShowProfile && _origShowProfile();
-      applyAuthState();
-      loadUserDataFromStorage();
-      updateCashbackUI && updateCashbackUI();
-    };
+    // -- SIGN IN --
+    async function handleSignIn(e) {
+      e.preventDefault();
+      hideAuthAlert();
 
-    // ---- Boot: restore session ----
-    (function bootAuth() {
-      const email = getSessionEmail();
-      if (email) {
-        const users = loadUsers();
-        const user = users.find(u => u.email === email);
-        if (user) {
-          currentUser = publicUser(user);
-        } else {
-          clearSession();
+      const id = document.getElementById('signinIdentifier').value.trim().toLowerCase();
+      const password = document.getElementById('signinPassword').value;
+
+      if (!id || !password) return showAuthAlert('Please fill in all fields.');
+
+      const users = getUsers();
+      const user = users.find(u => u.email === id || u.username.toLowerCase() === id);
+
+      if (!user) return showAuthAlert('No account found with those details. Please sign up first.');
+
+      const btn = document.getElementById('signinBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing in…';
+
+      try {
+        const hash = await sha256(password);
+        if (hash !== user.passwordHash) {
+          showAuthAlert('Incorrect password. Please try again.');
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
+          return;
         }
+
+        setSession(user.email);
+        showAuthAlert('✅ Signed in successfully!', 'success');
+        setTimeout(() => {
+          const gate = document.getElementById('authGate');
+          gate.style.animation = 'authFadeIn 0.3s ease reverse';
+          setTimeout(() => {
+            hideAuthGate();
+            hydrateUserUI(user);
+            showToast('👋 Welcome back, ' + (user.firstName || user.username) + '!');
+            showMenu();
+          }, 300);
+        }, 500);
+      } catch(err) {
+        showAuthAlert('Something went wrong. Please try again.');
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
       }
-      applyAuthState();
-      if (currentUser) {
-        loadUserDataFromStorage();
-        // Update the main UI with user's saved balance
-        updateBalanceUI && updateBalanceUI();
-        updateCashbackUI && updateCashbackUI();
+    }
+
+    // -- LOGOUT --
+    function handleLogout() {
+      closeUserMenu();
+      const overlay = document.getElementById('authLockOverlay');
+      if (overlay) overlay.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      setTimeout(() => {
+        clearSession();
+        // Reset in-memory state
+        profileData = { firstName:'', lastName:'', username:'', email:'', phone:'', joined:'' };
+        // Show gate again
+        showAuthGate();
+        // Reset forms
+        document.getElementById('signinIdentifier').value = '';
+        document.getElementById('signinPassword').value = '';
+        document.getElementById('signupName').value = '';
+        document.getElementById('signupUsername').value = '';
+        document.getElementById('signupEmail').value = '';
+        document.getElementById('signupPhone').value = '';
+        document.getElementById('signupPassword').value = '';
+        document.getElementById('signupConfirm').value = '';
+        updatePwStrength('');
+        const siBtn = document.getElementById('signinBtn');
+        const suBtn = document.getElementById('signupBtn');
+        if (siBtn) { siBtn.disabled = false; siBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In'; }
+        if (suBtn) { suBtn.disabled = false; suBtn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account'; }
+        switchAuthTab('signin');
+        if (overlay) overlay.classList.add('hidden');
+      }, 900);
+    }
+
+    // -- User menu dropdown --
+    function toggleUserMenu(e) {
+      if (e) e.stopPropagation();
+      const dd = document.getElementById('userMenuDropdown');
+      if (!dd) return;
+      dd.classList.toggle('open');
+    }
+    function closeUserMenu() {
+      const dd = document.getElementById('userMenuDropdown');
+      if (dd) dd.classList.remove('open');
+    }
+    document.addEventListener('click', (e) => {
+      const chip = document.getElementById('userChip');
+      if (chip && !chip.contains(e.target)) closeUserMenu();
+    });
+
+    // -- BOOT: check session before showing anything --
+    (function authBoot() {
+      const session = getSession();
+      const users = getUsers();
+      const currentUser = session ? users.find(u => u.email === session.email) : null;
+
+      if (!currentUser) {
+        clearSession();
+        showAuthGate();
+      } else {
+        // Auto-hydrate profileData with active user's info
+        profileData.firstName = currentUser.firstName || '';
+        profileData.lastName = currentUser.lastName || '';
+        profileData.username = currentUser.username || '';
+        profileData.email = currentUser.email || '';
+        profileData.phone = currentUser.phone || '';
+        profileData.joined = currentUser.createdAt || profileData.joined;
+
+        // Overwrite legacy profile in localStorage
+        try { localStorage.setItem('acadeWritersProfile', JSON.stringify(profileData)); } catch(e) {}
+
+        hideAuthGate();
+        // hydrateUserUI called after DOM ready below
       }
     })();
 
-    // Close modal on backdrop click
-    document.getElementById('authModal')?.addEventListener('click', (e) => {
-      if (e.target.id === 'authModal') closeAuthModal();
-    });
-    // Esc to close
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        const modal = document.getElementById('authModal');
-        if (modal?.classList.contains('open')) closeAuthModal();
-      }
-    });
-
-    // Expose new globals
-    window.openAuthModal = openAuthModal;
-    window.closeAuthModal = closeAuthModal;
-    window.switchAuthTab = switchAuthTab;
-    window.togglePassword = togglePassword;
-    window.handleSignIn = handleSignIn;
-    window.handleSignUp = handleSignUp;
-    window.handleLogout = handleLogout;
-
-
     // ============================================================
-    // ORIGINAL SCRIPT (preserved)
+    // 1. MOCK DATA — EXPANDED TO 200+ JOBS, US POSTERS, PRICE 470-1860
     // ============================================================
-
-    // 1. MOCK DATA
     const coursePool = [
       'PUBH 310', 'ENVH 420', 'ENVS 350', 'NUTR 320', 'PSYC 380',
       'PUBH 415', 'ENVH 330', 'ENVS 410', 'NUTR 250', 'PSYC 420',
@@ -2412,166 +2381,86 @@
     ];
 
     const subjectAreaMap = {
-      'public health': 'Public Health',
-      'community health': 'Public Health',
-      'climate change': 'Environmental Health',
-      'environmental justice': 'Environmental Health',
-      'sustainable food': 'Nutrition & Sustainability',
-      'mental health': 'Mental Health',
-      'water sanitation': 'Environmental Health',
-      'air pollution': 'Environmental Health',
-      'food insecurity': 'Nutrition',
-      'waste management': 'Environmental Health',
-      'noise pollution': 'Environmental Health',
-      'green infrastructure': 'Environmental Health',
-      'pesticide': 'Environmental Health',
-      'heatwaves': 'Environmental Health',
-      'antibiotic resistance': 'Public Health',
-      'indoor air': 'Environmental Health',
-      'clean drinking water': 'Environmental Health',
-      'climate migration': 'Environmental Health',
-      'urban heat': 'Environmental Health',
-      'plastic pollution': 'Environmental Health',
-      'biodiversity': 'Environmental Health',
-      'transport emissions': 'Environmental Health',
-      'food deserts': 'Nutrition',
-      'occupational health': 'Public Health',
-      'radon': 'Environmental Health',
-      'lead contamination': 'Environmental Health',
-      'microplastics': 'Environmental Health',
-      'deforestation': 'Environmental Health',
-      'coastal erosion': 'Environmental Health',
-      'renewable energy': 'Environmental Health',
-      'sanitation workers': 'Public Health',
-      'environmental racism': 'Environmental Health',
-      'healthy building': 'Environmental Health',
-      'vector ecology': 'Public Health',
-      'water scarcity': 'Environmental Health',
-      'air quality index': 'Environmental Health',
-      'food waste': 'Nutrition',
-      'light pollution': 'Environmental Health',
-      'heavy metals': 'Environmental Health',
-      'soil contamination': 'Environmental Health',
-      'flooding': 'Environmental Health',
-      'wildfire smoke': 'Environmental Health',
-      'sustainable diets': 'Nutrition',
-      'pharmaceutical waste': 'Environmental Health',
-      'climate anxiety': 'Mental Health',
-      'green prescriptions': 'Public Health',
-      'active travel': 'Environmental Health',
-      'pesticide residues': 'Nutrition',
-      'antimicrobials': 'Public Health',
-      'noise barriers': 'Environmental Health',
-      'urban farming': 'Nutrition',
-      'sunscreen': 'Environmental Health',
-      'extreme weather': 'Environmental Health',
-      'ventilation': 'Public Health',
-      'chemical safety': 'Public Health',
-      'refugee camps': 'Public Health',
-      'drought': 'Environmental Health',
-      'coastal water quality': 'Environmental Health',
-      'wastewater surveillance': 'Public Health',
-      'environmental triggers': 'Public Health',
-      'obesity': 'Nutrition',
-      'food additives': 'Nutrition',
-      'radiation': 'Environmental Health',
-      'damp housing': 'Environmental Health',
-      'vehicle idling': 'Environmental Health',
-      'green space': 'Mental Health',
-      'climate adaptation': 'Environmental Health',
-      'pesticide-free': 'Nutrition',
-      'sustainable healthcare waste': 'Environmental Health',
-      'water fluoridation': 'Public Health',
-      'airborne microplastics': 'Environmental Health',
-      'heat stress': 'Public Health',
-      'food packaging': 'Nutrition',
-      'indoor mold': 'Environmental Health',
-      'urban trees': 'Environmental Health',
-      'healthy hospital food': 'Nutrition',
-      'hydraulic fracturing': 'Environmental Health',
-      'bike lanes': 'Public Health',
-      'plastic bag bans': 'Environmental Health',
-      'community gardens': 'Mental Health',
-      'clean cookstoves': 'Environmental Health',
-      'school bus emissions': 'Environmental Health',
-      'recycling programs': 'Environmental Health',
-      'green roofs': 'Environmental Health',
-      'pesticide drift': 'Environmental Health',
-      'mercury': 'Environmental Health',
-      'chemical spills': 'Public Health',
-      'ultrafine particles': 'Environmental Health',
-      'food safety': 'Nutrition',
-      'climate-resilient': 'Environmental Health',
-      'sanitation access': 'Public Health',
-      'air quality in subways': 'Environmental Health',
-      'herbicide exposure': 'Public Health',
-      'water conservation': 'Environmental Health',
-      'biodiversity & mental health': 'Mental Health',
-      'plastic microbeads': 'Environmental Health',
-      'environmental education': 'Environmental Health',
-      'noise exposure': 'Public Health',
-      'urban greenways': 'Public Health',
-      'pesticide use': 'Environmental Health',
-      'air quality near schools': 'Environmental Health',
-      'waterborne disease': 'Public Health',
-      'food labelling': 'Nutrition',
-      'heat action plans': 'Environmental Health',
-      'sanitation in informal settlements': 'Public Health',
-      'chemical exposure in e-waste': 'Environmental Health',
-      'climate change & mental health': 'Mental Health',
-      'vector control': 'Public Health',
-      'healthy aging': 'Public Health',
-      'nutrition in climate crises': 'Nutrition',
-      'environmental health literacy': 'Public Health',
-      'waste pickers': 'Public Health',
-      'road traffic noise': 'Environmental Health',
-      'antibiotic use': 'Public Health',
-      'coastal resilience': 'Environmental Health',
-      'air purifiers': 'Environmental Health',
-      'school gardens': 'Nutrition',
-      'noise & cognitive development': 'Public Health',
-      'water recycling': 'Environmental Health',
-      'food waste & greenhouse gases': 'Environmental Health',
-      'green jobs': 'Public Health',
-      'plastic pollution & wildlife': 'Environmental Health',
-      'drought & mental wellbeing': 'Mental Health',
-      'chemical safety in cosmetics': 'Public Health',
-      'urban heat & physical activity': 'Environmental Health',
-      'sanitation & child growth': 'Public Health',
-      'renewable energy & jobs': 'Environmental Health',
-      'indoor air & respiratory': 'Public Health',
-      'climate adaptation & equity': 'Environmental Health',
-      'pesticide bans': 'Environmental Health',
-      'waste management & emissions': 'Environmental Health',
-      'water scarcity & conflict': 'Environmental Health',
-      'air quality & dementia': 'Public Health',
-      'green spaces & social cohesion': 'Mental Health',
-      'food systems & biodiversity': 'Nutrition',
-      'chemical pollution & fertility': 'Public Health',
-      'flood resilience': 'Environmental Health',
-      'sustainable transport': 'Environmental Health',
-      'noise & mental health': 'Mental Health',
-      'water pollution & cancer': 'Environmental Health',
-      'climate education': 'Environmental Health',
-      'environmental health policy': 'Public Health',
-      'waste-to-energy': 'Environmental Health',
-      'sanitation & women\'s health': 'Public Health',
-      'air quality & pregnancy': 'Public Health',
-      'healthy sustainable diets': 'Nutrition',
-      'climate migration & health': 'Environmental Health',
-      'environmental justice & race': 'Environmental Health',
-      'plastic alternatives': 'Environmental Health',
-      'heatwaves & emergency planning': 'Environmental Health',
-      'water safety plans': 'Public Health',
-      'food security & climate': 'Nutrition',
-      'green infrastructure & health': 'Environmental Health',
-      'chemical mixtures': 'Environmental Health',
-      'urban agriculture & lead': 'Environmental Health',
-      'renewable energy & health co-benefits': 'Environmental Health',
-      'wastewater & antimicrobial resistance': 'Public Health',
-      'noise barriers & wellbeing': 'Environmental Health',
-      'indoor air & asthma': 'Environmental Health',
-      'sustainable hospitals': 'Environmental Health',
+      'public health': 'Public Health', 'community health': 'Public Health',
+      'climate change': 'Environmental Health', 'environmental justice': 'Environmental Health',
+      'sustainable food': 'Nutrition & Sustainability', 'mental health': 'Mental Health',
+      'water sanitation': 'Environmental Health', 'air pollution': 'Environmental Health',
+      'food insecurity': 'Nutrition', 'waste management': 'Environmental Health',
+      'noise pollution': 'Environmental Health', 'green infrastructure': 'Environmental Health',
+      'pesticide': 'Environmental Health', 'heatwaves': 'Environmental Health',
+      'antibiotic resistance': 'Public Health', 'indoor air': 'Environmental Health',
+      'clean drinking water': 'Environmental Health', 'climate migration': 'Environmental Health',
+      'urban heat': 'Environmental Health', 'plastic pollution': 'Environmental Health',
+      'biodiversity': 'Environmental Health', 'transport emissions': 'Environmental Health',
+      'food deserts': 'Nutrition', 'occupational health': 'Public Health',
+      'radon': 'Environmental Health', 'lead contamination': 'Environmental Health',
+      'microplastics': 'Environmental Health', 'deforestation': 'Environmental Health',
+      'coastal erosion': 'Environmental Health', 'renewable energy': 'Environmental Health',
+      'sanitation workers': 'Public Health', 'environmental racism': 'Environmental Health',
+      'healthy building': 'Environmental Health', 'vector ecology': 'Public Health',
+      'water scarcity': 'Environmental Health', 'air quality index': 'Environmental Health',
+      'food waste': 'Nutrition', 'light pollution': 'Environmental Health',
+      'heavy metals': 'Environmental Health', 'soil contamination': 'Environmental Health',
+      'flooding': 'Environmental Health', 'wildfire smoke': 'Environmental Health',
+      'sustainable diets': 'Nutrition', 'pharmaceutical waste': 'Environmental Health',
+      'climate anxiety': 'Mental Health', 'green prescriptions': 'Public Health',
+      'active travel': 'Environmental Health', 'pesticide residues': 'Nutrition',
+      'antimicrobials': 'Public Health', 'noise barriers': 'Environmental Health',
+      'urban farming': 'Nutrition', 'sunscreen': 'Environmental Health',
+      'extreme weather': 'Environmental Health', 'ventilation': 'Public Health',
+      'chemical safety': 'Public Health', 'refugee camps': 'Public Health',
+      'drought': 'Environmental Health', 'coastal water quality': 'Environmental Health',
+      'wastewater surveillance': 'Public Health', 'environmental triggers': 'Public Health',
+      'obesity': 'Nutrition', 'food additives': 'Nutrition',
+      'radiation': 'Environmental Health', 'damp housing': 'Environmental Health',
+      'vehicle idling': 'Environmental Health', 'green space': 'Mental Health',
+      'climate adaptation': 'Environmental Health', 'pesticide-free': 'Nutrition',
+      'sustainable healthcare waste': 'Environmental Health', 'water fluoridation': 'Public Health',
+      'airborne microplastics': 'Environmental Health', 'heat stress': 'Public Health',
+      'food packaging': 'Nutrition', 'indoor mold': 'Environmental Health',
+      'urban trees': 'Environmental Health', 'healthy hospital food': 'Nutrition',
+      'hydraulic fracturing': 'Environmental Health', 'bike lanes': 'Public Health',
+      'plastic bag bans': 'Environmental Health', 'community gardens': 'Mental Health',
+      'clean cookstoves': 'Environmental Health', 'school bus emissions': 'Environmental Health',
+      'recycling programs': 'Environmental Health', 'green roofs': 'Environmental Health',
+      'pesticide drift': 'Environmental Health', 'mercury': 'Environmental Health',
+      'chemical spills': 'Public Health', 'ultrafine particles': 'Environmental Health',
+      'food safety': 'Nutrition', 'climate-resilient': 'Environmental Health',
+      'sanitation access': 'Public Health', 'air quality in subways': 'Environmental Health',
+      'herbicide exposure': 'Public Health', 'water conservation': 'Environmental Health',
+      'biodiversity & mental health': 'Mental Health', 'plastic microbeads': 'Environmental Health',
+      'environmental education': 'Environmental Health', 'noise exposure': 'Public Health',
+      'urban greenways': 'Public Health', 'pesticide use': 'Environmental Health',
+      'air quality near schools': 'Environmental Health', 'waterborne disease': 'Public Health',
+      'food labelling': 'Nutrition', 'heat action plans': 'Environmental Health',
+      'sanitation in informal settlements': 'Public Health', 'chemical exposure in e-waste': 'Environmental Health',
+      'climate change & mental health': 'Mental Health', 'vector control': 'Public Health',
+      'healthy aging': 'Public Health', 'nutrition in climate crises': 'Nutrition',
+      'environmental health literacy': 'Public Health', 'waste pickers': 'Public Health',
+      'road traffic noise': 'Environmental Health', 'antibiotic use': 'Public Health',
+      'coastal resilience': 'Environmental Health', 'air purifiers': 'Environmental Health',
+      'school gardens': 'Nutrition', 'noise & cognitive development': 'Public Health',
+      'water recycling': 'Environmental Health', 'food waste & greenhouse gases': 'Environmental Health',
+      'green jobs': 'Public Health', 'plastic pollution & wildlife': 'Environmental Health',
+      'drought & mental wellbeing': 'Mental Health', 'chemical safety in cosmetics': 'Public Health',
+      'urban heat & physical activity': 'Environmental Health', 'sanitation & child growth': 'Public Health',
+      'renewable energy & jobs': 'Environmental Health', 'indoor air & respiratory': 'Public Health',
+      'climate adaptation & equity': 'Environmental Health', 'pesticide bans': 'Environmental Health',
+      'waste management & emissions': 'Environmental Health', 'water scarcity & conflict': 'Environmental Health',
+      'air quality & dementia': 'Public Health', 'green spaces & social cohesion': 'Mental Health',
+      'food systems & biodiversity': 'Nutrition', 'chemical pollution & fertility': 'Public Health',
+      'flood resilience': 'Environmental Health', 'sustainable transport': 'Environmental Health',
+      'noise & mental health': 'Mental Health', 'water pollution & cancer': 'Environmental Health',
+      'climate education': 'Environmental Health', 'environmental health policy': 'Public Health',
+      'waste-to-energy': 'Environmental Health', 'sanitation & women\'s health': 'Public Health',
+      'air quality & pregnancy': 'Public Health', 'healthy sustainable diets': 'Nutrition',
+      'climate migration & health': 'Environmental Health', 'environmental justice & race': 'Environmental Health',
+      'plastic alternatives': 'Environmental Health', 'heatwaves & emergency planning': 'Environmental Health',
+      'water safety plans': 'Public Health', 'food security & climate': 'Nutrition',
+      'green infrastructure & health': 'Environmental Health', 'chemical mixtures': 'Environmental Health',
+      'urban agriculture & lead': 'Environmental Health', 'renewable energy & health co-benefits': 'Environmental Health',
+      'wastewater & antimicrobial resistance': 'Public Health', 'noise barriers & wellbeing': 'Environmental Health',
+      'indoor air & asthma': 'Environmental Health', 'sustainable hospitals': 'Environmental Health',
       'climate communication': 'Environmental Health'
     };
 
@@ -2659,12 +2548,8 @@
       'Sustainable Hospitals & Waste', 'Climate Communication & Health'
     ];
 
-    function randomPrice() {
-      return Math.floor(Math.random() * (1860 - 470 + 1)) + 470;
-    }
-    function randomPages() {
-      return Math.floor(Math.random() * 6) + 1;
-    }
+    function randomPrice() { return Math.floor(Math.random() * (1860 - 470 + 1)) + 470; }
+    function randomPages() { return Math.floor(Math.random() * 6) + 1; }
     function randomDueDate() {
       const now = new Date();
       const days = Math.floor(Math.random() * 30) + 3;
@@ -2676,24 +2561,17 @@
     function detectSubjectArea(title) {
       const lowerTitle = title.toLowerCase();
       for (const [key, value] of Object.entries(subjectAreaMap)) {
-        if (lowerTitle.includes(key)) {
-          return value;
-        }
+        if (lowerTitle.includes(key)) return value;
       }
-      if (lowerTitle.includes('health') || lowerTitle.includes('disease') || lowerTitle.includes('asthma') || lowerTitle.includes('cancer') || lowerTitle.includes('obesity') || lowerTitle.includes('mental')) {
-        return 'Public Health';
-      }
-      if (lowerTitle.includes('environment') || lowerTitle.includes('climate') || lowerTitle.includes('pollution') || lowerTitle.includes('water') || lowerTitle.includes('air') || lowerTitle.includes('waste')) {
-        return 'Environmental Health';
-      }
-      if (lowerTitle.includes('food') || lowerTitle.includes('nutrition') || lowerTitle.includes('diet')) {
-        return 'Nutrition';
-      }
+      if (/health|disease|asthma|cancer|obesity|mental/.test(lowerTitle)) return 'Public Health';
+      if (/environment|climate|pollution|water|air|waste/.test(lowerTitle)) return 'Environmental Health';
+      if (/food|nutrition|diet/.test(lowerTitle)) return 'Nutrition';
       return 'Public Health & Environment';
     }
 
     let assignments = [];
     const totalJobs = 200;
+
     for (let i = 1; i <= totalJobs; i++) {
       const course = coursePool[(i - 1) % coursePool.length];
       const institution = institutionPool[(i - 1) % institutionPool.length];
@@ -2734,11 +2612,14 @@
       });
     }
 
-    // 2. STATE
+    // ============================================================
+    // 2. STATE & HELPERS
+    // ============================================================
     let currentView = 'menu';
     let currentAssignmentId = null;
     let displayedCount = 12;
     const BATCH_SIZE = 12;
+
     let accountBalance = 0;
     let cashbackBalance = 0;
     let selectedPaymentMethod = null;
@@ -2777,6 +2658,7 @@
 
     const cashbackBalanceDisplay = document.getElementById('cashbackBalanceDisplay');
     const btnRedeemCashback = document.getElementById('btnRedeemCashback');
+
     const adsGrid = document.getElementById('adsGrid');
     const reviewsList = document.getElementById('reviewsList');
     const avgStars = document.getElementById('avgStars');
@@ -2789,12 +2671,11 @@
     const convFeedbackSuccess = document.getElementById('convFeedbackSuccess');
     const btnSubmitFeedback = document.getElementById('btnSubmitFeedback');
 
-    // Legacy profile fallback (only used if no user logged in — mostly ignored)
     let profileData = {
-      firstName: '', lastName: '', username: '', email: '', phone: '',
-      joined: new Date().toISOString()
+      firstName: '', lastName: '', username: '', email: '', phone: '', joined: ''
     };
 
+    // (keep localStorage hydration for balance/cashback; profile is now handled by auth)
     try {
       const saved = localStorage.getItem('acadeWritersBalance');
       if (saved) { accountBalance = parseInt(saved, 10) || 0; }
@@ -2803,14 +2684,15 @@
     } catch(e) {}
 
     // ============================================================
-    function showActivationModal() { activationModal?.classList.remove('hidden'); }
-    function closeActivationModal() { activationModal?.classList.add('hidden'); }
-    function acceptActivation() {
-      window.open('https://lipwa.link/2766/p/e5hE1DjAep', '_blank');
-      closeActivationModal();
-    }
+    // ACTIVATION MODAL
+    // ============================================================
+    function showActivationModal() { if (activationModal) activationModal.classList.remove('hidden'); }
+    function closeActivationModal() { if (activationModal) activationModal.classList.add('hidden'); }
+    function acceptActivation() { window.open('https://lipwa.link/2766/p/e5hE1DjAep', '_blank'); closeActivationModal(); }
 
-    // Community feedback
+    // ============================================================
+    // COMMUNITY FEEDBACK
+    // ============================================================
     let convSaveTimeout = null;
     function loadCommunityDraft() {
       try {
@@ -2856,14 +2738,19 @@
     }
     if (communityFeedbackInput) communityFeedbackInput.addEventListener('input', autoSaveCommunityDraft);
 
+    // ============================================================
+    // TOAST
+    // ============================================================
     function showToast(msg) {
-      if (!toastMessage) return;
       toastMessage.textContent = msg;
       toast.classList.remove('hidden');
       clearTimeout(window._toastTimeout);
       window._toastTimeout = setTimeout(() => { toast.classList.add('hidden'); }, 3500);
     }
 
+    // ============================================================
+    // BALANCE / CASHBACK HELPERS
+    // ============================================================
     function updateBalanceUI() {
       const fmt = (n) => n.toLocaleString('en-KE');
       if (accountBalanceEl) accountBalanceEl.textContent = 'KES ' + fmt(accountBalance);
@@ -2887,11 +2774,8 @@
       }
       updateSummary();
     }
-    function addCashback(amount) {
-      cashbackBalance += amount;
-      updateCashbackUI();
-      updateSummary();
-    }
+    function addCashback(amount) { cashbackBalance += amount; updateCashbackUI(); updateSummary(); }
+
     function updateSummary() {
       if (summaryEarnings) summaryEarnings.textContent = 'KES ' + accountBalance.toLocaleString('en-KE');
       if (summaryUpdated) summaryUpdated.textContent = new Date().toLocaleString();
@@ -2899,15 +2783,16 @@
       if (summarySubmissions) summarySubmissions.textContent = assignments.filter(a => a.submittedFile).length;
       if (summaryRating) {
         const completed = assignments.filter(a => a.status === 'Completed').length;
-        const rating = completed > 5 ? '⭐⭐⭐⭐☆' : completed > 2 ? '⭐⭐⭐☆☆' : '⭐⭐☆☆☆';
-        summaryRating.textContent = rating;
+        summaryRating.textContent = completed > 5 ? '⭐⭐⭐⭐☆' : completed > 2 ? '⭐⭐⭐☆☆' : '⭐⭐☆☆☆';
       }
-      if (summaryJoined) {
-        const j = currentUser?.joined || profileData.joined;
-        if (j) summaryJoined.textContent = new Date(j).toLocaleDateString();
+      if (summaryJoined && profileData.joined) {
+        summaryJoined.textContent = new Date(profileData.joined).toLocaleDateString();
       }
     }
 
+    // ============================================================
+    // CELEBRATION / UPLOAD
+    // ============================================================
     function showCelebration(fileName, earningAmount) {
       const existing = document.querySelector('.celebration-overlay');
       if (existing) existing.remove();
@@ -2922,24 +2807,24 @@
           <div class="price-tag">KES ${earningAmount.toLocaleString('en-KE')} <small>earned</small></div>
           <p style="font-size:0.9rem; margin-bottom:16px;">The amount has been added to your balance instantly.</p>
           <button class="btn-dismiss" onclick="dismissCelebration()">Done ✓</button>
-        </div>
-      `;
+        </div>`;
       document.body.appendChild(overlay);
       for (let i = 0; i < 40; i++) {
         const confetti = document.createElement('div');
         confetti.className = 'confetti';
         confetti.style.left = Math.random() * 100 + '%';
         confetti.style.top = Math.random() * 20 + '%';
-        confetti.style.backgroundColor = ['#FBBF24', '#34D399', '#3B82F6', '#EC4899', '#8B5CF6'][Math.floor(Math.random() * 5)];
-        confetti.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
-        confetti.style.animationDelay = (Math.random() * 0.5) + 's';
-        confetti.style.width = (Math.random() * 8 + 6) + 'px';
-        confetti.style.height = (Math.random() * 8 + 6) + 'px';
+        confetti.style.backgroundColor = ['#FBBF24','#34D399','#3B82F6','#EC4899','#8B5CF6'][Math.floor(Math.random()*5)];
+        confetti.style.animationDuration = (Math.random()*2 + 1.5) + 's';
+        confetti.style.animationDelay = (Math.random()*0.5) + 's';
+        confetti.style.width = (Math.random()*8 + 6) + 'px';
+        confetti.style.height = (Math.random()*8 + 6) + 'px';
         overlay.querySelector('.celebration-card').appendChild(confetti);
       }
     }
     function dismissCelebration() {
-      document.querySelector('.celebration-overlay')?.remove();
+      const overlay = document.querySelector('.celebration-overlay');
+      if (overlay) overlay.remove();
     }
 
     function handleUpload(assignmentId, inputEl) {
@@ -2963,51 +2848,59 @@
       inputEl.value = '';
     }
 
+    // ============================================================
+    // NAVIGATION
+    // ============================================================
     function hideAllViews() {
-      dashboardView?.classList.add('hidden');
-      menuView?.classList.add('hidden');
-      withdrawView?.classList.add('hidden');
-      profileView?.classList.add('hidden');
+      dashboardView.classList.add('hidden');
+      menuView.classList.add('hidden');
+      withdrawView.classList.add('hidden');
+      profileView.classList.add('hidden');
     }
-
     function showMenu() {
       hideAllViews();
-      menuView?.classList.remove('hidden');
+      menuView.classList.remove('hidden');
       currentView = 'menu';
       document.querySelectorAll('.bottom-nav-item').forEach(b => b.classList.remove('active'));
-      document.querySelector('.bottom-nav-item[data-action="menu"]')?.classList.add('active');
-      renderAds();
-      renderReviews();
-      loadCommunityDraft();
+      const btn = document.querySelector('.bottom-nav-item[data-action="menu"]');
+      if (btn) btn.classList.add('active');
+      renderAds(); renderReviews(); loadCommunityDraft();
     }
     function showDashboard() {
       hideAllViews();
-      dashboardView?.classList.remove('hidden');
+      dashboardView.classList.remove('hidden');
       currentView = 'jobs';
       document.querySelectorAll('.bottom-nav-item').forEach(b => b.classList.remove('active'));
-      document.querySelector('.bottom-nav-item[data-action="jobs"]')?.classList.add('active');
+      const btn = document.querySelector('.bottom-nav-item[data-action="jobs"]');
+      if (btn) btn.classList.add('active');
       renderAssignments();
     }
     function showWithdraw() {
       hideAllViews();
-      withdrawView?.classList.remove('hidden');
+      withdrawView.classList.remove('hidden');
       currentView = 'withdraw';
       document.querySelectorAll('.bottom-nav-item').forEach(b => b.classList.remove('active'));
-      document.querySelector('.bottom-nav-item[data-action="withdraw"]')?.classList.add('active');
+      const btn = document.querySelector('.bottom-nav-item[data-action="withdraw"]');
+      if (btn) btn.classList.add('active');
       updateBalanceUI();
     }
-    // NOTE: showProfile is re-defined by the auth patch above
-    function _originalShowProfile() {
+    function showProfile() {
       hideAllViews();
-      profileView?.classList.remove('hidden');
+      profileView.classList.remove('hidden');
       currentView = 'profile';
       document.querySelectorAll('.bottom-nav-item').forEach(b => b.classList.remove('active'));
-      document.querySelector('.bottom-nav-item[data-action="profile"]')?.classList.add('active');
+      const btn = document.querySelector('.bottom-nav-item[data-action="profile"]');
+      if (btn) btn.classList.add('active');
+      if (profileFirstName) profileFirstName.value = profileData.firstName || '';
+      if (profileLastName) profileLastName.value = profileData.lastName || '';
+      if (profileUsername) profileUsername.value = profileData.username || '';
+      if (profileEmail) profileEmail.value = profileData.email || '';
+      if (profilePhone) profilePhone.value = profileData.phone || '';
       updateSummary();
       updateCashbackUI();
+      const refLink = document.getElementById('referralLinkInput');
+      if (refLink) refLink.value = 'https://acadewriters.com/ref/' + (profileData.username || 'user');
     }
-    window._originalShowProfile = _originalShowProfile;
-
     function handleBottomNav(action) {
       if (action === 'menu') showMenu();
       else if (action === 'jobs') showDashboard();
@@ -3015,6 +2908,8 @@
       else if (action === 'profile') showProfile();
     }
 
+    // ============================================================
+    // RENDER ASSIGNMENTS
     // ============================================================
     function getFilteredAssignments() {
       let filtered = assignments.slice();
@@ -3056,9 +2951,7 @@
       if (!assignmentGrid) return;
       const filtered = getFilteredAssignments();
       const shown = filtered.slice(0, displayedCount);
-      if (assignmentCount) {
-        assignmentCount.textContent = `${filtered.length} assignments available. Each assignment has a price between KES 470 and KES 1,860.`;
-      }
+      if (assignmentCount) assignmentCount.textContent = `${filtered.length} assignments available. Each assignment has a price between KES 470 and KES 1,860.`;
       if (shown.length === 0) {
         assignmentGrid.innerHTML = `<div class="loading-placeholder" style="grid-column:1/-1;"><i class="fas fa-search" style="font-size:2rem; margin-bottom:12px; display:block; color:var(--text-muted);"></i>No assignments match your filters.</div>`;
         return;
@@ -3080,8 +2973,7 @@
             : `<div class="upload-section">
                 <input type="file" id="upload-${a.id}" class="upload-input-hidden" accept=".pdf,.docx,.doc,.txt" onchange="handleUpload('${a.id}', this)">
                 <label for="upload-${a.id}" class="btn-upload"><i class="fas fa-cloud-upload-alt"></i> Upload Assignment</label>
-              </div>`
-          }
+              </div>`}
           <button class="btn-view"><i class="fas fa-eye"></i> View Details</button>
         </div>
       `).join('');
@@ -3095,10 +2987,7 @@
         assignmentGrid.appendChild(loadMore);
       }
     }
-    function loadMoreAssignments() {
-      displayedCount += BATCH_SIZE;
-      renderAssignments();
-    }
+    function loadMoreAssignments() { displayedCount += BATCH_SIZE; renderAssignments(); }
     function resetPagination() { displayedCount = BATCH_SIZE; }
 
     function showAssignmentDetails(id) {
@@ -3124,47 +3013,21 @@
           <div class="detail-meta-item"><strong>Price:</strong> KES ${a.price.toLocaleString('en-KE')}</div>
           <div class="detail-meta-item"><strong>Subject:</strong> ${a.subjectArea}</div>
         </div>
-        <div class="detail-section">
-          <h3><i class="fas fa-info-circle"></i> Description</h3>
-          <p>${a.description}</p>
-        </div>
-        <div class="detail-section">
-          <h3><i class="fas fa-tasks"></i> Full Instructions</h3>
-          <p>${a.fullInstructions}</p>
-        </div>
-        <div class="detail-section">
-          <h3><i class="fas fa-bullseye"></i> Learning Objectives</h3>
-          <ul>${a.learningObjectives.map(o => `<li>${o}</li>`).join('')}</ul>
-        </div>
-        <div class="detail-section">
-          <h3><i class="fas fa-file-alt"></i> Format Requirements</h3>
-          <p><strong>Format:</strong> ${a.format} &nbsp;|&nbsp; <strong>Word count:</strong> ${a.wordCount} &nbsp;|&nbsp; <strong>Referencing:</strong> ${a.referencing}</p>
-          <p><strong>Grading Criteria:</strong> ${a.gradingCriteria}</p>
-        </div>
-        <div class="detail-section">
-          <h3><i class="fas fa-paperclip"></i> Attachments</h3>
-          <div class="attachment-list">
-            ${a.attachments.map(att => `<a href="${att.url}" class="attachment-item" target="_blank"><i class="fas fa-file-${att.type === 'pdf' ? 'pdf' : 'word'}"></i> ${att.name}</a>`).join('')}
-          </div>
-        </div>
-        <div class="detail-section">
-          <h3><i class="fas fa-link"></i> External Links</h3>
-          <div class="link-list">
-            ${a.externalLinks.map(link => `<a href="${link.url}" class="external-link" target="_blank"><i class="fas fa-external-link-alt"></i> ${link.name}</a>`).join('')}
-          </div>
-        </div>
-        <div class="detail-section">
-          <h3><i class="fas fa-cloud-upload-alt"></i> Submit Your Work</h3>
+        <div class="detail-section"><h3><i class="fas fa-info-circle"></i> Description</h3><p>${a.description}</p></div>
+        <div class="detail-section"><h3><i class="fas fa-tasks"></i> Full Instructions</h3><p>${a.fullInstructions}</p></div>
+        <div class="detail-section"><h3><i class="fas fa-bullseye"></i> Learning Objectives</h3><ul>${a.learningObjectives.map(o => `<li>${o}</li>`).join('')}</ul></div>
+        <div class="detail-section"><h3><i class="fas fa-file-alt"></i> Format Requirements</h3><p><strong>Format:</strong> ${a.format} &nbsp;|&nbsp; <strong>Word count:</strong> ${a.wordCount} &nbsp;|&nbsp; <strong>Referencing:</strong> ${a.referencing}</p><p><strong>Grading Criteria:</strong> ${a.gradingCriteria}</p></div>
+        <div class="detail-section"><h3><i class="fas fa-paperclip"></i> Attachments</h3><div class="attachment-list">${a.attachments.map(att => `<a href="${att.url}" class="attachment-item" target="_blank"><i class="fas fa-file-${att.type === 'pdf' ? 'pdf' : 'word'}"></i> ${att.name}</a>`).join('')}</div></div>
+        <div class="detail-section"><h3><i class="fas fa-link"></i> External Links</h3><div class="link-list">${a.externalLinks.map(link => `<a href="${link.url}" class="external-link" target="_blank"><i class="fas fa-external-link-alt"></i> ${link.name}</a>`).join('')}</div></div>
+        <div class="detail-section"><h3><i class="fas fa-cloud-upload-alt"></i> Submit Your Work</h3>
           ${a.submittedFile
             ? `<div class="uploaded-badge" style="font-size:0.95rem; padding:10px 20px;"><i class="fas fa-check-circle"></i> Submitted: ${a.submittedFile}</div>`
             : `<div style="display:flex; flex-wrap:wrap; gap:16px; align-items:center;">
                 <input type="file" id="detailUpload-${a.id}" class="upload-input-hidden" accept=".pdf,.docx,.doc,.txt" onchange="handleUpload('${a.id}', this)">
                 <label for="detailUpload-${a.id}" class="btn-upload" style="padding:14px 32px; font-size:1rem;"><i class="fas fa-cloud-upload-alt"></i> Choose File &amp; Upload</label>
                 <span style="font-size:0.85rem; color:var(--text-muted);">Upload your completed assignment to earn KES ${a.price.toLocaleString('en-KE')} instantly.</span>
-              </div>`
-          }
-        </div>
-      `;
+              </div>`}
+        </div>`;
       detailsPanel.classList.remove('hidden');
       assignmentGrid.classList.add('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3175,24 +3038,80 @@
       currentAssignmentId = null;
     }
 
+    // ============================================================
+    // REFERRAL & CASHBACK
+    // ============================================================
     function copyReferralLink() {
       const input = document.getElementById('referralLinkInput');
       if (!input) return;
       input.select();
       input.setSelectionRange(0, 99999);
-      navigator.clipboard.writeText(input.value).then(() => {
-        showToast('📋 Referral link copied!');
-      }).catch(() => { showToast('⚠️ Unable to copy.'); });
+      navigator.clipboard.writeText(input.value).then(() => showToast('📋 Referral link copied!')).catch(() => showToast('⚠️ Unable to copy.'));
     }
     function redeemCashback() {
       if (cashbackBalance < 1000) { showToast('⚠️ Minimum redemption is KES 1,000.'); return; }
       accountBalance += cashbackBalance;
       cashbackBalance = 0;
-      updateBalanceUI();
-      updateCashbackUI();
+      updateBalanceUI(); updateCashbackUI();
       showToast('✅ Cashback redeemed! KES added to your main balance.');
     }
 
+    // ============================================================
+    // PROFILE UPDATE (now syncs with auth user)
+    // ============================================================
+    function updateProfileDetails() {
+      const fn = profileFirstName?.value.trim() || '';
+      const ln = profileLastName?.value.trim() || '';
+      const un = profileUsername?.value.trim() || '';
+      const em = profileEmail?.value.trim() || '';
+      const ph = profilePhone?.value.trim() || '';
+      if (!fn || !ln || !un || !em) { showToast('⚠️ Please fill in all required fields.'); return; }
+
+      profileData.firstName = fn;
+      profileData.lastName = ln;
+      profileData.username = un;
+      profileData.email = em;
+      profileData.phone = ph;
+
+      // Sync into auth user list
+      try {
+        const users = getUsers();
+        const session = getSession();
+        if (session) {
+          const idx = users.findIndex(u => u.email === session.email);
+          if (idx >= 0) {
+            users[idx].firstName = fn;
+            users[idx].lastName = ln;
+            users[idx].username = un;
+            users[idx].email = em;
+            users[idx].phone = ph;
+            saveUsers(users);
+            if (em !== session.email) setSession(em); // update session email if changed
+          }
+        }
+      } catch(e) {}
+
+      try { localStorage.setItem('acadeWritersProfile', JSON.stringify(profileData)); } catch(e) {}
+
+      const refLink = document.getElementById('referralLinkInput');
+      if (refLink) refLink.value = 'https://acadewriters.com/ref/' + un;
+
+      // Update chip
+      const chipName = document.getElementById('userNameChip');
+      const menuName = document.getElementById('userMenuName');
+      const menuEmail = document.getElementById('userMenuEmail');
+      const fullName = `${fn} ${ln}`.trim();
+      if (chipName) chipName.textContent = fullName;
+      if (menuName) menuName.textContent = fullName;
+      if (menuEmail) menuEmail.textContent = em;
+
+      showToast('✅ Profile updated successfully!');
+      updateSummary();
+    }
+
+    // ============================================================
+    // ADS & REVIEWS RENDERING
+    // ============================================================
     function renderAds() {
       if (!adsGrid) return;
       const ads = [
@@ -3212,7 +3131,6 @@
         </div>
       `).join('');
     }
-
     function renderReviews() {
       if (!reviewsList) return;
       const reviews = [
@@ -3241,6 +3159,9 @@
       `).join('');
     }
 
+    // ============================================================
+    // TICKER
+    // ============================================================
     function renderTicker() {
       const track = document.getElementById('tickerTrack');
       if (!track) return;
@@ -3254,6 +3175,9 @@
       track.innerHTML = items.join('');
     }
 
+    // ============================================================
+    // PAYMENT METHODS
+    // ============================================================
     function selectPaymentMethod(method) {
       selectedPaymentMethod = method;
       document.querySelectorAll('.payment-option').forEach(el => {
@@ -3261,7 +3185,6 @@
       });
       renderPaymentDetails(method);
     }
-
     function renderPaymentDetails(method) {
       if (!paymentDetailsContainer) return;
       if (!method) { paymentDetailsContainer.innerHTML = ''; return; }
@@ -3296,13 +3219,7 @@
       }
       paymentDetailsContainer.innerHTML = html;
     }
-
     function handleWithdrawButtonClick() {
-      if (!currentUser) {
-        showToast('⚠️ Please sign in to request a withdrawal.');
-        openAuthModal('signin');
-        return;
-      }
       const amount = parseFloat(document.getElementById('withdrawAmountInput')?.value || '0');
       if (!amount || amount < 1000) { showToast('⚠️ Minimum withdrawal is KES 1,000.'); return; }
       if (amount > accountBalance) { showToast('⚠️ Insufficient balance.'); return; }
@@ -3310,9 +3227,10 @@
       if (selectedPaymentMethod === 'mpesa') {
         if (!document.getElementById('mpesaPhone')?.value.trim()) { showToast('⚠️ Please enter your M-Pesa phone number.'); return; }
       } else if (selectedPaymentMethod === 'bank') {
-        if (!document.getElementById('bankName')?.value.trim() || !document.getElementById('bankAccount')?.value.trim() || !document.getElementById('bankHolder')?.value.trim()) {
-          showToast('⚠️ Please fill in all bank details.'); return;
-        }
+        const bank = document.getElementById('bankName')?.value.trim();
+        const acc = document.getElementById('bankAccount')?.value.trim();
+        const holder = document.getElementById('bankHolder')?.value.trim();
+        if (!bank || !acc || !holder) { showToast('⚠️ Please fill in all bank details.'); return; }
       } else if (selectedPaymentMethod === 'paypal') {
         if (!document.getElementById('paypalEmail')?.value.trim()) { showToast('⚠️ Please enter your PayPal email.'); return; }
       } else if (selectedPaymentMethod === 'crypto') {
@@ -3321,7 +3239,9 @@
       showActivationModal();
     }
 
-    // Initialization
+    // ============================================================
+    // INITIALIZATION
+    // ============================================================
     (function init() {
       if (courseFilter) {
         const uniqueCourses = [...new Set(assignments.map(a => a.course))];
@@ -3337,6 +3257,13 @@
       renderAds();
       renderReviews();
       loadCommunityDraft();
+
+      // If a session already exists, hydrate user chip
+      const session = getSession();
+      const users = getUsers();
+      const currentUser = session ? users.find(u => u.email === session.email) : null;
+      if (currentUser) hydrateUserUI(currentUser);
+
       showMenu();
       updateSummary();
 
@@ -3350,10 +3277,11 @@
       }, 1000);
     })();
 
+    // Expose functions globally
     window.showDashboard = showDashboard;
     window.showMenu = showMenu;
     window.showWithdraw = showWithdraw;
-    // showProfile already patched above
+    window.showProfile = showProfile;
     window.handleBottomNav = handleBottomNav;
     window.renderAssignments = renderAssignments;
     window.resetPagination = resetPagination;
@@ -3371,7 +3299,17 @@
     window.acceptActivation = acceptActivation;
     window.copyReferralLink = copyReferralLink;
     window.redeemCashback = redeemCashback;
+    window.updateProfileDetails = updateProfileDetails;
     window.showToast = showToast;
+    // Auth exposure
+    window.switchAuthTab = switchAuthTab;
+    window.handleSignIn = handleSignIn;
+    window.handleSignUp = handleSignUp;
+    window.togglePassword = togglePassword;
+    window.updatePwStrength = updatePwStrength;
+    window.handleLogout = handleLogout;
+    window.toggleUserMenu = toggleUserMenu;
+    window.closeUserMenu = closeUserMenu;
   </script>
 </body>
 </html>
