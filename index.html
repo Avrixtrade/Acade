@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-  <title>Arcade Writers · Health & Environment Portal</title>
+  <title>Acade Writers · Health & Environment Portal</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,7 +63,7 @@
       z-index: 0;
     }
 
-    nav, main, .bottom-nav, .toast, .celebration-overlay, .ticker-wrapper, .activation-modal, .auth-overlay {
+    nav, main, .bottom-nav, .toast, .celebration-overlay, .ticker-wrapper, .activation-modal, .auth-modal {
       position: relative;
       z-index: 1;
     }
@@ -71,320 +71,6 @@
     .container { max-width: 1400px; margin: 0 auto; padding: 0 24px; }
     .flex { display: flex; align-items: center; gap: 8px; }
     .hidden { display: none !important; }
-
-    /* ===== AUTH OVERLAY (LOGIN / SIGNUP) ===== */
-    .auth-overlay {
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: linear-gradient(135deg, rgba(10,25,47,0.92) 0%, rgba(30,58,138,0.88) 50%, rgba(59,130,246,0.85) 100%);
-      backdrop-filter: blur(12px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 5000;
-      padding: 20px;
-      animation: fadeIn 0.4s ease;
-      overflow-y: auto;
-    }
-
-    .auth-card {
-      background: linear-gradient(145deg, #ffffff, #f0f4ff);
-      border-radius: 36px;
-      padding: 44px 48px;
-      max-width: 500px;
-      width: 100%;
-      box-shadow: 0 30px 80px rgba(0,0,0,0.45), 0 0 0 1px rgba(251,191,36,0.15);
-      border: 1px solid rgba(251,191,36,0.25);
-      animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .auth-card::before {
-      content: '';
-      position: absolute;
-      top: -80px; right: -60px;
-      width: 240px; height: 240px;
-      background: radial-gradient(circle, rgba(251,191,36,0.15) 0%, transparent 70%);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-
-    .auth-card::after {
-      content: '';
-      position: absolute;
-      bottom: -60px; left: -40px;
-      width: 200px; height: 200px;
-      background: radial-gradient(circle, rgba(139,92,246,0.10) 0%, transparent 70%);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-
-    .auth-logo {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 8px;
-    }
-    .auth-logo i {
-      color: var(--gold);
-      background: linear-gradient(135deg, #0A192F, #1E3A8A);
-      padding: 14px;
-      border-radius: 20px;
-      font-size: 1.6rem;
-      box-shadow: 0 6px 20px rgba(251,191,36,0.35);
-      animation: sparkle 2s infinite alternate;
-    }
-    .auth-logo span {
-      font-size: 1.8rem;
-      font-weight: 800;
-      background: linear-gradient(120deg, #0A192F, #1E6DFF, #8B5CF6);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      letter-spacing: -0.02em;
-    }
-
-    .auth-subtitle {
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      margin-bottom: 28px;
-      font-weight: 500;
-    }
-
-    .auth-tabs {
-      display: flex;
-      background: var(--gray-bg);
-      border-radius: 60px;
-      padding: 5px;
-      margin-bottom: 28px;
-      border: 1.5px solid var(--gray-border);
-      position: relative;
-    }
-
-    .auth-tab {
-      flex: 1;
-      padding: 12px 20px;
-      border: none;
-      border-radius: 60px;
-      background: transparent;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
-      position: relative;
-      z-index: 1;
-    }
-
-    .auth-tab.active {
-      background: linear-gradient(135deg, var(--blue), #3B82F6);
-      color: white;
-      box-shadow: 0 4px 14px rgba(30,109,255,0.35);
-      transform: scale(1.02);
-    }
-
-    .auth-tab:not(.active):hover {
-      color: var(--navy);
-      background: rgba(30,109,255,0.06);
-    }
-
-    .auth-form-group {
-      margin-bottom: 20px;
-    }
-
-    .auth-form-group label {
-      display: block;
-      font-weight: 700;
-      font-size: 0.85rem;
-      color: var(--navy);
-      margin-bottom: 7px;
-      letter-spacing: 0.01em;
-    }
-
-    .auth-form-group label i {
-      color: var(--blue);
-      margin-right: 6px;
-      font-size: 0.9rem;
-      width: 18px;
-      text-align: center;
-    }
-
-    .auth-input-wrapper {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .auth-input-wrapper .input-icon {
-      position: absolute;
-      left: 16px;
-      color: var(--text-muted);
-      font-size: 1rem;
-      pointer-events: none;
-      transition: color 0.25s;
-    }
-
-    .auth-input-wrapper input {
-      width: 100%;
-      padding: 14px 16px 14px 48px;
-      border: 1.5px solid var(--gray-border);
-      border-radius: var(--radius-sm);
-      font-size: 0.95rem;
-      font-family: inherit;
-      color: var(--text-dark);
-      background: var(--gray-bg);
-      transition: var(--transition);
-      outline: none;
-    }
-
-    .auth-input-wrapper input:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 4px rgba(30,109,255,0.10);
-      background: var(--white);
-    }
-
-    .auth-input-wrapper input::placeholder {
-      color: #94A3B8;
-    }
-
-    .auth-input-wrapper input:focus + .input-icon,
-    .auth-input-wrapper input:focus ~ .input-icon {
-      color: var(--blue);
-    }
-
-    .auth-password-toggle {
-      position: absolute;
-      right: 16px;
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      font-size: 1rem;
-      padding: 4px;
-      transition: color 0.2s;
-    }
-
-    .auth-password-toggle:hover {
-      color: var(--blue);
-    }
-
-    .auth-submit {
-      width: 100%;
-      padding: 16px;
-      border: none;
-      border-radius: 60px;
-      background: linear-gradient(135deg, var(--blue), #3B82F6, #8B5CF6);
-      background-size: 200% 200%;
-      color: white;
-      font-weight: 800;
-      font-size: 1.05rem;
-      font-family: inherit;
-      cursor: pointer;
-      transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 8px;
-      box-shadow: 0 8px 24px rgba(30,109,255,0.35);
-      letter-spacing: 0.01em;
-      animation: gradientShift 4s ease infinite;
-    }
-
-    @keyframes gradientShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    .auth-submit:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 36px rgba(30,109,255,0.45);
-      filter: brightness(1.05);
-    }
-
-    .auth-submit:active {
-      transform: translateY(-1px);
-    }
-
-    .auth-error {
-      background: #FEF2F2;
-      border: 1.5px solid #FECACA;
-      color: #991B1B;
-      padding: 12px 16px;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      animation: shake 0.4s ease;
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
-    }
-
-    .auth-success {
-      background: #F0FDF4;
-      border: 1.5px solid #A7F3D0;
-      color: #065F46;
-      padding: 12px 16px;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      animation: fadeSlide 0.3s ease;
-    }
-
-    .auth-footer-text {
-      text-align: center;
-      margin-top: 22px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    .auth-footer-text a {
-      color: var(--blue);
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .auth-footer-text a:hover {
-      text-decoration: underline;
-    }
-
-    .auth-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: linear-gradient(135deg, var(--gold), #FDE68A);
-      color: var(--navy);
-      padding: 6px 16px;
-      border-radius: 60px;
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 12px rgba(251,191,36,0.3);
-    }
-
-    .auth-badge i {
-      color: #B45309;
-    }
 
     /* ===== NEGATIVE ADVERT BANNER ===== */
     .negative-ad {
@@ -1144,7 +830,6 @@
       .menu-panel { padding: 24px; }
       .ad-grid { grid-template-columns: 1fr 1fr; }
       .community-conversation { padding: 24px; }
-      .auth-card { padding: 32px 28px; }
     }
     @media (max-width: 600px) {
       .nav-links a:not(.balance-display) { display: none; }
@@ -1172,120 +857,490 @@
       .activation-modal-card { padding: 28px 20px; }
       .activation-modal-card h2 { font-size: 1.3rem; }
       .activation-actions { flex-direction: column; }
-      .auth-card { padding: 28px 20px; border-radius: 28px; }
-      .auth-logo span { font-size: 1.4rem; }
+    }
+
+    /* ============================================================
+       ===== NEW: AUTHENTICATION (SIGN IN / SIGN UP) STYLES =====
+       ============================================================ */
+
+    /* ---- Header auth area (right side of navbar) ---- */
+    .nav-auth-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-left: auto;
+    }
+
+    /* Small ghost button for "Sign In" */
+    .btn-auth {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 40px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1.5px solid transparent;
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-auth-signin {
+      background: rgba(255,255,255,0.10);
+      color: #fff;
+      border-color: rgba(255,255,255,0.35);
+      backdrop-filter: blur(4px);
+    }
+    .btn-auth-signin:hover {
+      background: rgba(255,255,255,0.22);
+      border-color: rgba(255,255,255,0.6);
+      transform: translateY(-1px);
+    }
+    .btn-auth-signup {
+      background: linear-gradient(135deg, var(--gold), #FDE68A);
+      color: var(--navy);
+      box-shadow: 0 4px 14px rgba(251,191,36,0.35);
+    }
+    .btn-auth-signup:hover {
+      background: linear-gradient(135deg, #D97706, var(--gold));
+      color: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(251,191,36,0.45);
+    }
+
+    /* ---- Logged-in user pill in navbar ---- */
+    .nav-user-chip {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.12);
+      border: 1.5px solid rgba(255,255,255,0.25);
+      border-radius: 40px;
+      padding: 6px 8px 6px 6px;
+      color: #fff;
+      cursor: pointer;
+      transition: var(--transition);
+      backdrop-filter: blur(4px);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .nav-user-chip:hover { background: rgba(255,255,255,0.22); transform: translateY(-1px); }
+    .nav-user-chip .nav-user-avatar {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.85rem; color: #fff;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+    .nav-user-chip .nav-user-name {
+      font-weight: 700;
+      font-size: 0.85rem;
+      max-width: 110px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .nav-user-chip .nav-user-caret { font-size: 0.7rem; opacity: 0.8; margin-right: 4px; }
+
+    /* Hide auth buttons when logged in, show chip (toggled via JS) */
+    .nav-auth-area.logged-in .btn-auth { display: none; }
+    .nav-auth-area.logged-in .nav-user-chip { display: inline-flex; }
+
+    /* Small "LOGGED IN" badge on the profile bottom-nav item */
+    .bottom-nav-item .nav-login-dot {
+      position: absolute;
+      top: 6px; right: 14px;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 2px #fff;
+      display: none;
+    }
+    .bottom-nav-item .nav-login-dot.on { display: block; animation: dotPulse 2s infinite; }
+    @keyframes dotPulse {
+      0% { box-shadow: 0 0 0 2px #fff, 0 0 0 0 rgba(16,185,129,0.5); }
+      70% { box-shadow: 0 0 0 2px #fff, 0 0 0 8px rgba(16,185,129,0); }
+      100% { box-shadow: 0 0 0 2px #fff, 0 0 0 0 rgba(16,185,129,0); }
+    }
+
+    /* ===== AUTH MODAL ===== */
+    .auth-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 25, 47, 0.82);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 3000;
+      padding: 20px;
+      animation: fadeIn 0.25s ease;
+    }
+    .auth-modal.open { display: flex; }
+
+    .auth-card {
+      background: linear-gradient(155deg, #ffffff 0%, #f4f7ff 100%);
+      border-radius: 28px;
+      width: 100%;
+      max-width: 440px;
+      padding: 34px 34px 28px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+      border: 1px solid rgba(251,191,36,0.25);
+      position: relative;
+      animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .auth-card::-webkit-scrollbar { width: 6px; }
+    .auth-card::-webkit-scrollbar-thumb { background: var(--blue-soft); border-radius: 6px; }
+
+    .auth-close {
+      position: absolute;
+      top: 14px; right: 14px;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--gray-bg);
+      color: var(--text-muted);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: var(--transition);
+    }
+    .auth-close:hover { background: #FEE2E2; color: var(--red); transform: rotate(90deg); }
+
+    .auth-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .auth-logo i {
+      color: var(--gold);
+      background: var(--navy);
+      padding: 9px;
+      border-radius: 14px;
+      font-size: 1.1rem;
+    }
+    .auth-logo span {
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .auth-subtitle {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      line-height: 1.4;
+    }
+
+    /* Tabs */
+    .auth-tabs {
+      display: flex;
+      background: var(--gray-bg);
+      border-radius: 60px;
+      padding: 5px;
+      margin-bottom: 24px;
+      border: 1px solid var(--gray-border);
+    }
+    .auth-tab {
+      flex: 1;
+      padding: 11px 10px;
+      border: none;
+      background: transparent;
+      border-radius: 50px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .auth-tab.active {
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(10,25,47,0.25);
+    }
+
+    /* Forms */
+    .auth-form { display: none; flex-direction: column; gap: 15px; }
+    .auth-form.active { display: flex; animation: fadeSlide 0.3s ease; }
+
+    .auth-field { position: relative; }
+    .auth-field label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+      letter-spacing: 0.01em;
+    }
+    .auth-field .auth-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .auth-field .auth-input-wrap > i.field-icon {
+      position: absolute;
+      left: 15px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      pointer-events: none;
+      transition: var(--transition);
+    }
+    .auth-field input {
+      width: 100%;
+      padding: 13px 44px 13px 42px;
+      border: 1.5px solid var(--gray-border);
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      background: var(--white);
+      outline: none;
+      transition: var(--transition);
+    }
+    .auth-field input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(30,109,255,0.12);
+    }
+    .auth-field input:focus ~ i.field-icon { color: var(--blue); }
+    .auth-field input::placeholder { color: #94A3B8; }
+
+    /* Password toggle eye */
+    .toggle-password {
+      position: absolute;
+      right: 8px;
+      width: 32px; height: 32px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+    .toggle-password:hover { background: var(--blue-light); color: var(--blue); }
+
+    /* Inline error text */
+    .auth-error {
+      font-size: 0.78rem;
+      color: var(--red);
+      display: none;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+    .auth-error.show { display: flex; }
+
+    /* Password strength meter */
+    .pw-meter {
+      display: none;
+      gap: 4px;
+      margin-top: 8px;
+    }
+    .pw-meter.show { display: flex; }
+    .pw-meter .pw-bar {
+      flex: 1;
+      height: 5px;
+      border-radius: 4px;
+      background: var(--gray-border);
+      transition: var(--transition);
+    }
+    .pw-meter.strength-1 .pw-bar:nth-child(1) { background: var(--red); }
+    .pw-meter.strength-2 .pw-bar:nth-child(-n+2) { background: var(--orange); }
+    .pw-meter.strength-3 .pw-bar:nth-child(-n+3) { background: var(--gold); }
+    .pw-meter.strength-4 .pw-bar { background: var(--green); }
+
+    .pw-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: none;
+      margin-top: 4px;
+    }
+    .pw-hint.show { display: block; }
+
+    /* Remember / forgot row */
+    .auth-row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+    .auth-check {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-weight: 500;
+      user-select: none;
+    }
+    .auth-check input {
+      width: 16px; height: 16px;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+    .auth-link {
+      color: var(--blue);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    .auth-link:hover { color: var(--purple); text-decoration: underline; }
+
+    /* Submit button */
+    .btn-auth-submit {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 60px;
+      background: linear-gradient(135deg, var(--blue), #3B82F6);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: var(--transition);
+      box-shadow: 0 6px 18px rgba(30,109,255,0.35);
+      margin-top: 4px;
+      letter-spacing: 0.01em;
+    }
+    .btn-auth-submit:hover { background: linear-gradient(135deg, #1557CC, var(--blue)); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(30,109,255,0.45); }
+    .btn-auth-submit:active { transform: translateY(0); }
+    .btn-auth-submit.loading { opacity: 0.75; pointer-events: none; }
+    .btn-auth-submit .fa-spinner { display: none; }
+    .btn-auth-submit.loading .fa-spinner { display: inline-block; }
+    .btn-auth-submit.loading .fa-arrow-right-to-bracket,
+    .btn-auth-submit.loading .fa-user-plus { display: none; }
+
+    /* Divider + socials (decorative, keeps design consistent) */
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      margin: 6px 0 2px;
+    }
+    .auth-divider::before, .auth-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gray-border);
+    }
+
+    .auth-footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .auth-footer-note a { color: var(--blue); font-weight: 600; cursor: pointer; text-decoration: none; }
+
+    /* ---- Global logout button (used inside profile page) ---- */
+    .btn-logout {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 26px;
+      border-radius: 60px;
+      border: 2px solid #FECACA;
+      background: #FEF2F2;
+      color: #B91C1C;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: var(--transition);
+      width: 100%;
+      margin-top: 18px;
+    }
+    .btn-logout:hover {
+      background: #EF4444;
+      border-color: #EF4444;
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(239,68,68,0.35);
+    }
+    .btn-logout i { font-size: 0.95rem; }
+
+    /* Small logout icon button for navbar user chip dropdown */
+    .nav-user-chip .chip-logout {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: var(--transition);
+      margin-left: 2px;
+    }
+    .nav-user-chip .chip-logout:hover { background: #EF4444; transform: rotate(10deg); }
+
+    /* Auth-only guard: hide profile page internals when not signed in */
+    .guest-block-note {
+      display: none;
+      text-align: center;
+      padding: 40px 24px;
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px dashed var(--blue-soft);
+      color: var(--text-muted);
+      box-shadow: var(--shadow-sm);
+    }
+    .guest-block-note.show { display: block; }
+    .guest-block-note i { font-size: 2.4rem; color: var(--blue-soft); margin-bottom: 12px; display: block; }
+    .guest-block-note h3 { font-size: 1.2rem; color: var(--navy); margin-bottom: 6px; font-weight: 700; }
+    .guest-block-note p { font-size: 0.9rem; margin-bottom: 18px; }
+    .guest-block-note .btn-auth-signup { display: inline-flex; }
+
+    /* Responsive tweaks for auth */
+    @media (max-width: 600px) {
+      .btn-auth { padding: 8px 16px; font-size: 0.82rem; }
+      .nav-auth-area { width: 100%; justify-content: center; margin-left: 0; }
+      .nav-user-chip { width: 100%; justify-content: center; }
+      .auth-card { padding: 26px 20px 22px; border-radius: 24px; }
+      .auth-logo { font-size: 1.15rem; }
+      .auth-tab { font-size: 0.8rem; padding: 9px 8px; }
     }
   </style>
 </head>
 <body>
-  <!-- ===== AUTH OVERLAY (LOGIN / SIGNUP) ===== -->
-  <div id="authOverlay" class="auth-overlay">
-    <div class="auth-card">
-      <div class="auth-logo">
-        <i class="fas fa-feather-alt"></i>
-        <span>Arcade Writers</span>
-      </div>
-      <p class="auth-subtitle">Your gateway to health &amp; environment assignments</p>
-
-      <div class="auth-tabs">
-        <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">
-          <i class="fas fa-sign-in-alt" style="margin-right:6px;"></i> Log In
-        </button>
-        <button class="auth-tab" id="tabSignup" onclick="switchAuthTab('signup')">
-          <i class="fas fa-user-plus" style="margin-right:6px;"></i> Sign Up
-        </button>
-      </div>
-
-      <!-- LOGIN FORM -->
-      <div id="loginForm">
-        <div id="loginError" class="auth-error hidden">
-          <i class="fas fa-exclamation-circle"></i>
-          <span id="loginErrorText">Invalid phone number or password.</span>
-        </div>
-        <div id="loginSuccess" class="auth-success hidden">
-          <i class="fas fa-check-circle"></i>
-          <span>Login successful! Redirecting…</span>
-        </div>
-        <div class="auth-form-group">
-          <label><i class="fas fa-phone"></i> Phone Number</label>
-          <div class="auth-input-wrapper">
-            <i class="fas fa-phone input-icon"></i>
-            <input type="tel" id="loginPhone" placeholder="e.g. +254 712 345 678" autocomplete="tel">
-          </div>
-        </div>
-        <div class="auth-form-group">
-          <label><i class="fas fa-lock"></i> Password</label>
-          <div class="auth-input-wrapper">
-            <i class="fas fa-lock input-icon"></i>
-            <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password">
-            <button class="auth-password-toggle" onclick="togglePasswordVisibility('loginPassword', this)" type="button">
-              <i class="fas fa-eye"></i>
-            </button>
-          </div>
-        </div>
-        <button class="auth-submit" onclick="handleLogin()">
-          <i class="fas fa-sign-in-alt"></i> Log In
-        </button>
-        <p class="auth-footer-text">
-          Don't have an account? <a onclick="switchAuthTab('signup')">Sign up here</a>
-        </p>
-      </div>
-
-      <!-- SIGNUP FORM -->
-      <div id="signupForm" class="hidden">
-        <div id="signupError" class="auth-error hidden">
-          <i class="fas fa-exclamation-circle"></i>
-          <span id="signupErrorText">Please fill in all fields.</span>
-        </div>
-        <div id="signupSuccess" class="auth-success hidden">
-          <i class="fas fa-check-circle"></i>
-          <span>Account created! You can now log in.</span>
-        </div>
-        <div class="auth-form-group">
-          <label><i class="fas fa-user"></i> Full Names</label>
-          <div class="auth-input-wrapper">
-            <i class="fas fa-user input-icon"></i>
-            <input type="text" id="signupFullName" placeholder="e.g. John Doe" autocomplete="name">
-          </div>
-        </div>
-        <div class="auth-form-group">
-          <label><i class="fas fa-envelope"></i> Gmail Address</label>
-          <div class="auth-input-wrapper">
-            <i class="fas fa-envelope input-icon"></i>
-            <input type="email" id="signupEmail" placeholder="e.g. johndoe@gmail.com" autocomplete="email">
-          </div>
-        </div>
-        <div class="auth-form-group">
-          <label><i class="fas fa-phone"></i> Phone Number</label>
-          <div class="auth-input-wrapper">
-            <i class="fas fa-phone input-icon"></i>
-            <input type="tel" id="signupPhone" placeholder="e.g. +254 712 345 678" autocomplete="tel">
-          </div>
-        </div>
-        <div class="auth-form-group">
-          <label><i class="fas fa-lock"></i> Password</label>
-          <div class="auth-input-wrapper">
-            <i class="fas fa-lock input-icon"></i>
-            <input type="password" id="signupPassword" placeholder="Create a password (min. 4 characters)" autocomplete="new-password">
-            <button class="auth-password-toggle" onclick="togglePasswordVisibility('signupPassword', this)" type="button">
-              <i class="fas fa-eye"></i>
-            </button>
-          </div>
-        </div>
-        <button class="auth-submit" onclick="handleSignup()">
-          <i class="fas fa-user-plus"></i> Create Account
-        </button>
-        <p class="auth-footer-text">
-          Already have an account? <a onclick="switchAuthTab('login')">Log in here</a>
-        </p>
-      </div>
-    </div>
-  </div>
-
   <!-- ===== NEGATIVE ADVERT BANNER ===== -->
   <div class="negative-ad">
     <i class="fas fa-exclamation-triangle"></i>
-    <span class="ad-strong">WARNING:</span> Don't let deadlines slip! Late submissions cost you <span class="ad-strong">KES 200–1,000</span> in penalties. 
+    <span class="ad-strong">WARNING:</span> Don't let deadlines slip! Late submissions cost you <span class="ad-strong">KES 500–2,000</span> in penalties. 
     <i class="fas fa-hourglass-end"></i> Only <span class="ad-strong">14 slots left</span> at this price — secure yours now! 
     <i class="fas fa-exclamation-triangle"></i>
   </div>
@@ -1300,7 +1355,7 @@
     <div class="container nav-content">
       <div class="logo" onclick="showDashboard()">
         <i class="fas fa-feather-alt"></i>
-        <span>Arcade Writers</span>
+        <span>Acade Writers</span>
       </div>
       <div class="nav-links">
         <a href="#" class="active" onclick="showDashboard(); return false;">Dashboard</a>
@@ -1308,6 +1363,23 @@
           <i class="fas fa-wallet"></i>
           <span>Balance:</span>
           <span class="balance-amount" id="accountBalance">KES 0</span>
+        </div>
+        <!-- ===== NEW: AUTH AREA (Sign In / Sign Up OR Logged-in chip) ===== -->
+        <div class="nav-auth-area" id="navAuthArea">
+          <button class="btn-auth btn-auth-signin" onclick="openAuthModal('signin')">
+            <i class="fas fa-arrow-right-to-bracket"></i> Sign In
+          </button>
+          <button class="btn-auth btn-auth-signup" onclick="openAuthModal('signup')">
+            <i class="fas fa-user-plus"></i> Sign Up
+          </button>
+          <div class="nav-user-chip" id="navUserChip" onclick="showProfile()">
+            <div class="nav-user-avatar" id="navUserAvatar">U</div>
+            <span class="nav-user-name" id="navUserName">User</span>
+            <i class="fas fa-chevron-down nav-user-caret"></i>
+            <button class="chip-logout" onclick="event.stopPropagation(); handleLogout()" title="Logout">
+              <i class="fas fa-sign-out-alt"></i>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -1317,7 +1389,7 @@
   <main id="dashboardView" class="dashboard hidden">
     <div class="container">
       <h1 class="page-title">Social Health &amp; Environment Assignments</h1>
-      <p class="page-sub" id="assignmentCount">200+ assignments available. Each assignment has a price between KES 470 and above.</p>
+      <p class="page-sub" id="assignmentCount">200 assignments available. Each assignment has a price between KES 470 and KES 1,860.</p>
 
       <div class="toolbar">
         <div class="search-box">
@@ -1364,9 +1436,7 @@
         <!-- Advertisements -->
         <div class="ads-section">
           <h3><i class="fas fa-tags"></i> Featured Advertisements</h3>
-          <div class="ad-grid" id="adsGrid">
-            <!-- Ads will be rendered here -->
-          </div>
+          <div class="ad-grid" id="adsGrid"></div>
         </div>
 
         <!-- Reviews -->
@@ -1378,19 +1448,17 @@
               <span id="avgRatingValue">4.3</span> / 5
             </div>
             <span class="review-count" id="reviewCount">50+ reviews</span>
-            <span class="refresh-timer" id="refreshTimer"><i class="fas fa-sync-alt"></i> </span>
+            <span class="refresh-timer" id="refreshTimer"><i class="fas fa-sync-alt"></i> refreshing in 5:00</span>
           </div>
-          <div class="reviews-list" id="reviewsList">
-            <!-- Reviews will be rendered here -->
-          </div>
+          <div class="reviews-list" id="reviewsList"></div>
         </div>
 
-        <!-- NEW: Community Conversation Section -->
+        <!-- Community Conversation Section -->
         <div class="community-conversation" id="communityConversation">
           <h3><i class="fas fa-comment-dots"></i> A conversation with our community</h3>
           <p class="conv-sub">
             <strong>Your voice. Better platform.</strong><br>
-            You’re the reason Arcade Writers exists. Tell us what you love and what would help you thrive.
+            You’re the reason Acade Writers exists. Tell us what you love and what would help you thrive.
           </p>
           <div class="conv-prize-badge">
             <i class="fas fa-gift"></i>
@@ -1556,102 +1624,120 @@
       <h1 class="profile-title">Your Profile</h1>
       <p class="profile-sub">Manage your saved information and view your account summary.</p>
 
-      <div class="profile-grid">
-        <div class="profile-card">
-          <h2><i class="fas fa-user-edit"></i> Your Saved Information</h2>
-          <p class="profile-desc">These details are detected automatically from your account. You can update them below.</p>
-          <div class="profile-form">
-            <div class="form-row">
-              <div class="form-group">
-                <label><i class="fas fa-user"></i> First Name</label>
-                <input type="text" class="form-input" id="profileFirstName" value="John" readonly>
+      <!-- ===== NEW: GUEST BLOCK (shown when not signed in) ===== -->
+      <div class="guest-block-note" id="guestBlockNote">
+        <i class="fas fa-user-lock"></i>
+        <h3>You're not signed in</h3>
+        <p>Please sign in or create an account to view and manage your profile details.</p>
+        <button class="btn-auth btn-auth-signup" onclick="openAuthModal('signup')">
+          <i class="fas fa-user-plus"></i> Create Free Account
+        </button>
+      </div>
+
+      <!-- ===== NEW: LOGGED-IN PROFILE AREA ===== -->
+      <div id="loggedInProfileArea" class="hidden">
+
+        <div class="profile-grid">
+          <div class="profile-card">
+            <h2><i class="fas fa-user-edit"></i> Your Saved Information</h2>
+            <p class="profile-desc">These details are captured when you sign up. You can update them below.</p>
+            <div class="profile-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label><i class="fas fa-user"></i> First Name</label>
+                  <input type="text" class="form-input" id="profileFirstName">
+                </div>
+                <div class="form-group">
+                  <label><i class="fas fa-user"></i> Last Name</label>
+                  <input type="text" class="form-input" id="profileLastName">
+                </div>
               </div>
               <div class="form-group">
-                <label><i class="fas fa-user"></i> Last Name</label>
-                <input type="text" class="form-input" id="profileLastName" value="Doe" readonly>
+                <label><i class="fas fa-at"></i> Username</label>
+                <input type="text" class="form-input" id="profileUsername" readonly>
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-circle"></i> Status</label>
+                <div class="status-active"><i class="fas fa-circle"></i> Active</div>
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-envelope"></i> Email Address</label>
+                <input type="email" class="form-input" id="profileEmail">
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-phone"></i> Phone Number</label>
+                <input type="tel" class="form-input" id="profilePhone">
+              </div>
+              <button class="btn-update-profile" onclick="updateProfileDetails()">
+                <i class="fas fa-save"></i> UPDATE DETAILS
+              </button>
+              <!-- ===== NEW: LOGOUT BUTTON ===== -->
+              <button class="btn-logout" onclick="handleLogout()">
+                <i class="fas fa-sign-out-alt"></i> LOG OUT
+              </button>
+            </div>
+          </div>
+
+          <div class="account-summary-card">
+            <h2><i class="fas fa-chart-pie"></i> Your Account Summary</h2>
+            <p class="summary-desc">Live snapshot of your activity and earnings.</p>
+            <div class="summary-list">
+              <div class="summary-item">
+                <span class="summary-label"><i class="fas fa-clock"></i> Updated</span>
+                <span class="summary-value" id="summaryUpdated">—</span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-label"><i class="fas fa-coins"></i> Total Earnings</span>
+                <span class="summary-value earnings" id="summaryEarnings">KES 0</span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-label"><i class="fas fa-briefcase"></i> Total Jobs</span>
+                <span class="summary-value" id="summaryTotalJobs">0</span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-label"><i class="fas fa-cloud-upload-alt"></i> Submissions</span>
+                <span class="summary-value" id="summarySubmissions">0</span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-label"><i class="fas fa-star"></i> Rating</span>
+                <span class="summary-value rating" id="summaryRating">⭐⭐☆☆☆</span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-label"><i class="fas fa-calendar-alt"></i> Joined</span>
+                <span class="summary-value" id="summaryJoined">—</span>
               </div>
             </div>
-            <div class="form-group">
-              <label><i class="fas fa-at"></i> Username</label>
-              <input type="text" class="form-input" id="profileUsername" value="johndoe_aw" readonly>
+            <div class="summary-timestamp">
+              <i class="fas fa-sync-alt"></i> Auto-updated in real time
             </div>
-            <div class="form-group">
-              <label><i class="fas fa-circle"></i> Status</label>
-              <div class="status-active"><i class="fas fa-circle"></i> Active</div>
-            </div>
-            <div class="form-group">
-              <label><i class="fas fa-envelope"></i> Email Address</label>
-              <input type="email" class="form-input" id="profileEmail" value="john.doe@example.com" readonly>
-            </div>
-            <div class="form-group">
-              <label><i class="fas fa-phone"></i> Phone Number</label>
-              <input type="tel" class="form-input" id="profilePhone" value="+254 712 345 678" readonly>
-            </div>
-            <button class="btn-update-profile" onclick="updateProfileDetails()">
-              <i class="fas fa-save"></i> UPDATE DETAILS
+          </div>
+        </div>
+
+        <div class="referral-card">
+          <h3><i class="fas fa-user-plus"></i> Refer & Earn</h3>
+          <div class="referral-link-box">
+            <input type="text" id="referralLinkInput" readonly>
+            <button class="btn-copy-referral" onclick="copyReferralLink()">
+              <i class="fas fa-copy"></i> Copy
             </button>
           </div>
-        </div>
-
-        <div class="account-summary-card">
-          <h2><i class="fas fa-chart-pie"></i> Your Account Summary</h2>
-          <p class="summary-desc">Live snapshot of your activity and earnings.</p>
-          <div class="summary-list">
-            <div class="summary-item">
-              <span class="summary-label"><i class="fas fa-clock"></i> Updated</span>
-              <span class="summary-value" id="summaryUpdated">—</span>
-            </div>
-            <div class="summary-item">
-              <span class="summary-label"><i class="fas fa-coins"></i> Total Earnings</span>
-              <span class="summary-value earnings" id="summaryEarnings">KES 0</span>
-            </div>
-            <div class="summary-item">
-              <span class="summary-label"><i class="fas fa-briefcase"></i> Total Jobs</span>
-              <span class="summary-value" id="summaryTotalJobs">0</span>
-            </div>
-            <div class="summary-item">
-              <span class="summary-label"><i class="fas fa-cloud-upload-alt"></i> Submissions</span>
-              <span class="summary-value" id="summarySubmissions">0</span>
-            </div>
-            <div class="summary-item">
-              <span class="summary-label"><i class="fas fa-star"></i> Rating</span>
-              <span class="summary-value rating" id="summaryRating">⭐⭐⭐☆☆</span>
-            </div>
-            <div class="summary-item">
-              <span class="summary-label"><i class="fas fa-calendar-alt"></i> Joined</span>
-              <span class="summary-value" id="summaryJoined">—</span>
-            </div>
-          </div>
-          <div class="summary-timestamp">
-            <i class="fas fa-sync-alt"></i> Auto-updated in real time
+          <div class="referral-note">
+            <i class="fas fa-gift"></i> Share your referral link with friends. When they sign up and complete their first assignment, 
+            you get a <strong>KES 50 bonus</strong> instantly added to your cashback balance!
           </div>
         </div>
-      </div>
 
-      <div class="referral-card">
-        <h3><i class="fas fa-user-plus"></i> Refer & Earn</h3>
-        <div class="referral-link-box">
-          <input type="text" id="referralLinkInput" saved value="https://arcadewriters-six.vercel.app/">
-          <button class="btn-copy-referral" onclick="copyReferralLink()">
-            <i class="fas fa-copy"></i> Copy
+        <div class="cashback-card">
+          <h3><i class="fas fa-gift"></i> Cashback & Bonus</h3>
+          <div class="cashback-balance-display">
+            <span class="cb-label"><i class="fas fa-piggy-bank"></i> Bonus Balance</span>
+            <span class="cb-amount" id="cashbackBalanceDisplay">KES 0</span>
+          </div>
+          <button class="btn-redeem-cashback" id="btnRedeemCashback" onclick="redeemCashback()" disabled>
+            <i class="fas fa-hand-holding-usd"></i> Redeem to Main Balance
           </button>
+          <p class="cashback-hint">Minimum redemption: KES 1,000. Redeemed bonus is added to your main balance automatically.</p>
         </div>
-        <div class="referral-note">
-          <i class="fas fa-gift"></i> Share your referral link with friends. When they sign up and complete their first assignment, 
-          you get a <strong>KES 50 bonus</strong> instantly added to your cashback balance!
-        </div>
-      </div>
-
-      <div class="cashback-card">
-        <h3><i class="fas fa-gift"></i> Cashback & Bonus</h3>
-        <div class="cashback-balance-display">
-          <span class="cb-label"><i class="fas fa-piggy-bank"></i> Bonus Balance</span>
-          <span class="cb-amount" id="cashbackBalanceDisplay">KES 100</span>
-        </div>
-        <button class="btn-redeem-cashback" id="btnRedeemCashback" onclick="redeemCashback()" disabled>
-          <i class="fas fa-hand-holding-usd"></i> Redeem to Main Balance
-        </button>
-        <p class="cashback-hint">Minimum redemption: KES 1,000. Redeemed bonus is added to your main balance automatically.</p>
       </div>
     </div>
   </main>
@@ -1675,7 +1761,7 @@
     <span id="toastMessage">Notification</span>
   </div>
 
-  <!-- ===== BOTTOM NAV (4 buttons: Menu, Jobs, Withdraw, Profile) ===== -->
+  <!-- ===== BOTTOM NAV (4 buttons) ===== -->
   <div class="bottom-nav">
     <button class="bottom-nav-item active" data-action="menu" onclick="handleBottomNav('menu')">
       <i class="fas fa-bars"></i>
@@ -1692,217 +1778,618 @@
     <button class="bottom-nav-item" data-action="profile" onclick="handleBottomNav('profile')">
       <i class="fas fa-user-circle"></i>
       <span>Profile</span>
+      <span class="nav-login-dot" id="navLoginDot"></span>
     </button>
+  </div>
+
+  <!-- ============================================================
+       ===== NEW: AUTH MODAL (SIGN IN / SIGN UP) =====
+       ============================================================ -->
+  <div class="auth-modal" id="authModal">
+    <div class="auth-card">
+      <button class="auth-close" onclick="closeAuthModal()" title="Close">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="auth-logo">
+        <i class="fas fa-feather-alt"></i>
+        <span>Acade Writers</span>
+      </div>
+      <p class="auth-subtitle">Sign in to your account or create a new one to start earning.</p>
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabSignin" onclick="switchAuthTab('signin')">
+          <i class="fas fa-arrow-right-to-bracket"></i> Sign In
+        </button>
+        <button class="auth-tab" id="tabSignup" onclick="switchAuthTab('signup')">
+          <i class="fas fa-user-plus"></i> Sign Up
+        </button>
+      </div>
+
+      <!-- ===== SIGN IN FORM ===== -->
+      <form class="auth-form active" id="signinForm" onsubmit="handleSignIn(event)" novalidate>
+        <div class="auth-field">
+          <label for="signinIdentifier">Email or Username</label>
+          <div class="auth-input-wrap">
+            <input type="text" id="signinIdentifier" placeholder="you@example.com or username" autocomplete="username">
+            <i class="fas fa-user field-icon"></i>
+          </div>
+          <div class="auth-error" id="signinIdentifierErr"><i class="fas fa-exclamation-circle"></i> <span></span></div>
+        </div>
+
+        <div class="auth-field">
+          <label for="signinPassword">Password</label>
+          <div class="auth-input-wrap">
+            <input type="password" id="signinPassword" placeholder="Enter your password" autocomplete="current-password">
+            <i class="fas fa-lock field-icon"></i>
+            <button type="button" class="toggle-password" onclick="togglePassword('signinPassword', this)">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+          <div class="auth-error" id="signinPasswordErr"><i class="fas fa-exclamation-circle"></i> <span></span></div>
+        </div>
+
+        <div class="auth-row-between">
+          <label class="auth-check">
+            <input type="checkbox" id="signinRemember" checked> Remember me
+          </label>
+          <a class="auth-link" onclick="showToast('ℹ️ Password reset coming soon. Contact support.')">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn-auth-submit" id="signinSubmitBtn">
+          <i class="fas fa-arrow-right-to-bracket"></i>
+          <i class="fas fa-spinner fa-spin"></i>
+          <span>Sign In</span>
+        </button>
+
+        <p class="auth-footer-note">
+          New here? <a onclick="switchAuthTab('signup')">Create a free account</a>
+        </p>
+      </form>
+
+      <!-- ===== SIGN UP FORM ===== -->
+      <form class="auth-form" id="signupForm" onsubmit="handleSignUp(event)" novalidate>
+        <div class="auth-field">
+          <label for="signupFullName">Full Name</label>
+          <div class="auth-input-wrap">
+            <input type="text" id="signupFullName" placeholder="e.g. John Doe" autocomplete="name">
+            <i class="fas fa-user field-icon"></i>
+          </div>
+          <div class="auth-error" id="signupFullNameErr"><i class="fas fa-exclamation-circle"></i> <span></span></div>
+        </div>
+
+        <div class="auth-field">
+          <label for="signupEmail">Email Address</label>
+          <div class="auth-input-wrap">
+            <input type="email" id="signupEmail" placeholder="you@example.com" autocomplete="email">
+            <i class="fas fa-envelope field-icon"></i>
+          </div>
+          <div class="auth-error" id="signupEmailErr"><i class="fas fa-exclamation-circle"></i> <span></span></div>
+        </div>
+
+        <div class="auth-field">
+          <label for="signupPhone">Phone Number</label>
+          <div class="auth-input-wrap">
+            <input type="tel" id="signupPhone" placeholder="+254 712 345 678" autocomplete="tel">
+            <i class="fas fa-phone field-icon"></i>
+          </div>
+          <div class="auth-error" id="signupPhoneErr"><i class="fas fa-exclamation-circle"></i> <span></span></div>
+        </div>
+
+        <div class="auth-field">
+          <label for="signupPassword">Password</label>
+          <div class="auth-input-wrap">
+            <input type="password" id="signupPassword" placeholder="At least 6 characters" autocomplete="new-password">
+            <i class="fas fa-lock field-icon"></i>
+            <button type="button" class="toggle-password" onclick="togglePassword('signupPassword', this)">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+          <div class="pw-meter" id="pwMeter">
+            <div class="pw-bar"></div><div class="pw-bar"></div><div class="pw-bar"></div><div class="pw-bar"></div>
+          </div>
+          <div class="pw-hint" id="pwHint">Use 6+ characters with letters &amp; numbers.</div>
+          <div class="auth-error" id="signupPasswordErr"><i class="fas fa-exclamation-circle"></i> <span></span></div>
+        </div>
+
+        <div class="auth-field">
+          <label for="signupConfirmPassword">Confirm Password</label>
+          <div class="auth-input-wrap">
+            <input type="password" id="signupConfirmPassword" placeholder="Re-type your password" autocomplete="new-password">
+            <i class="fas fa-lock field-icon"></i>
+            <button type="button" class="toggle-password" onclick="togglePassword('signupConfirmPassword', this)">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+          <div class="auth-error" id="signupConfirmPasswordErr"><i class="fas fa-exclamation-circle"></i> <span></span></div>
+        </div>
+
+        <label class="auth-check">
+          <input type="checkbox" id="signupTerms">
+          <span>I agree to the <a class="auth-link" onclick="event.preventDefault(); showToast('📄 Terms & Conditions')">Terms</a> and <a class="auth-link" onclick="event.preventDefault(); showToast('📄 Privacy Policy')">Privacy Policy</a></span>
+        </label>
+        <div class="auth-error" id="signupTermsErr"><i class="fas fa-exclamation-circle"></i> <span></span></div>
+
+        <button type="submit" class="btn-auth-submit" id="signupSubmitBtn">
+          <i class="fas fa-user-plus"></i>
+          <i class="fas fa-spinner fa-spin"></i>
+          <span>Create Account</span>
+        </button>
+
+        <p class="auth-footer-note">
+          Already have an account? <a onclick="switchAuthTab('signin')">Sign in</a>
+        </p>
+      </form>
+    </div>
   </div>
 
   <script>
     // ============================================================
-    // AUTHENTICATION SYSTEM
+    // ===== NEW: AUTH SYSTEM (Sign Up / Sign In / Profile / Logout) =====
     // ============================================================
-    const AUTH_STORAGE_KEY = 'arcadeAuthUsers';
-    const SESSION_KEY = 'arcadeSessionUser';
+    const AUTH_USERS_KEY   = 'acadeWritersUsers';    // all registered users
+    const AUTH_SESSION_KEY = 'acadeWritersSession';  // currently logged-in email
 
-    function getStoredUsers() {
-      try {
-        const data = localStorage.getItem(AUTH_STORAGE_KEY);
-        return data ? JSON.parse(data) : [];
-      } catch(e) { return []; }
+    let currentUser = null; // { email, fullName, phone, username, joined }
+
+    // ---- Storage helpers ----
+    function loadUsers() {
+      try { return JSON.parse(localStorage.getItem(AUTH_USERS_KEY) || '[]'); } catch(e) { return []; }
     }
-
-    function saveStoredUsers(users) {
-      try { localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(users)); } catch(e) {}
+    function saveUsers(users) {
+      try { localStorage.setItem(AUTH_USERS_KEY, JSON.stringify(users)); } catch(e) {}
     }
-
-    function findUserByPhone(phone) {
-      const users = getStoredUsers();
-      return users.find(u => u.phone.replace(/\s/g, '') === phone.replace(/\s/g, ''));
+    function setSession(email) {
+      try { localStorage.setItem(AUTH_SESSION_KEY, email); } catch(e) {}
     }
-
-    function setSessionUser(user) {
-      try { localStorage.setItem(SESSION_KEY, JSON.stringify(user)); } catch(e) {}
-    }
-
-    function getSessionUser() {
-      try {
-        const data = localStorage.getItem(SESSION_KEY);
-        return data ? JSON.parse(data) : null;
-      } catch(e) { return null; }
-    }
-
     function clearSession() {
-      try { localStorage.removeItem(SESSION_KEY); } catch(e) {}
+      try { localStorage.removeItem(AUTH_SESSION_KEY); } catch(e) {}
+    }
+    function getSessionEmail() {
+      try { return localStorage.getItem(AUTH_SESSION_KEY); } catch(e) { return null; }
     }
 
+    // Simple hash (NOT secure - just obfuscation for demo; use backend in production)
+    function hashPassword(pw) {
+      let h = 0;
+      for (let i = 0; i < pw.length; i++) {
+        h = ((h << 5) - h) + pw.charCodeAt(i);
+        h |= 0;
+      }
+      return 'h' + Math.abs(h).toString(36) + '_' + pw.length;
+    }
+
+    // Generate a username from full name (e.g. "John Doe" -> "johndoe_aw")
+    function generateUsername(fullName, email) {
+      const base = (fullName || email || 'user').toLowerCase()
+        .replace(/[^a-z0-9]+/g, '')
+        .slice(0, 14) || 'user';
+      let candidate = base + '_aw';
+      const users = loadUsers();
+      let n = 1;
+      while (users.some(u => u.username === candidate)) {
+        candidate = base + n + '_aw';
+        n++;
+      }
+      return candidate;
+    }
+
+    // ---- Modal controls ----
+    function openAuthModal(tab) {
+      const modal = document.getElementById('authModal');
+      if (!modal) return;
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      switchAuthTab(tab || 'signin');
+      // focus first input
+      setTimeout(() => {
+        const formId = (tab === 'signup') ? 'signupForm' : 'signinForm';
+        const form = document.getElementById(formId);
+        const firstInput = form?.querySelector('input:not([type="checkbox"])');
+        firstInput?.focus();
+      }, 150);
+    }
+    function closeAuthModal() {
+      const modal = document.getElementById('authModal');
+      if (!modal) return;
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+      clearAuthErrors();
+      // reset forms
+      document.getElementById('signinForm')?.reset();
+      document.getElementById('signupForm')?.reset();
+      const pwMeter = document.getElementById('pwMeter');
+      if (pwMeter) { pwMeter.className = 'pw-meter'; }
+      const pwHint = document.getElementById('pwHint');
+      if (pwHint) pwHint.classList.remove('show');
+    }
     function switchAuthTab(tab) {
-      const loginForm = document.getElementById('loginForm');
+      const signinForm = document.getElementById('signinForm');
       const signupForm = document.getElementById('signupForm');
-      const tabLogin = document.getElementById('tabLogin');
+      const tabSignin = document.getElementById('tabSignin');
       const tabSignup = document.getElementById('tabSignup');
-
-      if (tab === 'login') {
-        loginForm.classList.remove('hidden');
-        signupForm.classList.add('hidden');
-        tabLogin.classList.add('active');
-        tabSignup.classList.remove('active');
-        document.getElementById('loginError').classList.add('hidden');
-        document.getElementById('loginSuccess').classList.add('hidden');
-      } else {
-        loginForm.classList.add('hidden');
-        signupForm.classList.remove('hidden');
-        tabLogin.classList.remove('active');
+      if (tab === 'signup') {
+        signinForm.classList.remove('active');
+        signupForm.classList.add('active');
+        tabSignin.classList.remove('active');
         tabSignup.classList.add('active');
-        document.getElementById('signupError').classList.add('hidden');
-        document.getElementById('signupSuccess').classList.add('hidden');
-      }
-    }
-
-    function togglePasswordVisibility(inputId, btn) {
-      const input = document.getElementById(inputId);
-      if (input.type === 'password') {
-        input.type = 'text';
-        btn.innerHTML = '<i class="fas fa-eye-slash"></i>';
       } else {
-        input.type = 'password';
-        btn.innerHTML = '<i class="fas fa-eye"></i>';
+        signupForm.classList.remove('active');
+        signinForm.classList.add('active');
+        tabSignup.classList.remove('active');
+        tabSignin.classList.add('active');
       }
+      clearAuthErrors();
     }
 
-    function showAuthError(form, message) {
-      const errorDiv = document.getElementById(form + 'Error');
-      const errorText = document.getElementById(form + 'ErrorText');
-      if (errorDiv && errorText) {
-        errorText.textContent = message;
-        errorDiv.classList.remove('hidden');
-        setTimeout(() => errorDiv.classList.add('hidden'), 5000);
-      }
+    // ---- Password show/hide ----
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const isPw = input.type === 'password';
+      input.type = isPw ? 'text' : 'password';
+      btn.innerHTML = isPw ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
     }
 
-    function showAuthSuccess(form, message) {
-      const successDiv = document.getElementById(form + 'Success');
-      if (successDiv) {
-        successDiv.querySelector('span').textContent = message;
-        successDiv.classList.remove('hidden');
-        setTimeout(() => successDiv.classList.add('hidden'), 4000);
+    // ---- Inline error helpers ----
+    function setFieldError(errId, msg) {
+      const el = document.getElementById(errId);
+      if (!el) return;
+      if (msg) {
+        el.classList.add('show');
+        el.querySelector('span').textContent = msg;
+      } else {
+        el.classList.remove('show');
+        el.querySelector('span').textContent = '';
       }
     }
+    function clearAuthErrors() {
+      document.querySelectorAll('.auth-error').forEach(el => el.classList.remove('show'));
+    }
 
-    function handleSignup() {
-      const fullName = document.getElementById('signupFullName').value.trim();
-      const email = document.getElementById('signupEmail').value.trim();
-      const phone = document.getElementById('signupPhone').value.trim();
-      const password = document.getElementById('signupPassword').value;
+    // ---- Password strength meter ----
+    function scorePassword(pw) {
+      let score = 0;
+      if (!pw) return 0;
+      if (pw.length >= 6) score++;
+      if (pw.length >= 10) score++;
+      if (/[A-Z]/.test(pw) && /[a-z]/.test(pw)) score++;
+      if (/[0-9]/.test(pw) && /[^A-Za-z0-9]/.test(pw)) score++;
+      return Math.min(score, 4);
+    }
 
-      // Validation
-      if (!fullName || !email || !phone || !password) {
-        showAuthError('signup', 'Please fill in all fields.');
-        return;
-      }
-      if (fullName.length < 2) {
-        showAuthError('signup', 'Please enter your full names.');
-        return;
-      }
-      if (!email.includes('@') || !email.includes('.')) {
-        showAuthError('signup', 'Please enter a valid Gmail address.');
-        return;
-      }
-      if (phone.replace(/\D/g, '').length < 7) {
-        showAuthError('signup', 'Please enter a valid phone number.');
-        return;
-      }
-      if (password.length < 4) {
-        showAuthError('signup', 'Password must be at least 4 characters.');
+    document.getElementById('signupPassword')?.addEventListener('input', function() {
+      const meter = document.getElementById('pwMeter');
+      const hint = document.getElementById('pwHint');
+      if (!meter) return;
+      const score = scorePassword(this.value);
+      meter.className = 'pw-meter show' + (score ? ' strength-' + score : '');
+      if (hint) hint.classList.toggle('show', this.value.length > 0);
+    });
+
+    // ---- Sign Up handler ----
+    function handleSignUp(e) {
+      e.preventDefault();
+      clearAuthErrors();
+
+      const fullName = (document.getElementById('signupFullName')?.value || '').trim();
+      const email    = (document.getElementById('signupEmail')?.value || '').trim().toLowerCase();
+      const phone    = (document.getElementById('signupPhone')?.value || '').trim();
+      const password = document.getElementById('signupPassword')?.value || '';
+      const confirm  = document.getElementById('signupConfirmPassword')?.value || '';
+      const terms    = document.getElementById('signupTerms')?.checked;
+
+      let hasError = false;
+
+      if (!fullName || fullName.length < 2) { setFieldError('signupFullNameErr', 'Please enter your full name.'); hasError = true; }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setFieldError('signupEmailErr', 'Please enter a valid email address.'); hasError = true; }
+      if (!phone || phone.replace(/\D/g, '').length < 9) { setFieldError('signupPhoneErr', 'Please enter a valid phone number.'); hasError = true; }
+      if (!password || password.length < 6) { setFieldError('signupPasswordErr', 'Password must be at least 6 characters.'); hasError = true; }
+      if (password !== confirm) { setFieldError('signupConfirmPasswordErr', 'Passwords do not match.'); hasError = true; }
+      if (!terms) { setFieldError('signupTermsErr', 'Please agree to the terms.'); hasError = true; }
+
+      if (hasError) return;
+
+      const users = loadUsers();
+      if (users.some(u => u.email === email)) {
+        setFieldError('signupEmailErr', 'An account with this email already exists.');
         return;
       }
 
-      // Check if phone already registered
-      if (findUserByPhone(phone)) {
-        showAuthError('signup', 'This phone number is already registered. Please log in.');
-        return;
-      }
-
-      // Split full name into first and last
-      const nameParts = fullName.split(' ');
-      const firstName = nameParts[0] || '';
-      const lastName = nameParts.slice(1).join(' ') || '';
-
-      // Save user
-      const users = getStoredUsers();
+      // Build user object
+      const username = generateUsername(fullName, email);
       const newUser = {
-        id: 'user-' + Date.now(),
-        fullName: fullName,
-        firstName: firstName,
-        lastName: lastName,
-        email: email,
-        phone: phone,
-        password: password,
+        email,
+        fullName,
+        phone,
+        username,
+        passwordHash: hashPassword(password),
         joined: new Date().toISOString()
       };
       users.push(newUser);
-      saveStoredUsers(users);
+      saveUsers(users);
 
-      // Also update profile data in the main app
-      profileData.firstName = firstName;
-      profileData.lastName = lastName;
-      profileData.email = email;
-      profileData.phone = phone;
-      profileData.username = firstName.toLowerCase() + '_' + (lastName.toLowerCase().slice(0, 2) || 'aw');
-      profileData.joined = newUser.joined;
-      try { localStorage.setItem('acadeWritersProfile', JSON.stringify(profileData)); } catch(e) {}
+      // Auto-login
+      setSession(email);
+      currentUser = publicUser(newUser);
+      applyAuthState();
 
-      // Show success and switch to login
-      showAuthSuccess('signup', 'Account created successfully! Please log in.');
+      // Show loading state briefly then close
+      const btn = document.getElementById('signupSubmitBtn');
+      btn.classList.add('loading');
       setTimeout(() => {
-        switchAuthTab('login');
-        document.getElementById('loginPhone').value = phone;
-        document.getElementById('loginPassword').focus();
-      }, 1200);
+        btn.classList.remove('loading');
+        closeAuthModal();
+        showToast('🎉 Welcome, ' + fullName.split(' ')[0] + '! Your account is ready.');
+        // Update balance store keyed per user
+        syncUserStorage();
+      }, 700);
     }
 
-    function handleLogin() {
-      const phone = document.getElementById('loginPhone').value.trim();
-      const password = document.getElementById('loginPassword').value;
+    // ---- Sign In handler ----
+    function handleSignIn(e) {
+      e.preventDefault();
+      clearAuthErrors();
 
-      if (!phone || !password) {
-        showAuthError('login', 'Please enter your phone number and password.');
-        return;
-      }
+      const identifier = (document.getElementById('signinIdentifier')?.value || '').trim().toLowerCase();
+      const password   = document.getElementById('signinPassword')?.value || '';
+      const remember   = document.getElementById('signinRemember')?.checked;
 
-      const user = findUserByPhone(phone);
+      let hasError = false;
+      if (!identifier) { setFieldError('signinIdentifierErr', 'Enter your email or username.'); hasError = true; }
+      if (!password) { setFieldError('signinPasswordErr', 'Enter your password.'); hasError = true; }
+      if (hasError) return;
+
+      const users = loadUsers();
+      const user = users.find(u => u.email === identifier || u.username.toLowerCase() === identifier);
+
       if (!user) {
-        showAuthError('login', 'No account found with this phone number. Please sign up first.');
+        setFieldError('signinIdentifierErr', 'No account found with those details.');
         return;
       }
-      if (user.password !== password) {
-        showAuthError('login', 'Incorrect password. Please try again.');
+      if (user.passwordHash !== hashPassword(password)) {
+        setFieldError('signinPasswordErr', 'Incorrect password. Please try again.');
         return;
       }
 
-      // Success - set session and unlock the app
-      setSessionUser(user);
-      showAuthSuccess('login', 'Login successful! Welcome back, ' + user.firstName + '!');
-
-      // Update profile data from logged-in user
-      profileData.firstName = user.firstName;
-      profileData.lastName = user.lastName;
-      profileData.email = user.email;
-      profileData.phone = user.phone;
-      profileData.username = user.firstName.toLowerCase() + '_' + (user.lastName.toLowerCase().slice(0, 2) || 'aw');
-      profileData.joined = user.joined;
-      try { localStorage.setItem('arcadeWritersProfile', JSON.stringify(profileData)); } catch(e) {}
-
+      // Success
+      const btn = document.getElementById('signinSubmitBtn');
+      btn.classList.add('loading');
       setTimeout(() => {
-        document.getElementById('authOverlay').classList.add('hidden');
-        // Refresh the profile display
-        populateProfileFields();
-        // Show dashboard by default after login
-        handleBottomNav('menu');
-        showToast('Welcome back, ' + user.firstName + '!');
-      }, 800);
+        btn.classList.remove('loading');
+        if (remember) setSession(user.email);
+        else {
+          // session-only in-memory (still persist for simplicity; remove on tab close)
+          setSession(user.email);
+        }
+        currentUser = publicUser(user);
+        applyAuthState();
+        closeAuthModal();
+        showToast('👋 Welcome back, ' + user.fullName.split(' ')[0] + '!');
+        syncUserStorage();
+      }, 600);
     }
 
+    // Convert stored user -> public user shape used by profile
+    function publicUser(u) {
+      const parts = (u.fullName || '').trim().split(/\s+/);
+      return {
+        email: u.email,
+        firstName: parts[0] || '',
+        lastName: parts.slice(1).join(' ') || '',
+        fullName: u.fullName,
+        phone: u.phone || '',
+        username: u.username,
+        joined: u.joined
+      };
+    }
+
+    // ---- Logout ----
+    function handleLogout() {
+      // Persist current data under user key first
+      persistUserData();
+      clearSession();
+      currentUser = null;
+      // reset visible state
+      applyAuthState();
+      // Clear sensitive display values
+      const refInput = document.getElementById('referralLinkInput');
+      if (refInput) refInput.value = '';
+      showToast('👋 You have been logged out.');
+      // If on profile page, refresh
+      if (currentView === 'profile') showProfile();
+    }
+
+    // ---- Apply auth state across the UI ----
+    function applyAuthState() {
+      const navAuthArea = document.getElementById('navAuthArea');
+      const navUserChip = document.getElementById('navUserChip');
+      const navUserAvatar = document.getElementById('navUserAvatar');
+      const navUserName = document.getElementById('navUserName');
+      const navLoginDot = document.getElementById('navLoginDot');
+      const guestBlock = document.getElementById('guestBlockNote');
+      const loggedInArea = document.getElementById('loggedInProfileArea');
+
+      if (currentUser) {
+        navAuthArea?.classList.add('logged-in');
+        const initials = (currentUser.firstName?.[0] || '') + (currentUser.lastName?.[0] || '');
+        if (navUserAvatar) navUserAvatar.textContent = (initials || currentUser.username[0] || 'U').toUpperCase();
+        if (navUserName) navUserName.textContent = currentUser.firstName || currentUser.username;
+        navLoginDot?.classList.add('on');
+
+        guestBlock?.classList.remove('show');
+        loggedInArea?.classList.remove('hidden');
+
+        // Sync profile page fields
+        if (profileFirstName) profileFirstName.value = currentUser.firstName || '';
+        if (profileLastName)  profileLastName.value  = currentUser.lastName || '';
+        if (profileUsername)  profileUsername.value  = currentUser.username || '';
+        if (profileEmail)     profileEmail.value     = currentUser.email || '';
+        if (profilePhone)     profilePhone.value     = currentUser.phone || '';
+        const refInput = document.getElementById('referralLinkInput');
+        if (refInput) refInput.value = 'https://acadewriters.com/ref/' + (currentUser.username || 'user');
+      } else {
+        navAuthArea?.classList.remove('logged-in');
+        navLoginDot?.classList.remove('on');
+        guestBlock?.classList.add('show');
+        loggedInArea?.classList.add('hidden');
+      }
+    }
+
+    // ---- Persist per-user balance/cashback on logout / updates ----
+    function syncUserStorage() {
+      if (!currentUser) return;
+      try {
+        localStorage.setItem('acadeWritersBalance_' + currentUser.email, accountBalance);
+        localStorage.setItem('acadeWritersCashback_' + currentUser.email, cashbackBalance);
+        // profile snapshot
+        localStorage.setItem('acadeWritersProfile_' + currentUser.email, JSON.stringify({
+          firstName: currentUser.firstName,
+          lastName: currentUser.lastName,
+          username: currentUser.username,
+          email: currentUser.email,
+          phone: currentUser.phone,
+          joined: currentUser.joined
+        }));
+      } catch(e) {}
+    }
+
+    function persistUserData() { syncUserStorage(); }
+
+    // ---- Load per-user data on login ----
+    function loadUserDataFromStorage() {
+      if (!currentUser) return;
+      try {
+        const bal = parseInt(localStorage.getItem('acadeWritersBalance_' + currentUser.email) || '0', 10);
+        const cb  = parseInt(localStorage.getItem('acadeWritersCashback_' + currentUser.email) || '0', 10);
+        if (!isNaN(bal)) accountBalance = bal;
+        if (!isNaN(cb))  cashbackBalance = cb;
+        updateBalanceUI && updateBalanceUI();
+        updateCashbackUI && updateCashbackUI();
+      } catch(e) {}
+    }
+
+    // ---- Update profile details (overrides original, wired to auth) ----
+    // We keep original name but enhance it with auth guard + persistence
+    const _origUpdateProfile = window.updateProfileDetails;
+    window.updateProfileDetails = function() {
+      if (!currentUser) {
+        showToast('⚠️ Please sign in to update your profile.');
+        openAuthModal('signin');
+        return;
+      }
+      const fn = document.getElementById('profileFirstName')?.value.trim() || '';
+      const ln = document.getElementById('profileLastName')?.value.trim() || '';
+      const em = document.getElementById('profileEmail')?.value.trim() || '';
+      const ph = document.getElementById('profilePhone')?.value.trim() || '';
+
+      if (!fn || !ln || !em) {
+        showToast('⚠️ Please fill in all required fields.');
+        return;
+      }
+
+      // Update currentUser
+      currentUser.firstName = fn;
+      currentUser.lastName = ln;
+      currentUser.fullName = (fn + ' ' + ln).trim();
+      currentUser.email = em;
+      currentUser.phone = ph;
+
+      // Persist to users array
+      const users = loadUsers();
+      const idx = users.findIndex(u => u.username === currentUser.username);
+      if (idx >= 0) {
+        users[idx].fullName = currentUser.fullName;
+        users[idx].phone = ph;
+        // email change: keep original as ID for storage simplicity
+        saveUsers(users);
+      }
+      syncUserStorage();
+      applyAuthState();
+      showToast('✅ Profile updated successfully!');
+      updateSummary && updateSummary();
+    };
+
+    // ---- Enhance updateBalanceUI / updateCashbackUI to also sync per-user ----
+    (function patchBalanceSync() {
+      if (typeof updateBalanceUI === 'function') {
+        const _orig = updateBalanceUI;
+        window.updateBalanceUI = function() { _orig(); syncUserStorage(); };
+      }
+      if (typeof updateCashbackUI === 'function') {
+        const _origCB = updateCashbackUI;
+        window.updateCashbackUI = function() { _origCB(); syncUserStorage(); };
+      }
+    })();
+
+    // ---- Enhanced showProfile: enforce auth ----
+    const _origShowProfile = window.showProfile;
+    window.showProfile = function() {
+      if (!currentUser) {
+        // still show page but with guest note + hide internals
+        hideAllViews && hideAllViews();
+        document.getElementById('profileView')?.classList.remove('hidden');
+        currentView = 'profile';
+        document.querySelectorAll('.bottom-nav-item').forEach(b => b.classList.remove('active'));
+        document.querySelector('.bottom-nav-item[data-action="profile"]')?.classList.add('active');
+        applyAuthState();
+        return;
+      }
+      _origShowProfile && _origShowProfile();
+      applyAuthState();
+      loadUserDataFromStorage();
+      updateCashbackUI && updateCashbackUI();
+    };
+
+    // ---- Boot: restore session ----
+    (function bootAuth() {
+      const email = getSessionEmail();
+      if (email) {
+        const users = loadUsers();
+        const user = users.find(u => u.email === email);
+        if (user) {
+          currentUser = publicUser(user);
+        } else {
+          clearSession();
+        }
+      }
+      applyAuthState();
+      if (currentUser) {
+        loadUserDataFromStorage();
+        // Update the main UI with user's saved balance
+        updateBalanceUI && updateBalanceUI();
+        updateCashbackUI && updateCashbackUI();
+      }
+    })();
+
+    // Close modal on backdrop click
+    document.getElementById('authModal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'authModal') closeAuthModal();
+    });
+    // Esc to close
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('authModal');
+        if (modal?.classList.contains('open')) closeAuthModal();
+      }
+    });
+
+    // Expose new globals
+    window.openAuthModal = openAuthModal;
+    window.closeAuthModal = closeAuthModal;
+    window.switchAuthTab = switchAuthTab;
+    window.togglePassword = togglePassword;
+    window.handleSignIn = handleSignIn;
+    window.handleSignUp = handleSignUp;
+    window.handleLogout = handleLogout;
+
+
     // ============================================================
-    // MOCK DATA — EXPANDED TO 200+ JOBS, US POSTERS, PRICE 470-1860
+    // ORIGINAL SCRIPT (preserved)
     // ============================================================
+
+    // 1. MOCK DATA
     const coursePool = [
       'PUBH 310', 'ENVH 420', 'ENVS 350', 'NUTR 320', 'PSYC 380',
       'PUBH 415', 'ENVH 330', 'ENVS 410', 'NUTR 250', 'PSYC 420',
@@ -2175,11 +2662,9 @@
     function randomPrice() {
       return Math.floor(Math.random() * (1860 - 470 + 1)) + 470;
     }
-
     function randomPages() {
       return Math.floor(Math.random() * 6) + 1;
     }
-
     function randomDueDate() {
       const now = new Date();
       const days = Math.floor(Math.random() * 30) + 3;
@@ -2209,7 +2694,6 @@
 
     let assignments = [];
     const totalJobs = 200;
-
     for (let i = 1; i <= totalJobs; i++) {
       const course = coursePool[(i - 1) % coursePool.length];
       const institution = institutionPool[(i - 1) % institutionPool.length];
@@ -2222,20 +2706,14 @@
       const subjectArea = detectSubjectArea(title);
 
       assignments.push({
-        id: id,
-        title: title,
-        course: course,
-        institution: institution,
-        postedBy: postedBy,
+        id, title, course, institution, postedBy,
         description: 'Analyze and propose solutions for ' + title.toLowerCase() + '. Focus on social health and environmental sustainability.',
         fullInstructions: 'Conduct a thorough investigation of "' + title + '". Use at least three credible sources, analyze the health and environmental impacts, and propose evidence-based interventions. Include a stakeholder analysis and policy recommendations. Submit a structured report.',
         postedDate: '2025-04-01',
         deadline: dueDate,
         status: 'New',
         submittedFile: null,
-        price: price,
-        pages: pages,
-        subjectArea: subjectArea,
+        price, pages, subjectArea,
         attachments: [
           { name: 'Guidelines_' + id + '.pdf', type: 'pdf', url: '#' },
           { name: 'Template_' + id + '.docx', type: 'docx', url: '#' }
@@ -2256,14 +2734,11 @@
       });
     }
 
-    // ============================================================
-    // STATE & HELPERS
-    // ============================================================
+    // 2. STATE
     let currentView = 'menu';
     let currentAssignmentId = null;
     let displayedCount = 12;
     const BATCH_SIZE = 12;
-
     let accountBalance = 0;
     let cashbackBalance = 0;
     let selectedPaymentMethod = null;
@@ -2302,7 +2777,6 @@
 
     const cashbackBalanceDisplay = document.getElementById('cashbackBalanceDisplay');
     const btnRedeemCashback = document.getElementById('btnRedeemCashback');
-
     const adsGrid = document.getElementById('adsGrid');
     const reviewsList = document.getElementById('reviewsList');
     const avgStars = document.getElementById('avgStars');
@@ -2315,61 +2789,38 @@
     const convFeedbackSuccess = document.getElementById('convFeedbackSuccess');
     const btnSubmitFeedback = document.getElementById('btnSubmitFeedback');
 
+    // Legacy profile fallback (only used if no user logged in — mostly ignored)
     let profileData = {
-      firstName: 'John',
-      lastName: 'Doe',
-      username: 'johndoe_aw',
-      email: 'john.doe@example.com',
-      phone: '+254 712 345 678',
-      joined: '2025-01-15T09:30:00'
+      firstName: '', lastName: '', username: '', email: '', phone: '',
+      joined: new Date().toISOString()
     };
 
     try {
-      const savedProfile = localStorage.getItem('acadeWritersProfile');
-      if (savedProfile) {
-        const parsed = JSON.parse(savedProfile);
-        profileData = { ...profileData, ...parsed };
-      }
-    } catch(e) {}
-
-    try {
-      const saved = localStorage.getItem('arcadeWritersBalance');
+      const saved = localStorage.getItem('acadeWritersBalance');
       if (saved) { accountBalance = parseInt(saved, 10) || 0; }
-      const savedCB = localStorage.getItem('arcadeWritersCashback');
+      const savedCB = localStorage.getItem('acadeWritersCashback');
       if (savedCB) { cashbackBalance = parseInt(savedCB, 10) || 0; }
     } catch(e) {}
 
     // ============================================================
-    // ACTIVATION MODAL
-    // ============================================================
-    function showActivationModal() {
-      if (activationModal) activationModal.classList.remove('hidden');
-    }
-
-    function closeActivationModal() {
-      if (activationModal) activationModal.classList.add('hidden');
-    }
-
+    function showActivationModal() { activationModal?.classList.remove('hidden'); }
+    function closeActivationModal() { activationModal?.classList.add('hidden'); }
     function acceptActivation() {
       window.open('https://lipwa.link/2766/p/e5hE1DjAep', '_blank');
       closeActivationModal();
     }
 
-    // ============================================================
-    // COMMUNITY FEEDBACK — AUTO-SAVE & SUBMIT
-    // ============================================================
+    // Community feedback
     let convSaveTimeout = null;
-
     function loadCommunityDraft() {
       try {
-        const draft = localStorage.getItem('arcadeCommunityDraft');
+        const draft = localStorage.getItem('acadeCommunityDraft');
         if (draft && communityFeedbackInput) {
           communityFeedbackInput.value = draft;
           convSavedIndicator.innerHTML = '<i class="fas fa-check-circle"></i> Draft loaded';
         }
       } catch(e) {}
     }
-
     function autoSaveCommunityDraft() {
       if (!communityFeedbackInput) return;
       if (convSaveTimeout) clearTimeout(convSaveTimeout);
@@ -2377,7 +2828,7 @@
       convSavedIndicator.innerHTML = '<i class="fas fa-spinner"></i> Saving…';
       convSaveTimeout = setTimeout(() => {
         try {
-          localStorage.setItem('arcadeCommunityDraft', communityFeedbackInput.value);
+          localStorage.setItem('acadeCommunityDraft', communityFeedbackInput.value);
           convSavedIndicator.classList.remove('saving');
           convSavedIndicator.innerHTML = '<i class="fas fa-check-circle"></i> Draft saved';
         } catch(e) {
@@ -2385,624 +2836,373 @@
         }
       }, 600);
     }
-
     function submitCommunityFeedback() {
       const text = communityFeedbackInput ? communityFeedbackInput.value.trim() : '';
-      if (!text) {
-        showToast('⚠️ Please write your feedback before submitting.');
-        return;
-      }
-      if (text.length < 5) {
-        showToast('⚠️ Please write a bit more (at least 5 characters).');
-        return;
-      }
-      try {
-        localStorage.setItem('arcadeCommunityDraft', '');
-      } catch(e) {}
+      if (!text) { showToast('⚠️ Please write your feedback before submitting.'); return; }
+      if (text.length < 5) { showToast('⚠️ Please write a bit more (at least 5 characters).'); return; }
+      try { localStorage.setItem('acadeCommunityDraft', ''); } catch(e) {}
       if (communityFeedbackInput) communityFeedbackInput.value = '';
       convSavedIndicator.innerHTML = '<i class="fas fa-check-circle"></i> Draft cleared';
       convFeedbackSuccess.classList.remove('hidden');
       showToast('🎉 Thank you! You are entered into the Ksh 5,000 draw.');
       addCashback(25);
-      setTimeout(() => {
-        convFeedbackSuccess.classList.add('hidden');
-      }, 5000);
+      setTimeout(() => { convFeedbackSuccess.classList.add('hidden'); }, 5000);
     }
-
     function clearCommunityFeedback() {
       if (communityFeedbackInput) communityFeedbackInput.value = '';
-      try { localStorage.setItem('arcadeCommunityDraft', ''); } catch(e) {}
+      try { localStorage.setItem('acadeCommunityDraft', ''); } catch(e) {}
       convSavedIndicator.innerHTML = '<i class="fas fa-check-circle"></i> Draft cleared';
+      convFeedbackSuccess.classList.add('hidden');
+    }
+    if (communityFeedbackInput) communityFeedbackInput.addEventListener('input', autoSaveCommunityDraft);
+
+    function showToast(msg) {
+      if (!toastMessage) return;
+      toastMessage.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimeout);
+      window._toastTimeout = setTimeout(() => { toast.classList.add('hidden'); }, 3500);
     }
 
-    // ============================================================
-    // POPULATE PROFILE FIELDS FROM LOGGED-IN USER
-    // ============================================================
-    function populateProfileFields() {
-      if (profileFirstName) profileFirstName.value = profileData.firstName || '';
-      if (profileLastName) profileLastName.value = profileData.lastName || '';
-      if (profileUsername) profileUsername.value = profileData.username || '';
-      if (profileEmail) profileEmail.value = profileData.email || '';
-      if (profilePhone) profilePhone.value = profileData.phone || '';
+    function updateBalanceUI() {
+      const fmt = (n) => n.toLocaleString('en-KE');
+      if (accountBalanceEl) accountBalanceEl.textContent = 'KES ' + fmt(accountBalance);
+      if (withdrawBalanceEl) withdrawBalanceEl.textContent = fmt(accountBalance);
+      if (availHintEl) availHintEl.textContent = fmt(accountBalance);
+      try { localStorage.setItem('acadeWritersBalance', accountBalance); } catch(e) {}
+      updateSummary();
+    }
+    function updateCashbackUI() {
+      if (cashbackBalanceDisplay) cashbackBalanceDisplay.textContent = 'KES ' + cashbackBalance.toLocaleString('en-KE');
+      if (btnRedeemCashback) btnRedeemCashback.disabled = cashbackBalance < 1000;
+      try { localStorage.setItem('acadeWritersCashback', cashbackBalance); } catch(e) {}
+      updateSummary();
+    }
+    function addBalance(amount) {
+      accountBalance += amount;
+      updateBalanceUI();
+      if (accountBalanceEl) {
+        accountBalanceEl.classList.add('bump');
+        setTimeout(() => accountBalanceEl.classList.remove('bump'), 500);
+      }
+      updateSummary();
+    }
+    function addCashback(amount) {
+      cashbackBalance += amount;
+      updateCashbackUI();
+      updateSummary();
+    }
+    function updateSummary() {
+      if (summaryEarnings) summaryEarnings.textContent = 'KES ' + accountBalance.toLocaleString('en-KE');
+      if (summaryUpdated) summaryUpdated.textContent = new Date().toLocaleString();
+      if (summaryTotalJobs) summaryTotalJobs.textContent = assignments.filter(a => a.status === 'Completed' || a.submittedFile).length;
+      if (summarySubmissions) summarySubmissions.textContent = assignments.filter(a => a.submittedFile).length;
+      if (summaryRating) {
+        const completed = assignments.filter(a => a.status === 'Completed').length;
+        const rating = completed > 5 ? '⭐⭐⭐⭐☆' : completed > 2 ? '⭐⭐⭐☆☆' : '⭐⭐☆☆☆';
+        summaryRating.textContent = rating;
+      }
       if (summaryJoined) {
-        summaryJoined.textContent = profileData.joined
-          ? new Date(profileData.joined).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
-          : '—';
-      }
-      const referralInput = document.getElementById('referralLinkInput');
-      if (referralInput && profileData.username) {
-        referralInput.value = 'https://arcadewriters-six.vercel.app/';
+        const j = currentUser?.joined || profileData.joined;
+        if (j) summaryJoined.textContent = new Date(j).toLocaleDateString();
       }
     }
 
-    // Initialize auth on page load
-    window.addEventListener('load', function() {
-      const sessionUser = getSessionUser();
-      if (sessionUser) {
-        // User already logged in — hide overlay
-        document.getElementById('authOverlay').classList.add('hidden');
-        // Update profile data
-        profileData.firstName = sessionUser.firstName;
-        profileData.lastName = sessionUser.lastName;
-        profileData.email = sessionUser.email;
-        profileData.phone = sessionUser.phone;
-        profileData.username = sessionUser.firstName.toLowerCase() + '_' + (sessionUser.lastName.toLowerCase().slice(0, 2) || 'aw');
-        profileData.joined = sessionUser.joined;
-      } else {
-        // Show auth overlay
-        document.getElementById('authOverlay').classList.remove('hidden');
-      }
-      // Populate profile fields
-      populateProfileFields();
-      // Set up community feedback autosave
-      if (communityFeedbackInput) {
-        communityFeedbackInput.addEventListener('input', autoSaveCommunityDraft);
-        loadCommunityDraft();
-      }
-      // Render initial content
-      renderAds();
-      renderReviews();
-      populateCourseFilter();
-      renderAssignments();
-      updateBalanceDisplays();
-      updateCashbackDisplay();
-      startTicker();
-      startReviewTimer();
-    });
-
-    // ============================================================
-    // PLACEHOLDER FUNCTIONS (to keep the app functional)
-    // ============================================================
-    function showToast(message) {
-      if (toast && toastMessage) {
-        toastMessage.textContent = message;
-        toast.classList.remove('hidden');
-        setTimeout(() => toast.classList.add('hidden'), 3500);
-      }
-    }
-
-    function handleBottomNav(action) {
-      document.querySelectorAll('.bottom-nav-item').forEach(btn => btn.classList.remove('active'));
-      const targetBtn = document.querySelector(`.bottom-nav-item[data-action="${action}"]`);
-      if (targetBtn) targetBtn.classList.add('active');
-
-      document.getElementById('dashboardView').classList.add('hidden');
-      document.getElementById('menuView').classList.add('hidden');
-      document.getElementById('withdrawView').classList.add('hidden');
-      document.getElementById('profileView').classList.add('hidden');
-
-      if (action === 'jobs') {
-        document.getElementById('dashboardView').classList.remove('hidden');
-        currentView = 'jobs';
-        renderAssignments();
-      } else if (action === 'withdraw') {
-        document.getElementById('withdrawView').classList.remove('hidden');
-        currentView = 'withdraw';
-        updateBalanceDisplays();
-      } else if (action === 'profile') {
-        document.getElementById('profileView').classList.remove('hidden');
-        currentView = 'profile';
-        populateProfileFields();
-        updateSummary();
-      } else {
-        document.getElementById('menuView').classList.remove('hidden');
-        currentView = 'menu';
-        renderAds();
-        renderReviews();
-      }
-    }
-
-    function showDashboard() {
-      handleBottomNav('jobs');
-    }
-
-    function populateCourseFilter() {
-      if (!courseFilter) return;
-      const courses = [...new Set(assignments.map(a => a.course))].sort();
-      courseFilter.innerHTML = '<option value="all">All Courses</option>';
-      courses.forEach(c => {
-        const opt = document.createElement('option');
-        opt.value = c;
-        opt.textContent = c;
-        courseFilter.appendChild(opt);
-      });
-    }
-
-    function resetPagination() {
-      displayedCount = BATCH_SIZE;
-    }
-
-    function renderAssignments() {
-      if (!assignmentGrid) return;
-      const search = (searchInput?.value || '').toLowerCase();
-      const course = courseFilter?.value || 'all';
-      const status = statusFilter?.value || 'all';
-      const deadline = deadlineFilter?.value || 'all';
-      const sort = sortSelect?.value || 'newest';
-
-      let filtered = assignments.filter(a => {
-        if (search && !a.title.toLowerCase().includes(search) && !a.description.toLowerCase().includes(search)) return false;
-        if (course !== 'all' && a.course !== course) return false;
-        if (status !== 'all' && a.status !== status) return false;
-        if (deadline === 'week') {
-          const due = new Date(a.deadline);
-          const now = new Date();
-          const diff = (due - now) / (1000 * 60 * 60 * 24);
-          if (diff < 0 || diff > 7) return false;
-        }
-        if (deadline === 'month') {
-          const due = new Date(a.deadline);
-          const now = new Date();
-          const diff = (due - now) / (1000 * 60 * 60 * 24);
-          if (diff < 0 || diff > 30) return false;
-        }
-        return true;
-      });
-
-      if (sort === 'newest') filtered.sort((a, b) => b.id.localeCompare(a.id));
-      else if (sort === 'oldest') filtered.sort((a, b) => a.id.localeCompare(b.id));
-      else if (sort === 'deadline') filtered.sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
-
-      const toShow = filtered.slice(0, displayedCount);
-
-      if (assignmentCount) {
-        assignmentCount.textContent = filtered.length + ' assignments available. Each assignment has a price between KES 470 and above.';
-      }
-
-      assignmentGrid.innerHTML = '';
-
-      if (toShow.length === 0) {
-        assignmentGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-muted);"><i class="fas fa-search" style="font-size:2rem;margin-bottom:12px;display:block;"></i>No assignments match your filters.</div>';
-        return;
-      }
-
-      toShow.forEach(a => {
-        const card = document.createElement('div');
-        card.className = 'assignment-card';
-        card.onclick = () => openAssignment(a.id);
-
-        let statusClass = 'status-new';
-        if (a.status === 'Pending') statusClass = 'status-pending';
-        else if (a.status === 'Completed') statusClass = 'status-completed';
-        else if (a.status === 'Overdue') statusClass = 'status-overdue';
-
-        const uploadedHtml = a.submittedFile
-          ? `<div class="uploaded-badge"><i class="fas fa-check-circle"></i> ${a.submittedFile}</div>`
-          : `<button class="btn-upload" onclick="event.stopPropagation(); triggerFileUpload('${a.id}')"><i class="fas fa-cloud-upload-alt"></i> Upload Work</button><input type="file" id="file-${a.id}" class="upload-input-hidden" onchange="handleFileUpload(event, '${a.id}')">`;
-
-        card.innerHTML = `
-          <div class="card-status ${statusClass}">${a.status}</div>
-          <div class="card-course">${a.course} · ${a.subjectArea}</div>
-          <div class="card-title">${a.title}</div>
-          <div class="card-institution"><i class="fas fa-university"></i> ${a.institution}</div>
-          <div class="card-desc">${a.description}</div>
-          <div class="card-meta">
-            <span><i class="fas fa-user"></i> ${a.postedBy}</span>
-            <span><i class="fas fa-calendar"></i> Due: ${new Date(a.deadline).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
-            <span class="price-badge"><i class="fas fa-tag"></i> KES ${a.price}</span>
-            <span class="timer-badge"><i class="fas fa-clock"></i> ${a.pages} pages</span>
-          </div>
-          <div class="upload-section">${uploadedHtml}</div>
-          <button class="btn-view" onclick="event.stopPropagation(); openAssignment('${a.id}')">
-            <i class="fas fa-eye"></i> View Details
-          </button>
-        `;
-        assignmentGrid.appendChild(card);
-      });
-
-      if (filtered.length > displayedCount) {
-        const loadMoreContainer = document.createElement('div');
-        loadMoreContainer.className = 'load-more-container';
-        loadMoreContainer.innerHTML = `
-          <button class="btn-load-more" onclick="loadMoreAssignments()">
-            <i class="fas fa-plus-circle"></i> Load More (${filtered.length - displayedCount} remaining)
-          </button>
-        `;
-        assignmentGrid.appendChild(loadMoreContainer);
-      }
-    }
-
-    function loadMoreAssignments() {
-      displayedCount += BATCH_SIZE;
-      renderAssignments();
-    }
-
-    function openAssignment(id) {
-      const a = assignments.find(x => x.id === id);
-      if (!a) return;
-
-      document.querySelectorAll('.bottom-nav-item').forEach(b => b.classList.remove('active'));
-      const jobsBtn = document.querySelector('.bottom-nav-item[data-action="jobs"]');
-      if (jobsBtn) jobsBtn.classList.add('active');
-
-      document.getElementById('dashboardView').classList.remove('hidden');
-      document.getElementById('menuView').classList.add('hidden');
-      document.getElementById('withdrawView').classList.add('hidden');
-      document.getElementById('profileView').classList.add('hidden');
-
-      assignmentGrid.classList.add('hidden');
-      detailsPanel.classList.remove('hidden');
-
-      let statusClass = 'status-new';
-      if (a.status === 'Pending') statusClass = 'status-pending';
-      else if (a.status === 'Completed') statusClass = 'status-completed';
-      else if (a.status === 'Overdue') statusClass = 'status-overdue';
-
-      const attachmentsHtml = a.attachments.map(att =>
-        `<a href="${att.url}" class="attachment-item" onclick="event.preventDefault()"><i class="fas fa-file-${att.type === 'pdf' ? 'pdf' : 'word'}"></i> ${att.name}</a>`
-      ).join('');
-
-      const linksHtml = a.externalLinks.map(link =>
-        `<a href="${link.url}" target="_blank" class="external-link"><i class="fas fa-external-link-alt"></i> ${link.name}</a>`
-      ).join('');
-
-      const objectivesHtml = a.learningObjectives.map(obj => `<li>${obj}</li>`).join('');
-
-      const uploadedHtml = a.submittedFile
-        ? `<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;"><span class="uploaded-badge" style="font-size:0.95rem;padding:10px 20px;"><i class="fas fa-check-circle"></i> ${a.submittedFile}</span><button class="btn-upload" onclick="triggerFileUpload('${a.id}')" style="flex:0 1 auto;"><i class="fas fa-sync-alt"></i> Re-upload</button></div>`
-        : `<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;"><button class="btn-upload" onclick="triggerFileUpload('${a.id}')" style="flex:0 1 auto;"><i class="fas fa-cloud-upload-alt"></i> Upload Work</button><input type="file" id="file-${a.id}" class="upload-input-hidden" onchange="handleFileUpload(event, '${a.id}')"></div>`;
-
-      detailsPanel.innerHTML = `
-        <button class="back-btn" onclick="closeDetails()"><i class="fas fa-arrow-left"></i> Back to Assignments</button>
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
-          <div>
-            <div class="card-course" style="font-size:0.9rem;">${a.course} · ${a.subjectArea}</div>
-            <h1 class="detail-title">${a.title}</h1>
-            <div class="card-institution" style="font-size:0.9rem;"><i class="fas fa-university"></i> ${a.institution}</div>
-          </div>
-          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
-            <span class="card-status ${statusClass}" style="position:static;font-size:0.8rem;">${a.status}</span>
-            <span class="price-badge" style="font-size:1rem;padding:8px 20px;"><i class="fas fa-tag"></i> KES ${a.price}</span>
-          </div>
-        </div>
-
-        <div class="detail-meta">
-          <div class="detail-meta-item"><strong>Posted by:</strong> ${a.postedBy}</div>
-          <div class="detail-meta-item"><strong>Posted:</strong> ${new Date(a.postedDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</div>
-          <div class="detail-meta-item"><strong>Deadline:</strong> ${new Date(a.deadline).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</div>
-          <div class="detail-meta-item"><strong>Pages:</strong> ${a.pages}</div>
-          <div class="detail-meta-item"><strong>Word count:</strong> ${a.wordCount}</div>
-          <div class="detail-meta-item"><strong>Format:</strong> ${a.format}</div>
-          <div class="detail-meta-item"><strong>Referencing:</strong> ${a.referencing}</div>
-        </div>
-
-        <div class="detail-section">
-          <h3><i class="fas fa-file-alt"></i> Description</h3>
-          <p>${a.description}</p>
-        </div>
-
-        <div class="detail-section">
-          <h3><i class="fas fa-tasks"></i> Full Instructions</h3>
-          <p>${a.fullInstructions}</p>
-        </div>
-
-        <div class="detail-section">
-          <h3><i class="fas fa-bullseye"></i> Learning Objectives</h3>
-          <ul>${objectivesHtml}</ul>
-        </div>
-
-        <div class="detail-section">
-          <h3><i class="fas fa-clipboard-check"></i> Grading Criteria</h3>
-          <p>${a.gradingCriteria}</p>
-        </div>
-
-        <div class="detail-section">
-          <h3><i class="fas fa-paperclip"></i> Attachments</h3>
-          <div class="attachment-list">${attachmentsHtml}</div>
-        </div>
-
-        <div class="detail-section">
-          <h3><i class="fas fa-link"></i> External Resources</h3>
-          <div class="link-list">${linksHtml}</div>
-        </div>
-
-        <div class="detail-section" style="border-top:1px solid var(--gray-border);padding-top:24px;">
-          <h3><i class="fas fa-upload"></i> Submit Your Work</h3>
-          ${uploadedHtml}
-        </div>
-      `;
-    }
-
-    function closeDetails() {
-      detailsPanel.classList.add('hidden');
-      assignmentGrid.classList.remove('hidden');
-      renderAssignments();
-    }
-
-    function triggerFileUpload(id) {
-      const input = document.getElementById('file-' + id);
-      if (input) input.click();
-    }
-
-    function handleFileUpload(event, id) {
-      const file = event.target.files[0];
-      if (!file) return;
-
-      const a = assignments.find(x => x.id === id);
-      if (!a) return;
-
-      a.submittedFile = file.name;
-      if (a.status === 'New' || a.status === 'Pending') {
-        a.status = 'Completed';
-      }
-
-      const price = a.price;
-      accountBalance += price;
-      try { localStorage.setItem('acadeWritersBalance', accountBalance.toString()); } catch(e) {}
-
-      showCelebration(file.name, price);
-      updateBalanceDisplays();
-
-      if (!detailsPanel.classList.contains('hidden')) {
-        openAssignment(id);
-      } else {
-        renderAssignments();
-      }
-    }
-
-    function showCelebration(fileName, price) {
+    function showCelebration(fileName, earningAmount) {
+      const existing = document.querySelector('.celebration-overlay');
+      if (existing) existing.remove();
       const overlay = document.createElement('div');
       overlay.className = 'celebration-overlay';
       overlay.innerHTML = `
         <div class="celebration-card">
           <div class="celebration-icon"><i class="fas fa-trophy"></i></div>
           <h2>Assignment Submitted!</h2>
-          <p>Your work has been uploaded successfully.</p>
-          <span class="file-name"><i class="fas fa-file"></i> ${fileName}</span>
-          <div class="price-tag">KES ${price} <small>added to your balance</small></div>
-          <button class="btn-dismiss" onclick="this.closest('.celebration-overlay').remove()">Continue</button>
+          <p>Your file has been uploaded successfully.</p>
+          <div class="file-name"><i class="fas fa-file-alt" style="margin-right:6px;"></i>${fileName}</div>
+          <div class="price-tag">KES ${earningAmount.toLocaleString('en-KE')} <small>earned</small></div>
+          <p style="font-size:0.9rem; margin-bottom:16px;">The amount has been added to your balance instantly.</p>
+          <button class="btn-dismiss" onclick="dismissCelebration()">Done ✓</button>
         </div>
       `;
       document.body.appendChild(overlay);
-
       for (let i = 0; i < 40; i++) {
         const confetti = document.createElement('div');
         confetti.className = 'confetti';
         confetti.style.left = Math.random() * 100 + '%';
-        confetti.style.background = ['#FBBF24', '#EF4444', '#10B981', '#3B82F6', '#8B5CF6', '#EC4899'][Math.floor(Math.random() * 6)];
+        confetti.style.top = Math.random() * 20 + '%';
+        confetti.style.backgroundColor = ['#FBBF24', '#34D399', '#3B82F6', '#EC4899', '#8B5CF6'][Math.floor(Math.random() * 5)];
         confetti.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
-        confetti.style.animationDelay = Math.random() * 0.8 + 's';
+        confetti.style.animationDelay = (Math.random() * 0.5) + 's';
         confetti.style.width = (Math.random() * 8 + 6) + 'px';
         confetti.style.height = (Math.random() * 8 + 6) + 'px';
         overlay.querySelector('.celebration-card').appendChild(confetti);
       }
-
-      setTimeout(() => {
-        if (overlay.parentNode) overlay.remove();
-      }, 6000);
+    }
+    function dismissCelebration() {
+      document.querySelector('.celebration-overlay')?.remove();
     }
 
-    function updateBalanceDisplays() {
-      if (accountBalanceEl) accountBalanceEl.textContent = 'KES ' + accountBalance.toLocaleString();
-      if (withdrawBalanceEl) withdrawBalanceEl.textContent = accountBalance.toLocaleString();
-      if (availHintEl) availHintEl.textContent = accountBalance.toLocaleString() + '.00';
-    }
-
-    function updateCashbackDisplay() {
-      if (cashbackBalanceDisplay) cashbackBalanceDisplay.textContent = 'KES ' + cashbackBalance.toLocaleString();
-      if (btnRedeemCashback) {
-        btnRedeemCashback.disabled = cashbackBalance < 1000;
-        btnRedeemCashback.textContent = cashbackBalance >= 1000
-          ? 'Redeem KES ' + cashbackBalance.toLocaleString() + ' to Main Balance'
-          : 'Redeem to Main Balance (min. KES 1,000)';
-      }
-    }
-
-    function addCashback(amount) {
-      cashbackBalance += amount;
-      try { localStorage.setItem('arcadeWritersCashback', cashbackBalance.toString()); } catch(e) {}
-      updateCashbackDisplay();
-    }
-
-    function redeemCashback() {
-      if (cashbackBalance < 1000) {
-        showToast('Minimum redemption is KES 1,000.');
+    function handleUpload(assignmentId, inputEl) {
+      const file = inputEl.files[0];
+      if (!file) return;
+      const assignment = assignments.find(a => a.id === assignmentId);
+      if (!assignment) return;
+      if (assignment.submittedFile) {
+        showToast('⚠️ You have already submitted this assignment.');
+        inputEl.value = '';
         return;
       }
-      accountBalance += cashbackBalance;
-      const redeemed = cashbackBalance;
-      cashbackBalance = 0;
-      try {
-        localStorage.setItem('arcadeWritersBalance', accountBalance.toString());
-        localStorage.setItem('arcadeWritersCashback', '0');
-      } catch(e) {}
-      updateBalanceDisplays();
-      updateCashbackDisplay();
-      showToast('KES ' + redeemed.toLocaleString() + ' redeemed to your main balance!');
+      assignment.submittedFile = file.name;
+      assignment.status = 'Completed';
+      addBalance(assignment.price);
+      showCelebration(file.name, assignment.price);
+      renderAssignments();
+      if (currentAssignmentId === assignmentId) showAssignmentDetails(assignmentId);
+      updateSummary();
+      showToast('✅ Assignment uploaded! KES ' + assignment.price + ' added to your balance.');
+      inputEl.value = '';
     }
 
-    function updateSummary() {
-      if (summaryUpdated) {
-        summaryUpdated.textContent = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-      }
-      if (summaryEarnings) summaryEarnings.textContent = 'KES ' + accountBalance.toLocaleString();
-      if (summaryTotalJobs) {
-        const completed = assignments.filter(a => a.status === 'Completed').length;
-        summaryTotalJobs.textContent = completed;
-      }
-      if (summarySubmissions) {
-        const submitted = assignments.filter(a => a.submittedFile).length;
-        summarySubmissions.textContent = submitted;
-      }
-      if (summaryRating) summaryRating.textContent = '⭐⭐⭐⭐☆';
+    function hideAllViews() {
+      dashboardView?.classList.add('hidden');
+      menuView?.classList.add('hidden');
+      withdrawView?.classList.add('hidden');
+      profileView?.classList.add('hidden');
     }
 
-    function updateProfileDetails() {
-      profileData.firstName = profileFirstName?.value || '';
-      profileData.lastName = profileLastName?.value || '';
-      profileData.email = profileEmail?.value || '';
-      profileData.phone = profilePhone?.value || '';
-      profileData.username = (profileFirstName?.value || '').toLowerCase() + '_' + (profileLastName?.value || '').toLowerCase().slice(0, 2);
-      try { localStorage.setItem('arcadeWritersProfile', JSON.stringify(profileData)); } catch(e) {}
-      populateProfileFields();
-      showToast('Profile updated successfully!');
+    function showMenu() {
+      hideAllViews();
+      menuView?.classList.remove('hidden');
+      currentView = 'menu';
+      document.querySelectorAll('.bottom-nav-item').forEach(b => b.classList.remove('active'));
+      document.querySelector('.bottom-nav-item[data-action="menu"]')?.classList.add('active');
+      renderAds();
+      renderReviews();
+      loadCommunityDraft();
+    }
+    function showDashboard() {
+      hideAllViews();
+      dashboardView?.classList.remove('hidden');
+      currentView = 'jobs';
+      document.querySelectorAll('.bottom-nav-item').forEach(b => b.classList.remove('active'));
+      document.querySelector('.bottom-nav-item[data-action="jobs"]')?.classList.add('active');
+      renderAssignments();
+    }
+    function showWithdraw() {
+      hideAllViews();
+      withdrawView?.classList.remove('hidden');
+      currentView = 'withdraw';
+      document.querySelectorAll('.bottom-nav-item').forEach(b => b.classList.remove('active'));
+      document.querySelector('.bottom-nav-item[data-action="withdraw"]')?.classList.add('active');
+      updateBalanceUI();
+    }
+    // NOTE: showProfile is re-defined by the auth patch above
+    function _originalShowProfile() {
+      hideAllViews();
+      profileView?.classList.remove('hidden');
+      currentView = 'profile';
+      document.querySelectorAll('.bottom-nav-item').forEach(b => b.classList.remove('active'));
+      document.querySelector('.bottom-nav-item[data-action="profile"]')?.classList.add('active');
+      updateSummary();
+      updateCashbackUI();
+    }
+    window._originalShowProfile = _originalShowProfile;
+
+    function handleBottomNav(action) {
+      if (action === 'menu') showMenu();
+      else if (action === 'jobs') showDashboard();
+      else if (action === 'withdraw') showWithdraw();
+      else if (action === 'profile') showProfile();
+    }
+
+    // ============================================================
+    function getFilteredAssignments() {
+      let filtered = assignments.slice();
+      const query = (searchInput?.value || '').toLowerCase().trim();
+      if (query) {
+        filtered = filtered.filter(a =>
+          a.title.toLowerCase().includes(query) ||
+          a.course.toLowerCase().includes(query) ||
+          a.description.toLowerCase().includes(query) ||
+          a.subjectArea.toLowerCase().includes(query)
+        );
+      }
+      const courseVal = courseFilter?.value || 'all';
+      if (courseVal !== 'all') filtered = filtered.filter(a => a.course === courseVal);
+      const statusVal = statusFilter?.value || 'all';
+      if (statusVal !== 'all') filtered = filtered.filter(a => a.status === statusVal);
+      const deadlineVal = deadlineFilter?.value || 'all';
+      if (deadlineVal !== 'all') {
+        const now = new Date();
+        filtered = filtered.filter(a => {
+          const dl = new Date(a.deadline);
+          const diff = (dl - now) / (1000 * 60 * 60 * 24);
+          if (deadlineVal === 'week') return diff >= 0 && diff <= 7;
+          if (deadlineVal === 'month') return diff >= 0 && diff <= 30;
+          return true;
+        });
+      }
+      const sortVal = sortSelect?.value || 'newest';
+      filtered.sort((a, b) => {
+        if (sortVal === 'newest') return b.id.localeCompare(a.id);
+        if (sortVal === 'oldest') return a.id.localeCompare(b.id);
+        if (sortVal === 'deadline') return new Date(a.deadline) - new Date(b.deadline);
+        return 0;
+      });
+      return filtered;
+    }
+
+    function renderAssignments() {
+      if (!assignmentGrid) return;
+      const filtered = getFilteredAssignments();
+      const shown = filtered.slice(0, displayedCount);
+      if (assignmentCount) {
+        assignmentCount.textContent = `${filtered.length} assignments available. Each assignment has a price between KES 470 and KES 1,860.`;
+      }
+      if (shown.length === 0) {
+        assignmentGrid.innerHTML = `<div class="loading-placeholder" style="grid-column:1/-1;"><i class="fas fa-search" style="font-size:2rem; margin-bottom:12px; display:block; color:var(--text-muted);"></i>No assignments match your filters.</div>`;
+        return;
+      }
+      assignmentGrid.innerHTML = shown.map(a => `
+        <div class="assignment-card" onclick="showAssignmentDetails('${a.id}')">
+          <div class="card-status status-${(a.status || 'new').toLowerCase()}">${a.status}</div>
+          <div class="card-course">${a.course}</div>
+          <div class="card-title">${a.title}</div>
+          <div class="card-institution"><i class="fas fa-building"></i> ${a.institution}</div>
+          <div class="card-desc">${a.description}</div>
+          <div class="card-meta">
+            <span><i class="fas fa-calendar-alt"></i> Due: ${a.deadline}</span>
+            <span><i class="fas fa-file-alt"></i> ${a.pages} pages</span>
+            <span class="price-badge"><i class="fas fa-coins"></i> KES ${a.price.toLocaleString('en-KE')}</span>
+          </div>
+          ${a.submittedFile
+            ? `<div class="uploaded-badge"><i class="fas fa-check-circle"></i> Uploaded: ${a.submittedFile}</div>`
+            : `<div class="upload-section">
+                <input type="file" id="upload-${a.id}" class="upload-input-hidden" accept=".pdf,.docx,.doc,.txt" onchange="handleUpload('${a.id}', this)">
+                <label for="upload-${a.id}" class="btn-upload"><i class="fas fa-cloud-upload-alt"></i> Upload Assignment</label>
+              </div>`
+          }
+          <button class="btn-view"><i class="fas fa-eye"></i> View Details</button>
+        </div>
+      `).join('');
+
+      const existingLoadMore = assignmentGrid.querySelector('.load-more-container');
+      if (existingLoadMore) existingLoadMore.remove();
+      if (displayedCount < filtered.length) {
+        const loadMore = document.createElement('div');
+        loadMore.className = 'load-more-container';
+        loadMore.innerHTML = `<button class="btn-load-more" onclick="loadMoreAssignments()"><i class="fas fa-chevron-down"></i> Load More (${filtered.length - displayedCount} remaining)</button>`;
+        assignmentGrid.appendChild(loadMore);
+      }
+    }
+    function loadMoreAssignments() {
+      displayedCount += BATCH_SIZE;
+      renderAssignments();
+    }
+    function resetPagination() { displayedCount = BATCH_SIZE; }
+
+    function showAssignmentDetails(id) {
+      const a = assignments.find(x => x.id === id);
+      if (!a) return;
+      currentAssignmentId = id;
+      if (courseFilter && courseFilter.options.length <= 1) {
+        const uniqueCourses = [...new Set(assignments.map(x => x.course))];
+        uniqueCourses.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c; opt.textContent = c;
+          courseFilter.appendChild(opt);
+        });
+      }
+      detailsPanel.innerHTML = `
+        <button class="back-btn" onclick="hideDetailsPanel()"><i class="fas fa-arrow-left"></i> Back to Jobs</button>
+        <div class="detail-title">${a.title}</div>
+        <div class="detail-meta">
+          <div class="detail-meta-item"><strong>Course:</strong> ${a.course}</div>
+          <div class="detail-meta-item"><strong>Institution:</strong> ${a.institution}</div>
+          <div class="detail-meta-item"><strong>Posted by:</strong> ${a.postedBy}</div>
+          <div class="detail-meta-item"><strong>Deadline:</strong> ${a.deadline}</div>
+          <div class="detail-meta-item"><strong>Price:</strong> KES ${a.price.toLocaleString('en-KE')}</div>
+          <div class="detail-meta-item"><strong>Subject:</strong> ${a.subjectArea}</div>
+        </div>
+        <div class="detail-section">
+          <h3><i class="fas fa-info-circle"></i> Description</h3>
+          <p>${a.description}</p>
+        </div>
+        <div class="detail-section">
+          <h3><i class="fas fa-tasks"></i> Full Instructions</h3>
+          <p>${a.fullInstructions}</p>
+        </div>
+        <div class="detail-section">
+          <h3><i class="fas fa-bullseye"></i> Learning Objectives</h3>
+          <ul>${a.learningObjectives.map(o => `<li>${o}</li>`).join('')}</ul>
+        </div>
+        <div class="detail-section">
+          <h3><i class="fas fa-file-alt"></i> Format Requirements</h3>
+          <p><strong>Format:</strong> ${a.format} &nbsp;|&nbsp; <strong>Word count:</strong> ${a.wordCount} &nbsp;|&nbsp; <strong>Referencing:</strong> ${a.referencing}</p>
+          <p><strong>Grading Criteria:</strong> ${a.gradingCriteria}</p>
+        </div>
+        <div class="detail-section">
+          <h3><i class="fas fa-paperclip"></i> Attachments</h3>
+          <div class="attachment-list">
+            ${a.attachments.map(att => `<a href="${att.url}" class="attachment-item" target="_blank"><i class="fas fa-file-${att.type === 'pdf' ? 'pdf' : 'word'}"></i> ${att.name}</a>`).join('')}
+          </div>
+        </div>
+        <div class="detail-section">
+          <h3><i class="fas fa-link"></i> External Links</h3>
+          <div class="link-list">
+            ${a.externalLinks.map(link => `<a href="${link.url}" class="external-link" target="_blank"><i class="fas fa-external-link-alt"></i> ${link.name}</a>`).join('')}
+          </div>
+        </div>
+        <div class="detail-section">
+          <h3><i class="fas fa-cloud-upload-alt"></i> Submit Your Work</h3>
+          ${a.submittedFile
+            ? `<div class="uploaded-badge" style="font-size:0.95rem; padding:10px 20px;"><i class="fas fa-check-circle"></i> Submitted: ${a.submittedFile}</div>`
+            : `<div style="display:flex; flex-wrap:wrap; gap:16px; align-items:center;">
+                <input type="file" id="detailUpload-${a.id}" class="upload-input-hidden" accept=".pdf,.docx,.doc,.txt" onchange="handleUpload('${a.id}', this)">
+                <label for="detailUpload-${a.id}" class="btn-upload" style="padding:14px 32px; font-size:1rem;"><i class="fas fa-cloud-upload-alt"></i> Choose File &amp; Upload</label>
+                <span style="font-size:0.85rem; color:var(--text-muted);">Upload your completed assignment to earn KES ${a.price.toLocaleString('en-KE')} instantly.</span>
+              </div>`
+          }
+        </div>
+      `;
+      detailsPanel.classList.remove('hidden');
+      assignmentGrid.classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function hideDetailsPanel() {
+      detailsPanel.classList.add('hidden');
+      assignmentGrid.classList.remove('hidden');
+      currentAssignmentId = null;
     }
 
     function copyReferralLink() {
       const input = document.getElementById('referralLinkInput');
-      if (input) {
-        input.select();
-        input.setSelectionRange(0, 99999);
-        try { navigator.clipboard.writeText(input.value); } catch(e) {}
-        showToast('Referral link copied to clipboard!');
-      }
+      if (!input) return;
+      input.select();
+      input.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(input.value).then(() => {
+        showToast('📋 Referral link copied!');
+      }).catch(() => { showToast('⚠️ Unable to copy.'); });
+    }
+    function redeemCashback() {
+      if (cashbackBalance < 1000) { showToast('⚠️ Minimum redemption is KES 1,000.'); return; }
+      accountBalance += cashbackBalance;
+      cashbackBalance = 0;
+      updateBalanceUI();
+      updateCashbackUI();
+      showToast('✅ Cashback redeemed! KES added to your main balance.');
     }
 
-    // ============================================================
-    // WITHDRAWAL
-    // ============================================================
-    function selectPaymentMethod(method) {
-      selectedPaymentMethod = method;
-      document.querySelectorAll('.payment-option').forEach(el => {
-        el.classList.toggle('selected', el.dataset.method === method);
-      });
-
-      if (!paymentDetailsContainer) return;
-      paymentDetailsContainer.innerHTML = '';
-
-      if (method === 'mpesa') {
-        paymentDetailsContainer.innerHTML = `
-          <div class="payment-details-container">
-            <div class="pd-title"><i class="fas fa-mobile-alt"></i> M-Pesa Details</div>
-            <div class="pd-field">
-              <label>M-Pesa Phone Number <span class="required">*</span></label>
-              <input type="tel" id="mpesaPhone" placeholder="e.g. 0712 345 678">
-            </div>
-            <div class="pd-hint recommended"><i class="fas fa-check-circle"></i> Recommended: Use the phone number registered with your M-Pesa account.</div>
-          </div>
-        `;
-      } else if (method === 'bank') {
-        paymentDetailsContainer.innerHTML = `
-          <div class="payment-details-container">
-            <div class="pd-title"><i class="fas fa-university"></i> Bank Account Details</div>
-            <div class="pd-field">
-              <label>Bank Name <span class="required">*</span></label>
-              <select id="bankName">
-                <option value="">Select bank</option>
-                <option>Equity Bank</option>
-                <option>KCB Bank</option>
-                <option>Co-operative Bank</option>
-                <option>Absa Bank</option>
-                <option>NCBA Bank</option>
-                <option>Standard Chartered</option>
-                <option>Other</option>
-              </select>
-            </div>
-            <div class="pd-field">
-              <label>Account Number <span class="required">*</span></label>
-              <input type="text" id="bankAccount" placeholder="Enter your account number">
-            </div>
-            <div class="pd-field">
-              <label>Account Holder Name <span class="required">*</span></label>
-              <input type="text" id="bankHolder" placeholder="Full name on account">
-            </div>
-          </div>
-        `;
-      } else if (method === 'paypal') {
-        paymentDetailsContainer.innerHTML = `
-          <div class="payment-details-container">
-            <div class="pd-title"><i class="fab fa-paypal"></i> PayPal Details</div>
-            <div class="pd-field">
-              <label>PayPal Email <span class="required">*</span></label>
-              <input type="email" id="paypalEmail" placeholder="your.email@paypal.com">
-            </div>
-            <div class="pd-hint"><i class="fas fa-info-circle"></i> Ensure your PayPal account is verified to avoid delays.</div>
-          </div>
-        `;
-      } else if (method === 'crypto') {
-        paymentDetailsContainer.innerHTML = `
-          <div class="payment-details-container">
-            <div class="pd-title"><i class="fab fa-bitcoin"></i> USDT Wallet Details</div>
-            <div class="pd-field">
-              <label>USDT Wallet Address (TRC20) <span class="required">*</span></label>
-              <input type="text" id="usdtAddress" placeholder="Enter your USDT TRC20 wallet address">
-            </div>
-            <div class="pd-hint warning"><i class="fas fa-exclamation-triangle"></i> Double-check the address. Crypto transactions are irreversible.</div>
-          </div>
-        `;
-      }
-    }
-
-    function handleWithdrawButtonClick() {
-      const amountInput = document.getElementById('withdrawAmountInput');
-      const amount = parseInt(amountInput?.value || '0', 10);
-
-      if (!amount || amount < 1000) {
-        showToast('Minimum withdrawal amount is KES 1,000.');
-        return;
-      }
-      if (amount > accountBalance) {
-        showToast('Insufficient balance. Your available balance is KES ' + accountBalance.toLocaleString() + '.');
-        return;
-      }
-      if (!selectedPaymentMethod) {
-        showToast('Please select a payment method.');
-        return;
-      }
-
-      if (accountBalance <= 0) {
-        showActivationModal();
-        return;
-      }
-
-      if (amount === 1000 && accountBalance >= 1000) {
-        showActivationModal();
-        return;
-      }
-
-      processWithdrawal(amount);
-    }
-
-    function processWithdrawal(amount) {
-      accountBalance -= amount;
-      try { localStorage.setItem('arcadeWritersBalance', accountBalance.toString()); } catch(e) {}
-      updateBalanceDisplays();
-
-      const successMsg = document.getElementById('withdrawSuccessMsg');
-      const successText = document.getElementById('withdrawSuccessText');
-      if (successMsg && successText) {
-        successText.textContent = 'Your withdrawal of KES ' + amount.toLocaleString() + ' has been submitted successfully! You will receive a notification once processed.';
-        successMsg.classList.remove('hidden');
-        setTimeout(() => successMsg.classList.add('hidden'), 6000);
-      }
-
-      showToast('Withdrawal request of KES ' + amount.toLocaleString() + ' submitted!');
-    }
-
-    // ============================================================
-    // ADS & REVIEWS
-    // ============================================================
     function renderAds() {
       if (!adsGrid) return;
       const ads = [
-        { icon: 'fa-graduation-cap', title: 'Thesis Bootcamp', desc: 'Get expert help with your thesis. 20% off for new users.', badge: 'Limited Offer', variant: 1 },
-        { icon: 'fa-chart-line', title: 'Data Analysis Pro', desc: 'SPSS, R, Python. Get your data analysed by pros.', badge: 'Top Rated', variant: 2 },
-        { icon: 'fa-language', title: 'Proofreading & Editing', desc: 'Polish your assignments with native English editors.', badge: 'Popular', variant: 3 },
-        { icon: 'fa-clock', title: 'Express Delivery', desc: 'Need it in 6 hours? We got you covered.', badge: 'Urgent', variant: 4 },
-        { icon: 'fa-shield-alt', title: 'Plagiarism Check', desc: 'Turnitin reports included with every order.', badge: 'Free', variant: 5 },
-        { icon: 'fa-mobile-alt', title: 'M-Pesa Payouts', desc: 'Instant withdrawals to your M-Pesa wallet.', badge: 'Fast', variant: 6 }
+        { icon: 'fa-graduation-cap', title: 'Thesis Bootcamp', desc: 'Get 1-on-1 help with your thesis. Limited slots.', badge: 'Ad', variant: 1 },
+        { icon: 'fa-clock', title: 'Deadline Pressure?', desc: 'We write, you shine. Same-day delivery available.', badge: 'Sponsored', variant: 2 },
+        { icon: 'fa-leaf', title: 'Eco-Writing Contest', desc: 'Win KES 10,000 for the best sustainability essay.', badge: 'Ad', variant: 3 },
+        { icon: 'fa-chart-line', title: 'Boost Your GPA', desc: 'Expert editors for health & environment papers.', badge: 'Sponsored', variant: 4 },
+        { icon: 'fa-gift', title: 'Refer & Earn', desc: 'Get KES 50 for every friend who joins and writes.', badge: 'Ad', variant: 5 },
+        { icon: 'fa-shield-alt', title: 'Plagiarism Free', desc: 'Turnitin reports included with every order.', badge: 'Sponsored', variant: 6 }
       ];
-
       adsGrid.innerHTML = ads.map(ad => `
         <div class="ad-card variant-${ad.variant}">
           <div class="ad-icon"><i class="fas ${ad.icon}"></i></div>
@@ -3016,65 +3216,162 @@
     function renderReviews() {
       if (!reviewsList) return;
       const reviews = [
-        { name: 'Sarah M.', avatar: 'SM', color: '#8B5CF6', stars: 5, date: '2 days ago', text: 'Acade Writers saved my semester! Fast turnaround and great quality.', assignment: 'Environmental Health Policy' },
-        { name: 'James K.', avatar: 'JK', color: '#3B82F6', stars: 4, date: '3 days ago', text: 'Very reliable platform. Withdrawals are quick and the support team is helpful.', assignment: 'Community Health Assessment' },
-        { name: 'Amina H.', avatar: 'AH', color: '#EC4899', stars: 5, date: '5 days ago', text: 'I love the variety of assignments. There\'s always work available.', assignment: 'Climate Change & Health' },
-        { name: 'David O.', avatar: 'DO', color: '#10B981', stars: 4, date: '1 week ago', text: 'Good prices and clear instructions. Would recommend to fellow students.', assignment: 'Air Pollution & Respiratory Health' },
-        { name: 'Grace N.', avatar: 'GN', color: '#F59E0B', stars: 5, date: '1 week ago', text: 'The bonus system is great. I earned an extra KES 2,000 from referrals!', assignment: 'Food Security & Nutrition' }
+        { name: 'Sarah M.', initials: 'SM', stars: '★★★★★', date: '2 days ago', text: 'The assignment was clear and I got paid instantly after uploading. Highly recommend!', assignment: 'Community Health Assessment', color: '#8B5CF6' },
+        { name: 'James K.', initials: 'JK', stars: '★★★★☆', date: '5 days ago', text: 'Great platform, smooth payout. Would love more environmental health topics.', assignment: 'Air Quality & Health', color: '#3B82F6' },
+        { name: 'Linda W.', initials: 'LW', stars: '★★★★★', date: '1 week ago', text: 'I earned KES 1,200 for one assignment. The process is transparent and fast.', assignment: 'Climate Change & Vectors', color: '#EC4899' },
+        { name: 'Peter N.', initials: 'PN', stars: '★★★★☆', date: '1 week ago', text: 'Good experience overall. The upload feature is seamless.', assignment: 'Food Insecurity & Nutrition', color: '#10B981' },
+        { name: 'Grace A.', initials: 'GA', stars: '★★★★★', date: '2 weeks ago', text: 'Customer support is responsive and the cashback bonus is a nice touch!', assignment: 'Water Sanitation & Hygiene', color: '#F59E0B' }
       ];
-
+      if (avgStars) avgStars.textContent = '★★★★☆';
+      if (avgRatingValue) avgRatingValue.textContent = '4.3';
+      if (reviewCount) reviewCount.textContent = reviews.length + '+ reviews';
       reviewsList.innerHTML = reviews.map(r => `
         <div class="review-card">
-          <div class="review-avatar" style="background:${r.color};">${r.avatar}</div>
+          <div class="review-avatar" style="background:${r.color};">${r.initials}</div>
           <div class="review-content">
             <div class="review-header">
               <span class="reviewer-name">${r.name}</span>
-              <span class="review-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</span>
+              <span class="review-stars">${r.stars}</span>
               <span class="review-date">${r.date}</span>
             </div>
-            <p class="review-text">${r.text}</p>
-            <span class="review-assignment"><i class="fas fa-tag"></i> ${r.assignment}</span>
+            <div class="review-text">${r.text}</div>
+            <div class="review-assignment"><i class="fas fa-tag"></i> ${r.assignment}</div>
           </div>
         </div>
       `).join('');
-
-      if (avgStars) avgStars.textContent = '★★★★☆';
-      if (avgRatingValue) avgRatingValue.textContent = '4.3';
-      if (reviewCount) reviewCount.textContent = '50+ reviews';
     }
 
-    function startTicker() {
+    function renderTicker() {
       const track = document.getElementById('tickerTrack');
       if (!track) return;
-      const names = ['Mary W.', 'David M.', 'Fatima H.', 'Samuel K.', 'Joyce A.', 'Aisha M.', 'Peter O.', 'Grace N.', 'David M.', 'Fatima H.', 'Samuel K.', 'Brian O.', 'John K.', 'Aisha M.', 'Peter O.', 'Grace N.', 'David M.', 'Fatima H.', 'Samuel K.', 'Joyce A.', 'Aisha M.', 'Peter O.', 'Grace N.', 'David M.', 'Fatima H.', 'Samuel K.', 'Mary W.', 'David M.', 'Fatima H.', 'Samuel K.', 'Joyce A.', 'Aisha M.', 'Peter O.', 'Grace N.', 'David M.', 'Fatima H.', 'Samuel K.', 'Brian O.'];
-      let items = '';
-      for (let i = 0; i < 10; i++) {
-        const name = names[i % names.length];
-        const amount = Math.floor(Math.random() * 3000) + 500;
-        items += `<span class="ticker-item"><i class="fas fa-check-circle"></i> <span class="name">${name}</span> withdrew <span class="amount">KES ${amount}</span></span>`;
+      const names = ['Emily C.', 'Michael R.', 'Sarah T.', 'James R.', 'Jennifer L.', 'David K.', 'Amanda C.', 'Chris H.', 'Jessica L.', 'Matthew W.'];
+      const items = [];
+      for (let i = 0; i < 12; i++) {
+        const name = names[Math.floor(Math.random() * names.length)];
+        const amount = Math.floor(Math.random() * 2000) + 200;
+        items.push(`<span class="ticker-item"><i class="fas fa-check-circle"></i> ${name} withdrew <span class="amount">KES ${amount}</span> <span class="name">via M-Pesa</span></span>`);
       }
-      track.innerHTML = items;
+      track.innerHTML = items.join('');
     }
 
-    let reviewTimerInterval = null;
-    function startReviewTimer() {
-      if (reviewTimerInterval) clearInterval(reviewTimerInterval);
-      let seconds = 300;
-      reviewTimerInterval = setInterval(() => {
-        seconds--;
-        if (seconds < 0) seconds = 300;
-        const min = Math.floor(seconds / 60);
-        const sec = seconds % 60;
-        if (refreshTimer) {
-          refreshTimer.innerHTML = '<i class="fas fa-sync-alt"></i> refreshing in ' + min + ':' + String(sec).padStart(2, '0');
+    function selectPaymentMethod(method) {
+      selectedPaymentMethod = method;
+      document.querySelectorAll('.payment-option').forEach(el => {
+        el.classList.toggle('selected', el.dataset.method === method);
+      });
+      renderPaymentDetails(method);
+    }
+
+    function renderPaymentDetails(method) {
+      if (!paymentDetailsContainer) return;
+      if (!method) { paymentDetailsContainer.innerHTML = ''; return; }
+      let html = '';
+      if (method === 'mpesa') {
+        html = `<div class="payment-details-container">
+          <div class="pd-title"><i class="fas fa-mobile-alt"></i> M-Pesa Details</div>
+          <div class="pd-field"><label>Phone Number <span class="required">*</span></label><input type="tel" id="mpesaPhone" placeholder="e.g. 0712 345 678"><div class="pd-hint">Enter the M-Pesa registered phone number.</div></div>
+          <div class="pd-hint recommended"><i class="fas fa-check-circle"></i> Fastest payout method for Kenyan writers.</div>
+        </div>`;
+      } else if (method === 'bank') {
+        html = `<div class="payment-details-container">
+          <div class="pd-title"><i class="fas fa-university"></i> Bank Transfer Details</div>
+          <div class="pd-field"><label>Bank Name <span class="required">*</span></label><input type="text" id="bankName" placeholder="e.g. Equity Bank"></div>
+          <div class="pd-field"><label>Account Number <span class="required">*</span></label><input type="text" id="bankAccount" placeholder="e.g. 1234567890"></div>
+          <div class="pd-field"><label>Account Holder Name <span class="required">*</span></label><input type="text" id="bankHolder" placeholder="Full name on account"></div>
+          <div class="pd-hint warning"><i class="fas fa-exclamation-triangle"></i> Double-check your account details to avoid delays.</div>
+        </div>`;
+      } else if (method === 'paypal') {
+        html = `<div class="payment-details-container">
+          <div class="pd-title"><i class="fab fa-paypal"></i> PayPal Details</div>
+          <div class="pd-field"><label>PayPal Email <span class="required">*</span></label><input type="email" id="paypalEmail" placeholder="you@example.com"></div>
+          <div class="pd-hint"><i class="fas fa-info-circle"></i> Payouts via PayPal may take 24–48 hours.</div>
+        </div>`;
+      } else if (method === 'crypto') {
+        html = `<div class="payment-details-container">
+          <div class="pd-title"><i class="fab fa-bitcoin"></i> Crypto (USDT) Details</div>
+          <div class="pd-field"><label>USDT Wallet Address <span class="required">*</span></label><input type="text" id="cryptoAddress" placeholder="e.g. 0x..."></div>
+          <div class="pd-field"><label>Network <span class="required">*</span></label><select id="cryptoNetwork"><option value="TRC20">TRC20</option><option value="ERC20">ERC20</option><option value="BEP20">BEP20</option></select></div>
+          <div class="pd-hint warning"><i class="fas fa-exclamation-triangle"></i> Ensure the wallet address and network are correct. Transactions are irreversible.</div>
+        </div>`;
+      }
+      paymentDetailsContainer.innerHTML = html;
+    }
+
+    function handleWithdrawButtonClick() {
+      if (!currentUser) {
+        showToast('⚠️ Please sign in to request a withdrawal.');
+        openAuthModal('signin');
+        return;
+      }
+      const amount = parseFloat(document.getElementById('withdrawAmountInput')?.value || '0');
+      if (!amount || amount < 1000) { showToast('⚠️ Minimum withdrawal is KES 1,000.'); return; }
+      if (amount > accountBalance) { showToast('⚠️ Insufficient balance.'); return; }
+      if (!selectedPaymentMethod) { showToast('⚠️ Please select a payment method.'); return; }
+      if (selectedPaymentMethod === 'mpesa') {
+        if (!document.getElementById('mpesaPhone')?.value.trim()) { showToast('⚠️ Please enter your M-Pesa phone number.'); return; }
+      } else if (selectedPaymentMethod === 'bank') {
+        if (!document.getElementById('bankName')?.value.trim() || !document.getElementById('bankAccount')?.value.trim() || !document.getElementById('bankHolder')?.value.trim()) {
+          showToast('⚠️ Please fill in all bank details.'); return;
         }
-      }, 1000);
+      } else if (selectedPaymentMethod === 'paypal') {
+        if (!document.getElementById('paypalEmail')?.value.trim()) { showToast('⚠️ Please enter your PayPal email.'); return; }
+      } else if (selectedPaymentMethod === 'crypto') {
+        if (!document.getElementById('cryptoAddress')?.value.trim()) { showToast('⚠️ Please enter your USDT wallet address.'); return; }
+      }
+      showActivationModal();
     }
 
-    // ============================================================
-    // INITIALIZE PROFILE FIELDS
-    // ============================================================
-    populateProfileFields();
+    // Initialization
+    (function init() {
+      if (courseFilter) {
+        const uniqueCourses = [...new Set(assignments.map(a => a.course))];
+        uniqueCourses.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c; opt.textContent = c;
+          courseFilter.appendChild(opt);
+        });
+      }
+      updateBalanceUI();
+      updateCashbackUI();
+      renderTicker();
+      renderAds();
+      renderReviews();
+      loadCommunityDraft();
+      showMenu();
+      updateSummary();
+
+      let seconds = 300;
+      setInterval(() => {
+        seconds--;
+        if (seconds <= 0) seconds = 300;
+        const mins = Math.floor(seconds / 60);
+        const secs = seconds % 60;
+        if (refreshTimer) refreshTimer.innerHTML = `<i class="fas fa-sync-alt"></i> refreshing in ${mins}:${String(secs).padStart(2, '0')}`;
+      }, 1000);
+    })();
+
+    window.showDashboard = showDashboard;
+    window.showMenu = showMenu;
+    window.showWithdraw = showWithdraw;
+    // showProfile already patched above
+    window.handleBottomNav = handleBottomNav;
+    window.renderAssignments = renderAssignments;
+    window.resetPagination = resetPagination;
+    window.showAssignmentDetails = showAssignmentDetails;
+    window.hideDetailsPanel = hideDetailsPanel;
+    window.handleUpload = handleUpload;
+    window.loadMoreAssignments = loadMoreAssignments;
+    window.dismissCelebration = dismissCelebration;
+    window.submitCommunityFeedback = submitCommunityFeedback;
+    window.clearCommunityFeedback = clearCommunityFeedback;
+    window.selectPaymentMethod = selectPaymentMethod;
+    window.handleWithdrawButtonClick = handleWithdrawButtonClick;
+    window.showActivationModal = showActivationModal;
+    window.closeActivationModal = closeActivationModal;
+    window.acceptActivation = acceptActivation;
+    window.copyReferralLink = copyReferralLink;
+    window.redeemCashback = redeemCashback;
+    window.showToast = showToast;
   </script>
 </body>
-</html
+</html>
