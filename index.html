@@ -1428,6 +1428,93 @@
       .activation-actions { flex-direction: column; }
     }
   </style>
+
+  <!-- ============================================================= -->
+  <!-- SCROLL POSITION RESTORE (runs as early as possible)           -->
+  <!-- ============================================================= -->
+  <script>
+    (function () {
+      // Let the browser know we'll handle scroll restoration manually.
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+
+      var STORAGE_KEY = '__arcade_scroll_y__';
+      var restoreTarget = 0;
+
+      // Grab the saved scroll position (if any) as early as possible.
+      try {
+        var saved = sessionStorage.getItem(STORAGE_KEY);
+        if (saved !== null && !isNaN(parseFloat(saved))) {
+          restoreTarget = parseFloat(saved);
+        }
+      } catch (e) { /* sessionStorage might be blocked; ignore */ }
+
+      // Instant restore attempt (before paint) — works if page height is ready.
+      function applyScroll(y) {
+        var maxY = Math.max(
+          0,
+          (document.documentElement ? document.documentElement.scrollHeight : 0) - window.innerHeight
+        );
+        window.scrollTo(0, Math.min(y, maxY));
+      }
+
+      // Try to restore immediately if body exists; otherwise wait for DOM.
+      if (document.body) {
+        applyScroll(restoreTarget);
+      }
+
+      // Restore on DOMContentLoaded and again after full load (fonts/images).
+      document.addEventListener('DOMContentLoaded', function () {
+        applyScroll(restoreTarget);
+
+        // Retry a few times in case dynamic content expands the page.
+        var tries = 0;
+        var maxTries = 20; // ~2 seconds total
+        var retry = setInterval(function () {
+          tries++;
+          applyScroll(restoreTarget);
+          if (tries >= maxTries || Math.abs(window.scrollY - restoreTarget) < 2) {
+            clearInterval(retry);
+          }
+        }, 100);
+      });
+
+      window.addEventListener('load', function () {
+        applyScroll(restoreTarget);
+      });
+
+      // Continuously save the current scroll position (throttled).
+      var saveTimer = null;
+      function saveScroll() {
+        if (saveTimer) return;
+        saveTimer = setTimeout(function () {
+          saveTimer = null;
+          try {
+            sessionStorage.setItem(STORAGE_KEY, String(window.scrollY || window.pageYOffset || 0));
+          } catch (e) { /* ignore quota/security errors */ }
+        }, 120);
+      }
+
+      window.addEventListener('scroll', saveScroll, { passive: true });
+
+      // Also save right before the page is unloaded / refreshed.
+      window.addEventListener('beforeunload', function () {
+        try {
+          sessionStorage.setItem(STORAGE_KEY, String(window.scrollY || window.pageYOffset || 0));
+        } catch (e) { /* ignore */ }
+      });
+
+      // Save on visibility change (mobile tab switching).
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden') {
+          try {
+            sessionStorage.setItem(STORAGE_KEY, String(window.scrollY || window.pageYOffset || 0));
+          } catch (e) { /* ignore */ }
+        }
+      });
+    })();
+  </script>
 </head>
 <body>
   <!-- ============================================================= -->
@@ -2018,6 +2105,43 @@
 
   <script>
     // ============================================================
+    // 🧭 VIEW PERSISTENCE + REFRESH-RESUME LAYER (NEW)
+    // Saves current view + details + filters so a refresh keeps
+    // you exactly where you were. Works with the scroll-restore
+    // script from the <head>.
+    // ============================================================
+    const VIEW_STATE_KEY = '__arcade_view_state__';
+
+    function saveViewState() {
+      try {
+        const state = {
+          view: (typeof currentView !== 'undefined' ? currentView : 'menu'),
+          detailsId: (typeof currentAssignmentId !== 'undefined' && currentAssignmentId) ? currentAssignmentId : null,
+          displayedCount: (typeof displayedCount !== 'undefined' ? displayedCount : 12),
+          search: document.getElementById('searchInput')?.value || '',
+          course: document.getElementById('courseFilter')?.value || 'all',
+          status: document.getElementById('statusFilter')?.value || 'all',
+          deadline: document.getElementById('deadlineFilter')?.value || 'all',
+          sort: document.getElementById('sortSelect')?.value || 'newest'
+        };
+        sessionStorage.setItem(VIEW_STATE_KEY, JSON.stringify(state));
+      } catch (e) { /* ignore */ }
+    }
+
+    function readViewState() {
+      try {
+        const raw = sessionStorage.getItem(VIEW_STATE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+
+    // Save on any navigation click or state change
+    window.addEventListener('beforeunload', saveViewState);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') saveViewState();
+    });
+
+    // ============================================================
     // 0. AUTH SYSTEM (SIGN IN / SIGN UP / SESSION / LOGOUT)
     // ============================================================
     const AUTH_USER_KEY = 'arcadeWritersAuthUser';
@@ -2169,7 +2293,7 @@
       if (profilePhone) profilePhone.value = profileData.phone;
 
       const refLink = document.getElementById('referralLinkInput');
-      if (refLink) refLink.value = 'https://arcadewriters-six.vercel.app/' + (profileData.username || 'user');
+      if (refLink) refLink.value = 'https://arcadewriters-six.vercel.app/';
     }
 
     // -- SIGN UP --
@@ -2291,6 +2415,8 @@
 
       setTimeout(() => {
         clearSession();
+        // Clear persisted view state so next login starts fresh
+        try { sessionStorage.removeItem(VIEW_STATE_KEY); } catch(e) {}
         // Reset in-memory state
         profileData = { firstName:'', lastName:'', username:'', email:'', phone:'', joined:'' };
         // Show gate again
@@ -2865,6 +2991,7 @@
       const btn = document.querySelector('.bottom-nav-item[data-action="menu"]');
       if (btn) btn.classList.add('active');
       renderAds(); renderReviews(); loadCommunityDraft();
+      saveViewState();
     }
     function showDashboard() {
       hideAllViews();
@@ -2874,6 +3001,7 @@
       const btn = document.querySelector('.bottom-nav-item[data-action="jobs"]');
       if (btn) btn.classList.add('active');
       renderAssignments();
+      saveViewState();
     }
     function showWithdraw() {
       hideAllViews();
@@ -2883,6 +3011,7 @@
       const btn = document.querySelector('.bottom-nav-item[data-action="withdraw"]');
       if (btn) btn.classList.add('active');
       updateBalanceUI();
+      saveViewState();
     }
     function showProfile() {
       hideAllViews();
@@ -2899,7 +3028,8 @@
       updateSummary();
       updateCashbackUI();
       const refLink = document.getElementById('referralLinkInput');
-      if (refLink) refLink.value = 'https://arcadewriters-six.vercel.app/' + (profileData.username || 'user');
+      if (refLink) refLink.value = 'https://arcadewriters-six.vercel.app/';
+      saveViewState();
     }
     function handleBottomNav(action) {
       if (action === 'menu') showMenu();
@@ -2987,7 +3117,7 @@
         assignmentGrid.appendChild(loadMore);
       }
     }
-    function loadMoreAssignments() { displayedCount += BATCH_SIZE; renderAssignments(); }
+    function loadMoreAssignments() { displayedCount += BATCH_SIZE; renderAssignments(); saveViewState(); }
     function resetPagination() { displayedCount = BATCH_SIZE; }
 
     function showAssignmentDetails(id) {
@@ -3031,11 +3161,13 @@
       detailsPanel.classList.remove('hidden');
       assignmentGrid.classList.add('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      saveViewState();
     }
     function hideDetailsPanel() {
       detailsPanel.classList.add('hidden');
       assignmentGrid.classList.remove('hidden');
       currentAssignmentId = null;
+      saveViewState();
     }
 
     // ============================================================
@@ -3094,7 +3226,7 @@
       try { localStorage.setItem('arcadeWritersProfile', JSON.stringify(profileData)); } catch(e) {}
 
       const refLink = document.getElementById('referralLinkInput');
-      if (refLink) refLink.value = 'https://arcadewriters-six.vercel.app/' + un;
+      if (refLink) refLink.value = 'https://arcadewriters-six.vercel.app/';
 
       // Update chip
       const chipName = document.getElementById('userNameChip');
@@ -3252,6 +3384,19 @@
           courseFilter.appendChild(opt);
         });
       }
+
+      // 🧭 RESTORE VIEW STATE (from sessionStorage) before anything renders
+      const savedState = readViewState();
+      if (savedState) {
+        // Restore filter/search controls
+        if (searchInput && savedState.search) searchInput.value = savedState.search;
+        if (courseFilter && savedState.course) courseFilter.value = savedState.course;
+        if (statusFilter && savedState.status) statusFilter.value = savedState.status;
+        if (deadlineFilter && savedState.deadline) deadlineFilter.value = savedState.deadline;
+        if (sortSelect && savedState.sort) sortSelect.value = savedState.sort;
+        if (typeof savedState.displayedCount === 'number') displayedCount = savedState.displayedCount;
+      }
+
       updateBalanceUI();
       updateCashbackUI();
       renderTicker();
@@ -3265,7 +3410,22 @@
       const currentUser = session ? users.find(u => u.email === session.email) : null;
       if (currentUser) hydrateUserUI(currentUser);
 
-      showMenu();
+      // 🧭 RESTORE EXACT VIEW (menu / jobs / withdraw / profile)
+      const v = savedState && savedState.view ? savedState.view : 'menu';
+      if (v === 'jobs') {
+        showDashboard();
+        if (savedState && savedState.detailsId) {
+          // Re-open the details panel they had open
+          showAssignmentDetails(savedState.detailsId);
+        }
+      } else if (v === 'withdraw') {
+        showWithdraw();
+      } else if (v === 'profile') {
+        showProfile();
+      } else {
+        showMenu();
+      }
+
       updateSummary();
 
       let seconds = 300;
@@ -3276,6 +3436,13 @@
         const secs = seconds % 60;
         if (refreshTimer) refreshTimer.innerHTML = `<i class="fas fa-sync-alt"></i> refreshing in ${mins}:${String(secs).padStart(2, '0')}`;
       }, 1000);
+
+      // 💾 Keep view state fresh while user interacts
+      ['searchInput','courseFilter','statusFilter','deadlineFilter','sortSelect'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('change', saveViewState);
+        if (el) el.addEventListener('input', saveViewState);
+      });
     })();
 
     // Expose functions globally
