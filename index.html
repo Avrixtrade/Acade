@@ -1996,7 +1996,7 @@
       <div class="referral-card">
         <h3><i class="fas fa-user-plus"></i> Refer & Earn</h3>
         <div class="referral-link-box">
-          <input type="text" id="referralLinkInput" readonly value="https://arcadewriters-six.vercel.app/">
+          <input type="text" id="referralLinkInput" readonly value="https://arcadewriters.netlify.app/">
           <button class="btn-copy-referral" onclick="copyReferralLink()">
             <i class="fas fa-copy"></i> Copy
           </button>
@@ -2026,7 +2026,7 @@
     <div class="activation-modal-card">
       <div class="activation-icon"><i class="fas fa-lock"></i></div>
       <h2>Account Activation Required</h2>
-      <p>To proceed with your withdrawal, please make the <strong>lifetime payment of KES 50</strong> to activate your account.</p>
+      <p>To proceed with your withdrawal, please make the <strong>lifetime payment of KES 100</strong> to activate your account.</p>
       <div class="activation-actions">
         <button class="btn-activation-cancel" onclick="closeActivationModal()">Cancel</button>
         <button class="btn-activation-accept" onclick="acceptActivation()">Accept</button>
@@ -2215,7 +2215,7 @@
       if (profilePhone) profilePhone.value = profileData.phone;
 
       const refLink = document.getElementById('referralLinkInput');
-      if (refLink) refLink.value = 'https://arcadewriters-six.vercel.app/';
+      if (refLink) refLink.value = 'https://arcadewriters.netlify.app/';
 
       // Reload per-user balances for this account
       loadUserBalances();
@@ -2926,7 +2926,7 @@
       updateSummary();
       updateCashbackUI();
       const refLink = document.getElementById('referralLinkInput');
-      if (refLink) refLink.value = 'https://arcadewriters-six.vercel.app/';
+      if (refLink) refLink.value = 'https://arcadewriters.netlify.app/';
     }
     function handleBottomNav(action) {
       if (action === 'menu') showMenu();
